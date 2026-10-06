@@ -1,0 +1,30 @@
+# flake8: noqa
+
+# import apis into api package
+from tiru_pay_service_api.api.actions_api import ActionsApi
+from tiru_pay_service_api.api.article_changes_api import ArticleChangesApi
+from tiru_pay_service_api.api.article_documents_api import ArticleDocumentsApi
+from tiru_pay_service_api.api.articles_api import ArticlesApi
+from tiru_pay_service_api.api.balances_api import BalancesApi
+from tiru_pay_service_api.api.coupons_api import CouponsApi
+from tiru_pay_service_api.api.credit_balance_api import CreditBalanceApi
+from tiru_pay_service_api.api.customers_api import CustomersApi
+from tiru_pay_service_api.api.documents_api import DocumentsApi
+from tiru_pay_service_api.api.dunning_api import DunningApi
+from tiru_pay_service_api.api.exchange_rates_api import ExchangeRatesApi
+from tiru_pay_service_api.api.files_api import FilesApi
+from tiru_pay_service_api.api.gdpr_api import GdprApi
+from tiru_pay_service_api.api.identity_api import IdentityApi
+from tiru_pay_service_api.api.orders_api import OrdersApi
+from tiru_pay_service_api.api.payment_api import PaymentApi
+from tiru_pay_service_api.api.payment_settings_api import PaymentSettingsApi
+from tiru_pay_service_api.api.price_changes_api import PriceChangesApi
+from tiru_pay_service_api.api.redirect_whitelist_api import RedirectWhitelistApi
+from tiru_pay_service_api.api.referrals_api import ReferralsApi
+from tiru_pay_service_api.api.services_api import ServicesApi
+from tiru_pay_service_api.api.subscriptions_api import SubscriptionsApi
+from tiru_pay_service_api.api.tax_api import TaxApi
+from tiru_pay_service_api.api.users_api import UsersApi
+from tiru_pay_service_api.api.webhooks_api import WebhooksApi
+from tiru_pay_service_api.api.withdrawals_api import WithdrawalsApi
+
