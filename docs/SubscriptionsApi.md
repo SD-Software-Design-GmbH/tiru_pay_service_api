@@ -656,7 +656,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_subscriptions_service**
-> PaginatedResultSubscriptionPublic list_subscriptions_service(service_ids=service_ids, customer_id=customer_id, subscription_status=subscription_status, search=search, offset=offset, limit=limit, testmode=testmode)
+> PaginatedResultSubscriptionPublic list_subscriptions_service(service_ids=service_ids, customer_id=customer_id, subscription_status=subscription_status, search=search, article_category_ids=article_category_ids, article_ids=article_ids, offset=offset, limit=limit, testmode=testmode)
 
 List Subscriptions
 
@@ -696,13 +696,15 @@ with tiru_pay_service_api.ApiClient(configuration) as api_client:
     customer_id = 'customer_id_example' # str |  (optional)
     subscription_status = [tiru_pay_service_api.SubscriptionStatus()] # List[SubscriptionStatus] |  (optional)
     search = 'search_example' # str | Search on subscription id/title and customer name/email/phone (optional)
+    article_category_ids = ['article_category_ids_example'] # List[str] | Filter by article category ids (optional)
+    article_ids = ['article_ids_example'] # List[str] | Filter by article ids (optional)
     offset = 0 # int | Pagination offset (optional) (default to 0)
     limit = 100 # int | Pagination limit (optional) (default to 100)
     testmode = True # bool | ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles. (optional)
 
     try:
         # List Subscriptions
-        api_response = api_instance.list_subscriptions_service(service_ids=service_ids, customer_id=customer_id, subscription_status=subscription_status, search=search, offset=offset, limit=limit, testmode=testmode)
+        api_response = api_instance.list_subscriptions_service(service_ids=service_ids, customer_id=customer_id, subscription_status=subscription_status, search=search, article_category_ids=article_category_ids, article_ids=article_ids, offset=offset, limit=limit, testmode=testmode)
         print("The response of SubscriptionsApi->list_subscriptions_service:\n")
         pprint(api_response)
     except Exception as e:
@@ -720,6 +722,8 @@ Name | Type | Description  | Notes
  **customer_id** | **str**|  | [optional] 
  **subscription_status** | [**List[SubscriptionStatus]**](SubscriptionStatus.md)|  | [optional] 
  **search** | **str**| Search on subscription id/title and customer name/email/phone | [optional] 
+ **article_category_ids** | [**List[str]**](str.md)| Filter by article category ids | [optional] 
+ **article_ids** | [**List[str]**](str.md)| Filter by article ids | [optional] 
  **offset** | **int**| Pagination offset | [optional] [default to 0]
  **limit** | **int**| Pagination limit | [optional] [default to 100]
  **testmode** | **bool**| ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles. | [optional] 

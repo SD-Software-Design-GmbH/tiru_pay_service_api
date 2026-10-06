@@ -448,16 +448,6 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_admin_scope.py
-test/test_catalog_category_ref.py
-test/test_catalog_item_availability.py
-test/test_catalog_item_kind.py
-test/test_catalog_item_public.py
-test/test_coupon_category_public_extended.py
-test/test_paginated_result_catalog_item_public.py
-test/test_paginated_result_coupon_availability_public.py
-test/test_paginated_result_coupon_category_public_extended.py
-test/test_paginated_result_withdrawal_request_public.py
 tiru_pay_service_api/__init__.py
 tiru_pay_service_api/api/__init__.py
 tiru_pay_service_api/api/actions_api.py

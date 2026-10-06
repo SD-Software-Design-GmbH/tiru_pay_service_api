@@ -1,6 +1,6 @@
 [project]
 name = "tiru_pay_service_api"
-version = "1.0.13"
+version = "1.0.14"
 description = "TiruPay Service API"
 authors = [
   {name = "OpenAPI Generator Community",email = "team@openapitools.org"},

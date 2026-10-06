@@ -2300,6 +2300,8 @@ class SubscriptionsApi:
         customer_id: Optional[StrictStr] = None,
         subscription_status: Optional[List[SubscriptionStatus]] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search on subscription id/title and customer name/email/phone")] = None,
+        article_category_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article category ids")] = None,
+        article_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article ids")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles.")] = None,
@@ -2328,6 +2330,10 @@ class SubscriptionsApi:
         :type subscription_status: List[SubscriptionStatus]
         :param search: Search on subscription id/title and customer name/email/phone
         :type search: str
+        :param article_category_ids: Filter by article category ids
+        :type article_category_ids: List[str]
+        :param article_ids: Filter by article ids
+        :type article_ids: List[str]
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -2361,6 +2367,8 @@ class SubscriptionsApi:
             customer_id=customer_id,
             subscription_status=subscription_status,
             search=search,
+            article_category_ids=article_category_ids,
+            article_ids=article_ids,
             offset=offset,
             limit=limit,
             testmode=testmode,
@@ -2393,6 +2401,8 @@ class SubscriptionsApi:
         customer_id: Optional[StrictStr] = None,
         subscription_status: Optional[List[SubscriptionStatus]] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search on subscription id/title and customer name/email/phone")] = None,
+        article_category_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article category ids")] = None,
+        article_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article ids")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles.")] = None,
@@ -2421,6 +2431,10 @@ class SubscriptionsApi:
         :type subscription_status: List[SubscriptionStatus]
         :param search: Search on subscription id/title and customer name/email/phone
         :type search: str
+        :param article_category_ids: Filter by article category ids
+        :type article_category_ids: List[str]
+        :param article_ids: Filter by article ids
+        :type article_ids: List[str]
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -2454,6 +2468,8 @@ class SubscriptionsApi:
             customer_id=customer_id,
             subscription_status=subscription_status,
             search=search,
+            article_category_ids=article_category_ids,
+            article_ids=article_ids,
             offset=offset,
             limit=limit,
             testmode=testmode,
@@ -2486,6 +2502,8 @@ class SubscriptionsApi:
         customer_id: Optional[StrictStr] = None,
         subscription_status: Optional[List[SubscriptionStatus]] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search on subscription id/title and customer name/email/phone")] = None,
+        article_category_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article category ids")] = None,
+        article_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article ids")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles.")] = None,
@@ -2514,6 +2532,10 @@ class SubscriptionsApi:
         :type subscription_status: List[SubscriptionStatus]
         :param search: Search on subscription id/title and customer name/email/phone
         :type search: str
+        :param article_category_ids: Filter by article category ids
+        :type article_category_ids: List[str]
+        :param article_ids: Filter by article ids
+        :type article_ids: List[str]
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -2547,6 +2569,8 @@ class SubscriptionsApi:
             customer_id=customer_id,
             subscription_status=subscription_status,
             search=search,
+            article_category_ids=article_category_ids,
+            article_ids=article_ids,
             offset=offset,
             limit=limit,
             testmode=testmode,
@@ -2574,6 +2598,8 @@ class SubscriptionsApi:
         customer_id,
         subscription_status,
         search,
+        article_category_ids,
+        article_ids,
         offset,
         limit,
         testmode,
@@ -2588,6 +2614,8 @@ class SubscriptionsApi:
         _collection_formats: Dict[str, str] = {
             'service_ids': 'multi',
             'subscription_status': 'multi',
+            'article_category_ids': 'multi',
+            'article_ids': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -2616,6 +2644,14 @@ class SubscriptionsApi:
         if search is not None:
             
             _query_params.append(('search', search))
+            
+        if article_category_ids is not None:
+            
+            _query_params.append(('article_category_ids', article_category_ids))
+            
+        if article_ids is not None:
+            
+            _query_params.append(('article_ids', article_ids))
             
         if offset is not None:
             
