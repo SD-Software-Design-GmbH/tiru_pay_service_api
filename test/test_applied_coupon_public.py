@@ -45,7 +45,9 @@ class TestAppliedCouponPublic(unittest.TestCase):
                 discount_percentage_at_usage = ERROR_TO_EXAMPLE_VALUE,
                 discount_amount_at_usage = ERROR_TO_EXAMPLE_VALUE,
                 discount_amount_is_gross_at_usage = True,
-                total_discount_granted = ERROR_TO_EXAMPLE_VALUE
+                total_discount_granted = ERROR_TO_EXAMPLE_VALUE,
+                order_position_sort_order = 'sort_order',
+                has_unit_limitation = True
             )
         else:
             return AppliedCouponPublic(

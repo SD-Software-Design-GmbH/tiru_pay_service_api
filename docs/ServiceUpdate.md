@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **sev_desk_customer_category_field_id** | **str** |  | [optional] 
 **sev_desk_contact_person_id** | **str** |  | [optional] 
 **sev_desk_check_account_id** | **str** |  | [optional] 
+**sev_desk_letterpaper_id** | **str** |  | [optional] 
 **invoicing_street** | **str** |  | [optional] 
 **invoicing_postal_code** | **str** |  | [optional] 
 **invoicing_city** | **str** |  | [optional] 

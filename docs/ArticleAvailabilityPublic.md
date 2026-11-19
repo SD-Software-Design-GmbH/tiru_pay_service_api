@@ -1,6 +1,6 @@
 # ArticleAvailabilityPublic
 
-Schema for returning an article availability, with net_price and gross_price always populated via live derivation.
+Schema for returning an article availability, with net and gross prices always populated via live derivation, tier by tier.
 
 ## Properties
 
@@ -12,8 +12,11 @@ Name | Type | Description | Notes
 **tax_category_id** | **str** |  | 
 **country_code** | **str** |  | 
 **currency** | **str** |  | 
-**net_price** | **str** |  | 
-**gross_price** | **str** |  | 
+**net_price** | **str** | Net price of the first tier. | 
+**gross_price** | **str** | Gross price of the first tier. | 
+**net_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full net tier table in this country. | 
+**gross_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full gross tier table in this country. | 
+**price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How the tiers are billed: graduated or volume. | 
 **has_own_price** | **bool** |  | 
 **country** | [**CountryPublic**](CountryPublic.md) |  | 
 

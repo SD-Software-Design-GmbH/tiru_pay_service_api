@@ -37,10 +37,11 @@ class TestArticleExtension(unittest.TestCase):
             return ArticleExtension(
                 deleted_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 deleted_by = '',
+                price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                price_is_gross = True,
+                price_tier_mode = 'graduated',
                 name = '0',
                 description = '0',
-                net_price = ERROR_TO_EXAMPLE_VALUE,
-                gross_price = ERROR_TO_EXAMPLE_VALUE,
                 allow_multiple = True,
                 hidden = True,
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),

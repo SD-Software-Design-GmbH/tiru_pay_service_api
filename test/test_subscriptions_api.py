@@ -61,6 +61,13 @@ class TestSubscriptionsApi(unittest.TestCase):
         """
         pass
 
+    def test_end_subscription_trial_service(self) -> None:
+        """Test case for end_subscription_trial_service
+
+        End Trial
+        """
+        pass
+
     def test_get_orders_of_subscription_service(self) -> None:
         """Test case for get_orders_of_subscription_service
 
@@ -114,6 +121,13 @@ class TestSubscriptionsApi(unittest.TestCase):
         """Test case for update_subscription_mandate_service
 
         Update Subscription Mandate
+        """
+        pass
+
+    def test_update_subscription_trial_service(self) -> None:
+        """Test case for update_subscription_trial_service
+
+        Change Trial End
         """
         pass
 

@@ -25,6 +25,7 @@ from tiru_pay_service_api.models.customer_public import CustomerPublic
 from tiru_pay_service_api.models.customer_update import CustomerUpdate
 from tiru_pay_service_api.models.feature_assignment_public_filled import FeatureAssignmentPublicFilled
 from tiru_pay_service_api.models.paginated_result_customer_public import PaginatedResultCustomerPublic
+from tiru_pay_service_api.models.trial_eligibility import TrialEligibility
 from tiru_pay_service_api.models.user_base import UserBase
 
 from tiru_pay_service_api.api_client import ApiClient, RequestSerialized
@@ -835,6 +836,290 @@ class CustomersApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/customers/{customer_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_customer_trial_eligibility_service(
+        self,
+        customer_id: StrictStr,
+        article_id: Annotated[StrictStr, Field(description="The article the customer would start a Trial of.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TrialEligibility:
+        """Check Trial Eligibility
+
+        Check whether a customer can start a Trial of an article.  Use it to decide whether to offer a \"try for free\" option. If not, the reason tells why: the article offers no Trial, the customer already holds a paid plan of the article's category, or the customer already used the one Trial of the category.  Args:     customer_id (str): The customer.     session (Session): Database session.     principal (CachedUserSchema): The calling user or service.     scope_service_ids (list[str] | None): Services the principal may read.     article_id (str): The article the customer would start a Trial of.  Returns:     TrialEligibility: Whether the customer can start the Trial, and why not.  Raises:     HTTPException: 404 if the customer does not exist or is not visible to the principal.
+
+        :param customer_id: (required)
+        :type customer_id: str
+        :param article_id: The article the customer would start a Trial of. (required)
+        :type article_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_customer_trial_eligibility_service_serialize(
+            customer_id=customer_id,
+            article_id=article_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TrialEligibility",
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_customer_trial_eligibility_service_with_http_info(
+        self,
+        customer_id: StrictStr,
+        article_id: Annotated[StrictStr, Field(description="The article the customer would start a Trial of.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TrialEligibility]:
+        """Check Trial Eligibility
+
+        Check whether a customer can start a Trial of an article.  Use it to decide whether to offer a \"try for free\" option. If not, the reason tells why: the article offers no Trial, the customer already holds a paid plan of the article's category, or the customer already used the one Trial of the category.  Args:     customer_id (str): The customer.     session (Session): Database session.     principal (CachedUserSchema): The calling user or service.     scope_service_ids (list[str] | None): Services the principal may read.     article_id (str): The article the customer would start a Trial of.  Returns:     TrialEligibility: Whether the customer can start the Trial, and why not.  Raises:     HTTPException: 404 if the customer does not exist or is not visible to the principal.
+
+        :param customer_id: (required)
+        :type customer_id: str
+        :param article_id: The article the customer would start a Trial of. (required)
+        :type article_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_customer_trial_eligibility_service_serialize(
+            customer_id=customer_id,
+            article_id=article_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TrialEligibility",
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_customer_trial_eligibility_service_without_preload_content(
+        self,
+        customer_id: StrictStr,
+        article_id: Annotated[StrictStr, Field(description="The article the customer would start a Trial of.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Check Trial Eligibility
+
+        Check whether a customer can start a Trial of an article.  Use it to decide whether to offer a \"try for free\" option. If not, the reason tells why: the article offers no Trial, the customer already holds a paid plan of the article's category, or the customer already used the one Trial of the category.  Args:     customer_id (str): The customer.     session (Session): Database session.     principal (CachedUserSchema): The calling user or service.     scope_service_ids (list[str] | None): Services the principal may read.     article_id (str): The article the customer would start a Trial of.  Returns:     TrialEligibility: Whether the customer can start the Trial, and why not.  Raises:     HTTPException: 404 if the customer does not exist or is not visible to the principal.
+
+        :param customer_id: (required)
+        :type customer_id: str
+        :param article_id: The article the customer would start a Trial of. (required)
+        :type article_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_customer_trial_eligibility_service_serialize(
+            customer_id=customer_id,
+            article_id=article_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TrialEligibility",
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_customer_trial_eligibility_service_serialize(
+        self,
+        customer_id,
+        article_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if customer_id is not None:
+            _path_params['customer_id'] = customer_id
+        # process the query parameters
+        if article_id is not None:
+            
+            _query_params.append(('article_id', article_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/customers/{customer_id}/trial-eligibility',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

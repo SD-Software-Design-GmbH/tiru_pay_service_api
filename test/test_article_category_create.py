@@ -38,6 +38,8 @@ class TestArticleCategoryCreate(unittest.TestCase):
                 name = '',
                 description = '',
                 excluded_from_referral_spend = True,
+                unique_subscription = True,
+                trial_once = True,
                 service_id = '',
                 features = [
                     null

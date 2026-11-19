@@ -48,11 +48,15 @@ class TestOrderCreate(unittest.TestCase):
                         tax_category_id = '', 
                         quantity = null, 
                         unit_price = null, 
+                        unit_price_after_trial = null, 
                         sort_order = 56, 
                         overwrite_name = '', 
                         overwrite_description = '', )
                     ],
-                valid_till = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                valid_till = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                start_trial = True,
+                trial_duration_value = 0.0,
+                trial_duration_unit = 'day'
             )
         else:
             return OrderCreate(

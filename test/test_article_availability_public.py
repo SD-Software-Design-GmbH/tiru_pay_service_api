@@ -43,6 +43,9 @@ class TestArticleAvailabilityPublic(unittest.TestCase):
                 currency = '',
                 net_price = ERROR_TO_EXAMPLE_VALUE,
                 gross_price = ERROR_TO_EXAMPLE_VALUE,
+                net_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                gross_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                price_tier_mode = 'graduated',
                 has_own_price = True,
                 country = tiru_pay_service_api.models.country_public.CountryPublic(
                     country_code = '', 
@@ -60,6 +63,9 @@ class TestArticleAvailabilityPublic(unittest.TestCase):
                 currency = '',
                 net_price = ERROR_TO_EXAMPLE_VALUE,
                 gross_price = ERROR_TO_EXAMPLE_VALUE,
+                net_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                gross_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                price_tier_mode = 'graduated',
                 has_own_price = True,
                 country = tiru_pay_service_api.models.country_public.CountryPublic(
                     country_code = '', 

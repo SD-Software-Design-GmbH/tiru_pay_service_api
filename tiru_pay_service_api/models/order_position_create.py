@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from tiru_pay_service_api.models.quantity import Quantity
 from tiru_pay_service_api.models.unit_price import UnitPrice
+from tiru_pay_service_api.models.unit_price_after_trial import UnitPriceAfterTrial
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -35,11 +36,12 @@ class OrderPositionCreate(BaseModel):
     tax_category_id: Optional[StrictStr] = None
     quantity: Optional[Quantity] = None
     unit_price: Optional[UnitPrice] = None
+    unit_price_after_trial: Optional[UnitPriceAfterTrial] = None
     sort_order: Optional[StrictInt] = 0
     overwrite_name: Optional[StrictStr] = None
     overwrite_description: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["article_id", "article_extension_id", "balance_usage_id", "tax_category_id", "quantity", "unit_price", "sort_order", "overwrite_name", "overwrite_description"]
+    __properties: ClassVar[List[str]] = ["article_id", "article_extension_id", "balance_usage_id", "tax_category_id", "quantity", "unit_price", "unit_price_after_trial", "sort_order", "overwrite_name", "overwrite_description"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +90,9 @@ class OrderPositionCreate(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of unit_price
         if self.unit_price:
             _dict['unit_price'] = self.unit_price.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of unit_price_after_trial
+        if self.unit_price_after_trial:
+            _dict['unit_price_after_trial'] = self.unit_price_after_trial.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -118,6 +123,11 @@ class OrderPositionCreate(BaseModel):
         if self.unit_price is None and "unit_price" in self.model_fields_set:
             _dict['unit_price'] = None
 
+        # set to None if unit_price_after_trial (nullable) is None
+        # and model_fields_set contains the field
+        if self.unit_price_after_trial is None and "unit_price_after_trial" in self.model_fields_set:
+            _dict['unit_price_after_trial'] = None
+
         # set to None if overwrite_name (nullable) is None
         # and model_fields_set contains the field
         if self.overwrite_name is None and "overwrite_name" in self.model_fields_set:
@@ -146,6 +156,7 @@ class OrderPositionCreate(BaseModel):
             "tax_category_id": obj.get("tax_category_id"),
             "quantity": Quantity.from_dict(obj["quantity"]) if obj.get("quantity") is not None else None,
             "unit_price": UnitPrice.from_dict(obj["unit_price"]) if obj.get("unit_price") is not None else None,
+            "unit_price_after_trial": UnitPriceAfterTrial.from_dict(obj["unit_price_after_trial"]) if obj.get("unit_price_after_trial") is not None else None,
             "sort_order": obj.get("sort_order") if obj.get("sort_order") is not None else 0,
             "overwrite_name": obj.get("overwrite_name"),
             "overwrite_description": obj.get("overwrite_description")

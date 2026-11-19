@@ -9,8 +9,11 @@ Name | Type | Description | Notes
 **id** | **str** |  | 
 **name** | **str** |  | 
 **description** | **str** |  | [optional] 
-**net_price** | **str** |  | [optional] 
-**gross_price** | **str** |  | [optional] 
+**net_price** | **str** | Net price of the first tier, if priced net. | [optional] 
+**gross_price** | **str** | Gross price of the first tier, if priced gross. | [optional] 
+**net_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full net tier table, if priced net. | [optional] 
+**gross_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full gross tier table, if priced gross. | [optional] 
+**price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How the tiers are billed: graduated or volume. | [optional] 
 **allow_multiple** | **bool** |  | 
 **interval** | [**Interval**](Interval.md) |  | [optional] 
 **article_id** | **str** |  | 

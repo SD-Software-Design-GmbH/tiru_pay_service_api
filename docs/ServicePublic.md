@@ -28,6 +28,8 @@ Name | Type | Description | Notes
 **sev_desk_customer_category_field_id** | **str** |  | [optional] 
 **sev_desk_contact_person_id** | **str** |  | [optional] 
 **sev_desk_check_account_id** | **str** |  | [optional] 
+**sev_desk_letterpaper_id** | **str** |  | [optional] 
+**has_invoicing_api_token** | **bool** | Whether an invoicing API token is stored - the token itself is never returned | [optional] [default to False]
 **invoicing_vat_id** | **str** |  | [optional] 
 **invoicing_tax_id** | **str** |  | [optional] 
 **invoicing_iban** | **str** |  | [optional] 

@@ -31,7 +31,11 @@ Name | Type | Description | Notes
 **subscription_id** | **str** |  | [optional] 
 **ext_invoice_id** | **str** |  | 
 **ext_invoice_ids** | **List[Dict[str, object]]** |  | 
+**invoice_number** | **str** | Number of the currently active invoice, if one was issued. | [optional] 
 **order_title** | **str** |  | [optional] 
+**is_trial** | **bool** |  | [optional] [default to False]
+**trial_duration_value** | **int** |  | [optional] 
+**trial_duration_unit** | [**Interval**](Interval.md) |  | [optional] 
 **country_code** | **str** |  | [optional] 
 **tax_country** | [**CountryPublic**](CountryPublic.md) | Country the order is taxed in: the order&#39;s country override, else the country of the customer who pays. | [optional] 
 **testmode** | **bool** |  | 

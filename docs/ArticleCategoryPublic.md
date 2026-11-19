@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **name** | **str** |  | 
 **description** | **str** |  | [optional] 
 **excluded_from_referral_spend** | **bool** |  | [optional] [default to False]
+**unique_subscription** | **bool** |  | [optional] [default to False]
+**trial_once** | **bool** |  | [optional] [default to False]
 **feature_links** | [**List[ArticleCategoryFeatureLinkPublic]**](ArticleCategoryFeatureLinkPublic.md) |  | [optional] 
 **service_id** | **str** |  | 
 **created_at** | **datetime** |  | 

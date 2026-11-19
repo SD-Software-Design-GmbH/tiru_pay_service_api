@@ -54,8 +54,9 @@ class CouponPublicExtended(BaseModel):
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     redemptions_count: Optional[StrictInt] = Field(default=0, description="Number of times this coupon has been redeemed.")
+    has_unit_limitation: Optional[StrictBool] = Field(default=False, description="True if an availability caps how many units the coupon discounts.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "coupon_type", "discount_percentage", "discount_amount", "discount_amount_is_gross", "currency_code", "valid_from", "valid_until", "recurring_discount", "max_redemptions", "first_order_only", "max_redemptions_per_subscription", "coupon_id", "service_id", "code", "is_global", "coupon_category_id", "min_order_amount", "created_at", "updated_at", "name_translations", "description_translations", "redemptions_count"]
+    __properties: ClassVar[List[str]] = ["name", "description", "coupon_type", "discount_percentage", "discount_amount", "discount_amount_is_gross", "currency_code", "valid_from", "valid_until", "recurring_discount", "max_redemptions", "first_order_only", "max_redemptions_per_subscription", "coupon_id", "service_id", "code", "is_global", "coupon_category_id", "min_order_amount", "created_at", "updated_at", "name_translations", "description_translations", "redemptions_count", "has_unit_limitation"]
 
     @field_validator('discount_percentage', mode="before")
     def discount_percentage_validate_regular_expression(cls, value):
@@ -223,7 +224,8 @@ class CouponPublicExtended(BaseModel):
             "updated_at": obj.get("updated_at"),
             "name_translations": obj.get("name_translations"),
             "description_translations": obj.get("description_translations"),
-            "redemptions_count": obj.get("redemptions_count") if obj.get("redemptions_count") is not None else 0
+            "redemptions_count": obj.get("redemptions_count") if obj.get("redemptions_count") is not None else 0,
+            "has_unit_limitation": obj.get("has_unit_limitation") if obj.get("has_unit_limitation") is not None else False
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

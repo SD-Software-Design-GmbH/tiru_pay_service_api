@@ -18,8 +18,13 @@ Name | Type | Description | Notes
 **total_price** | **str** |  | 
 **discount_amount** | **str** |  | 
 **total_price_after_discount** | **str** |  | 
+**price_tier_from** | **int** | from_quantity of the price tier this position bills; null for a flat or manually priced position. | [optional] 
+**price_tier_group_id** | **str** | Shared by the positions created from one tiered position request; null otherwise. | [optional] 
+**unit_price_after_trial** | **str** | Trial orders only: net unit price per period once the Trial continues as a paid plan. None charges the catalog price. | [optional] 
 **tax_rate** | **str** | Tax rate percentage applicable to this position. | [optional] 
 **gross_price_after_discount** | **str** | total_price_after_discount converted to gross (tax-included) using tax_rate. None whenever tax_rate is None. | [optional] 
+**regular_total_price** | **str** | Trial orders only: net price of the position per period once the Trial continues as a paid plan: unit_price_after_trial, else today&#39;s catalog price. The position itself costs nothing. None for other orders. | [optional] 
+**regular_discount_amount** | **str** | Trial orders only: net discount of the order&#39;s coupon on regular_total_price, for the first paid period after the Trial. 0 if the coupon is no longer valid at the end of the Trial. | [optional] 
 **article** | [**ArticlePublicLite**](ArticlePublicLite.md) |  | [optional] 
 **article_extension** | [**ArticleExtensionPublicLite**](ArticleExtensionPublicLite.md) |  | [optional] 
 

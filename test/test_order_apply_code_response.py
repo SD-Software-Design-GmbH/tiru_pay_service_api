@@ -48,6 +48,8 @@ class TestOrderApplyCodeResponse(unittest.TestCase):
                 total_discount = ERROR_TO_EXAMPLE_VALUE,
                 total_amount_after_discount = ERROR_TO_EXAMPLE_VALUE,
                 total_tax_after_discount = ERROR_TO_EXAMPLE_VALUE,
+                gross_price = ERROR_TO_EXAMPLE_VALUE,
+                gross_price_before_discount = ERROR_TO_EXAMPLE_VALUE,
                 credit_balance_used = ERROR_TO_EXAMPLE_VALUE,
                 customer_id = '',
                 paying_customer = tiru_pay_service_api.models.customer_public_lite.CustomerPublicLite(
@@ -57,7 +59,6 @@ class TestOrderApplyCodeResponse(unittest.TestCase):
                     last_name = '', 
                     company_name = '', ),
                 paying_customer_anonymized = True,
-                cancellation_reason = 'too_expensive',
                 currency_code = '',
                 applied_coupon = ERROR_TO_EXAMPLE_VALUE,
                 applied_referral_code = tiru_pay_service_api.models.applied_referral_code_public.AppliedReferralCodePublic(
@@ -75,7 +76,11 @@ class TestOrderApplyCodeResponse(unittest.TestCase):
                 ext_invoice_ids = [
                     { }
                     ],
+                invoice_number = '',
                 order_title = '',
+                is_trial = True,
+                trial_duration_value = 56,
+                trial_duration_unit = 'day',
                 country_code = '',
                 tax_country = tiru_pay_service_api.models.country_public.CountryPublic(
                     country_code = '', 
@@ -165,9 +170,10 @@ class TestOrderApplyCodeResponse(unittest.TestCase):
                 total_discount = ERROR_TO_EXAMPLE_VALUE,
                 total_amount_after_discount = ERROR_TO_EXAMPLE_VALUE,
                 total_tax_after_discount = ERROR_TO_EXAMPLE_VALUE,
+                gross_price = ERROR_TO_EXAMPLE_VALUE,
+                gross_price_before_discount = ERROR_TO_EXAMPLE_VALUE,
                 credit_balance_used = ERROR_TO_EXAMPLE_VALUE,
                 customer_id = '',
-                cancellation_reason = 'too_expensive',
                 currency_code = '',
                 ext_invoice_id = '',
                 ext_invoice_ids = [

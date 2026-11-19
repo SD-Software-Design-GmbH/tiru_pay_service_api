@@ -702,6 +702,7 @@ class TaxApi:
         invoice_date_to: Annotated[Optional[date], Field(description="Filter tax entries with invoice_date on or before this date.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort the summary section by this field.")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort direction for the summary section.")] = None,
+        mark_as_processed: Annotated[Optional[StrictBool], Field(description="Mark exactly the exported tax entries as processed once the file is stored, like POST /tax/process-next-tax. Admin only, needs write access to every exported service.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -737,6 +738,8 @@ class TaxApi:
         :type sort_by: str
         :param sort_order: Sort direction for the summary section.
         :type sort_order: str
+        :param mark_as_processed: Mark exactly the exported tax entries as processed once the file is stored, like POST /tax/process-next-tax. Admin only, needs write access to every exported service.
+        :type mark_as_processed: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -769,6 +772,7 @@ class TaxApi:
             invoice_date_to=invoice_date_to,
             sort_by=sort_by,
             sort_order=sort_order,
+            mark_as_processed=mark_as_processed,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -803,6 +807,7 @@ class TaxApi:
         invoice_date_to: Annotated[Optional[date], Field(description="Filter tax entries with invoice_date on or before this date.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort the summary section by this field.")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort direction for the summary section.")] = None,
+        mark_as_processed: Annotated[Optional[StrictBool], Field(description="Mark exactly the exported tax entries as processed once the file is stored, like POST /tax/process-next-tax. Admin only, needs write access to every exported service.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -838,6 +843,8 @@ class TaxApi:
         :type sort_by: str
         :param sort_order: Sort direction for the summary section.
         :type sort_order: str
+        :param mark_as_processed: Mark exactly the exported tax entries as processed once the file is stored, like POST /tax/process-next-tax. Admin only, needs write access to every exported service.
+        :type mark_as_processed: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -870,6 +877,7 @@ class TaxApi:
             invoice_date_to=invoice_date_to,
             sort_by=sort_by,
             sort_order=sort_order,
+            mark_as_processed=mark_as_processed,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -904,6 +912,7 @@ class TaxApi:
         invoice_date_to: Annotated[Optional[date], Field(description="Filter tax entries with invoice_date on or before this date.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort the summary section by this field.")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort direction for the summary section.")] = None,
+        mark_as_processed: Annotated[Optional[StrictBool], Field(description="Mark exactly the exported tax entries as processed once the file is stored, like POST /tax/process-next-tax. Admin only, needs write access to every exported service.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -939,6 +948,8 @@ class TaxApi:
         :type sort_by: str
         :param sort_order: Sort direction for the summary section.
         :type sort_order: str
+        :param mark_as_processed: Mark exactly the exported tax entries as processed once the file is stored, like POST /tax/process-next-tax. Admin only, needs write access to every exported service.
+        :type mark_as_processed: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -971,6 +982,7 @@ class TaxApi:
             invoice_date_to=invoice_date_to,
             sort_by=sort_by,
             sort_order=sort_order,
+            mark_as_processed=mark_as_processed,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1000,6 +1012,7 @@ class TaxApi:
         invoice_date_to,
         sort_by,
         sort_order,
+        mark_as_processed,
         _request_auth,
         _content_type,
         _headers,
@@ -1078,6 +1091,10 @@ class TaxApi:
         if sort_order is not None:
             
             _query_params.append(('sort_order', sort_order))
+            
+        if mark_as_processed is not None:
+            
+            _query_params.append(('mark_as_processed', mark_as_processed))
             
         # process the header parameters
         # process the form parameters

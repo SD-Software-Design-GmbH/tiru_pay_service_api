@@ -1,6 +1,6 @@
 # OrderPositionSortOrder
 
-Sort order of the order positions
+Order in which positions draw on a coupon's unit_limitation.  Only matters when an availability caps the discounted units: the positions first in this order get the discount until the limit runs out.
 
 ## Enum
 

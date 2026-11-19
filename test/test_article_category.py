@@ -40,6 +40,8 @@ class TestArticleCategory(unittest.TestCase):
                 name = '0',
                 description = '0',
                 excluded_from_referral_spend = True,
+                unique_subscription = True,
+                trial_once = True,
                 service_id = '',
                 name_translations = {
                     'key' : ''

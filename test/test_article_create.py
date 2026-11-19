@@ -37,15 +37,38 @@ class TestArticleCreate(unittest.TestCase):
             return ArticleCreate(
                 name = '0',
                 description = '0',
-                net_price = None,
-                gross_price = None,
                 hidden = True,
                 is_subscription = True,
                 allow_multiple = True,
+                net_price = None,
+                gross_price = None,
+                net_price_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                gross_price_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                price_tier_mode = 'graduated',
                 article_category_id = '',
                 interval = 'day',
                 min_term_periods = 56,
+                is_free_tier = True,
+                free_tier_fallback = True,
+                free_tier_requires_payment_details = True,
+                trial_enabled = True,
+                trial_duration_value = 56,
+                trial_duration_unit = 'day',
+                trial_end_action = 'convert',
+                trial_requires_payment_details = True,
+                trial_reminder_days = 56,
                 features = [
+                    null
+                    ],
+                trial_features = [
                     null
                     ],
                 balance_topups = [

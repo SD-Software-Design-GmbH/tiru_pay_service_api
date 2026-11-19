@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from tiru_pay_service_api.models.coupon_public import CouponPublic
+from tiru_pay_service_api.models.order_position_sort_order import OrderPositionSortOrder
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -41,8 +42,10 @@ class AppliedCouponPublic(BaseModel):
     discount_amount_at_usage: Optional[Annotated[str, Field(strict=True)]] = None
     discount_amount_is_gross_at_usage: Optional[StrictBool] = None
     total_discount_granted: Annotated[str, Field(strict=True)]
+    order_position_sort_order: Optional[OrderPositionSortOrder] = Field(default=None, description="Order in which positions drew on a unit_limitation when the discount was calculated.")
+    has_unit_limitation: Optional[StrictBool] = Field(default=False, description="True if the coupon caps how many units it discounts, so order_position_sort_order matters.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "coupon_id", "coupon", "order_id", "user_id", "service_id", "applied_at", "discount_percentage_at_usage", "discount_amount_at_usage", "discount_amount_is_gross_at_usage", "total_discount_granted"]
+    __properties: ClassVar[List[str]] = ["id", "coupon_id", "coupon", "order_id", "user_id", "service_id", "applied_at", "discount_percentage_at_usage", "discount_amount_at_usage", "discount_amount_is_gross_at_usage", "total_discount_granted", "order_position_sort_order", "has_unit_limitation"]
 
     @field_validator('discount_percentage_at_usage', mode="before")
     def discount_percentage_at_usage_validate_regular_expression(cls, value):
@@ -167,7 +170,9 @@ class AppliedCouponPublic(BaseModel):
             "discount_percentage_at_usage": obj.get("discount_percentage_at_usage"),
             "discount_amount_at_usage": obj.get("discount_amount_at_usage"),
             "discount_amount_is_gross_at_usage": obj.get("discount_amount_is_gross_at_usage"),
-            "total_discount_granted": obj.get("total_discount_granted")
+            "total_discount_granted": obj.get("total_discount_granted"),
+            "order_position_sort_order": obj.get("order_position_sort_order"),
+            "has_unit_limitation": obj.get("has_unit_limitation") if obj.get("has_unit_limitation") is not None else False
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

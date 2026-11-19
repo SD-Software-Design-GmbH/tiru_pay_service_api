@@ -9,14 +9,27 @@ Name | Type | Description | Notes
 **id** | **str** |  | 
 **name** | **str** |  | 
 **description** | **str** |  | [optional] 
-**net_price** | **str** |  | [optional] 
-**gross_price** | **str** |  | [optional] 
+**net_price** | **str** | Net price of the first tier, if priced net. | [optional] 
+**gross_price** | **str** | Gross price of the first tier, if priced gross. | [optional] 
+**net_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full net tier table, if priced net. | [optional] 
+**gross_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full gross tier table, if priced gross. | [optional] 
+**price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How the tiers are billed: graduated or volume. | [optional] 
 **is_subscription** | **bool** |  | 
 **allow_multiple** | **bool** |  | 
 **interval** | [**Interval**](Interval.md) |  | [optional] 
 **min_term_periods** | **int** |  | [optional] 
+**is_free_tier** | **bool** |  | [optional] [default to False]
+**free_tier_fallback** | **bool** |  | [optional] [default to False]
+**free_tier_requires_payment_details** | **bool** |  | [optional] [default to False]
+**trial_enabled** | **bool** |  | [optional] [default to False]
+**trial_duration_value** | **int** |  | [optional] 
+**trial_duration_unit** | [**Interval**](Interval.md) |  | [optional] 
+**trial_end_action** | [**TrialEndAction**](TrialEndAction.md) |  | [optional] 
+**trial_requires_payment_details** | **bool** |  | [optional] [default to False]
+**trial_reminder_days** | **int** |  | [optional] [default to 3]
 **article_category_id** | **str** |  | 
 **feature_links** | [**List[ArticleFeatureLinkPublic]**](ArticleFeatureLinkPublic.md) | list of features with their values | [optional] 
+**trial_feature_links** | [**List[ArticleTrialFeatureLinkPublic]**](ArticleTrialFeatureLinkPublic.md) | Trial only: feature values that replace the regular values during a Trial | [optional] 
 **balance_topup_links** | [**List[ArticleBalanceTopupPublic]**](ArticleBalanceTopupPublic.md) | list of balance topups this article provides | [optional] 
 **payg_activation_links** | [**List[ArticlePaygActivationPublic]**](ArticlePaygActivationPublic.md) | list of PAYG activations this article triggers | [optional] 
 **document_links** | [**List[ArticleDocumentLinkPublicExtended]**](ArticleDocumentLinkPublicExtended.md) | list of documents this article unlocks | [optional] 

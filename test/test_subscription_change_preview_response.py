@@ -39,6 +39,7 @@ class TestSubscriptionChangePreviewResponse(unittest.TestCase):
                 is_upgrade = True,
                 effective_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 current_price = ERROR_TO_EXAMPLE_VALUE,
+                current_price_gross = ERROR_TO_EXAMPLE_VALUE,
                 new_price = ERROR_TO_EXAMPLE_VALUE,
                 new_price_gross = ERROR_TO_EXAMPLE_VALUE,
                 coupon = ERROR_TO_EXAMPLE_VALUE,
@@ -47,7 +48,8 @@ class TestSubscriptionChangePreviewResponse(unittest.TestCase):
                         field = '', 
                         message = '', )
                     ],
-                pro_rata_refund = ERROR_TO_EXAMPLE_VALUE
+                pro_rata_refund = ERROR_TO_EXAMPLE_VALUE,
+                pro_rata_refund_net = ERROR_TO_EXAMPLE_VALUE
             )
         else:
             return SubscriptionChangePreviewResponse(

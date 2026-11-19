@@ -40,13 +40,32 @@ class TestArticlePublic(unittest.TestCase):
                 description = '',
                 net_price = ERROR_TO_EXAMPLE_VALUE,
                 gross_price = ERROR_TO_EXAMPLE_VALUE,
+                net_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                gross_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                price_tier_mode = 'graduated',
                 is_subscription = True,
                 allow_multiple = True,
                 interval = 'day',
                 min_term_periods = 56,
+                is_free_tier = True,
+                free_tier_fallback = True,
+                free_tier_requires_payment_details = True,
+                trial_enabled = True,
+                trial_duration_value = 56,
+                trial_duration_unit = 'day',
+                trial_end_action = 'convert',
+                trial_requires_payment_details = True,
+                trial_reminder_days = 56,
                 article_category_id = '',
                 feature_links = [
                     tiru_pay_service_api.models.article_feature_link_public.ArticleFeatureLinkPublic(
+                        feature_id = '', 
+                        value_bool = True, 
+                        value_int = 56, 
+                        value = null, )
+                    ],
+                trial_feature_links = [
+                    tiru_pay_service_api.models.article_trial_feature_link_public.ArticleTrialFeatureLinkPublic(
                         feature_id = '', 
                         value_bool = True, 
                         value_int = 56, 

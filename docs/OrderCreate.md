@@ -13,6 +13,9 @@ Name | Type | Description | Notes
 **country_code** | **str** |  | [optional] 
 **items** | [**List[OrderPositionCreate]**](OrderPositionCreate.md) |  | [optional] 
 **valid_till** | **datetime** |  | [optional] 
+**start_trial** | **bool** | Start a Trial of the order&#39;s subscription article instead of buying it right away. The article must offer a Trial and the customer must be eligible. | [optional] [default to False]
+**trial_duration_value** | **int** | Trial length for this order, overriding the article&#39;s. Only with start_trial. | [optional] 
+**trial_duration_unit** | [**Interval**](Interval.md) | Unit of trial_duration_value. Only with start_trial. | [optional] 
 
 ## Example
 

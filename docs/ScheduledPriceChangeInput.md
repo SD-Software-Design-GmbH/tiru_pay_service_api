@@ -15,6 +15,9 @@ Name | Type | Description | Notes
 **payg_change_field** | [**PaygChangeField**](PaygChangeField.md) | Set to target a PAYG plan condition field instead of a price. | [optional] 
 **new_price** | [**NewPrice**](NewPrice.md) |  | [optional] 
 **new_price_gross_amount** | [**NewPriceGrossAmount**](NewPriceGrossAmount.md) |  | [optional] 
+**new_price_net_tiers** | [**List[PriceTierInput]**](PriceTierInput.md) | The new net price tier table. Only valid for article_id/article_extension_id/article_availability_id targets. | [optional] 
+**new_price_gross_tiers** | [**List[PriceTierInput]**](PriceTierInput.md) | The new gross price tier table. Only valid for article_id/article_extension_id/article_availability_id targets. | [optional] 
+**new_price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How the new tiers are billed: graduated (default) or volume. Ignored for a flat price. | [optional] 
 **new_currency** | **str** | Only valid together with article_availability_id. Lets an availability that currently inherits the base currency switch to its own ISO 4217 currency. | [optional] 
 **new_unit_scale** | **int** | The new unit_scale. Required for payg_change_field&#x3D;UNIT_SCALE, not used otherwise. | [optional] 
 

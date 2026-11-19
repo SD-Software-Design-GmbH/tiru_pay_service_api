@@ -62,7 +62,8 @@ class TestCouponPublicExtended(unittest.TestCase):
                 description_translations = {
                     'key' : ''
                     },
-                redemptions_count = 56
+                redemptions_count = 56,
+                has_unit_limitation = True
             )
         else:
             return CouponPublicExtended(

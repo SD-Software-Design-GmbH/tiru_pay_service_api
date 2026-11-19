@@ -24,6 +24,8 @@ from tiru_pay_service_api.models.article_availability_ref_public import ArticleA
 from tiru_pay_service_api.models.article_extension_public_lite import ArticleExtensionPublicLite
 from tiru_pay_service_api.models.article_public_lite import ArticlePublicLite
 from tiru_pay_service_api.models.payg_change_field import PaygChangeField
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
+from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -40,10 +42,16 @@ class ScheduledPriceChangePublic(BaseModel):
     payg_plan_id: Optional[StrictStr] = None
     payg_plan_price_id: Optional[StrictStr] = None
     payg_change_field: Optional[PaygChangeField] = None
-    old_price: Optional[Annotated[str, Field(strict=True)]] = None
-    old_price_gross_amount: Optional[Annotated[str, Field(strict=True)]] = None
-    new_price: Optional[Annotated[str, Field(strict=True)]] = None
-    new_price_gross_amount: Optional[Annotated[str, Field(strict=True)]] = None
+    old_price_net_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Old net price of the first tier, if net.")
+    old_price_gross_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Old gross price of the first tier, if gross.")
+    old_price_net_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Old net tier table, if net.")
+    old_price_gross_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Old gross tier table, if gross.")
+    old_price_tier_mode: Optional[PriceTierMode] = None
+    new_price_net_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="New net price of the first tier, if net.")
+    new_price_gross_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="New gross price of the first tier, if gross.")
+    new_price_net_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="New net tier table, if net.")
+    new_price_gross_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="New gross tier table, if gross.")
+    new_price_tier_mode: Optional[PriceTierMode] = None
     new_currency: Optional[StrictStr] = None
     old_unit_scale: Optional[StrictInt] = None
     new_unit_scale: Optional[StrictInt] = None
@@ -55,10 +63,10 @@ class ScheduledPriceChangePublic(BaseModel):
     tax_rate: Optional[Annotated[str, Field(strict=True)]] = None
     currency: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "article_id", "article_extension_id", "article_availability_id", "payg_plan_price_item_id", "payg_plan_id", "payg_plan_price_id", "payg_change_field", "old_price", "old_price_gross_amount", "new_price", "new_price_gross_amount", "new_currency", "old_unit_scale", "new_unit_scale", "article", "article_extension", "article_availability", "old_price_gross", "new_price_gross", "tax_rate", "currency"]
+    __properties: ClassVar[List[str]] = ["id", "article_id", "article_extension_id", "article_availability_id", "payg_plan_price_item_id", "payg_plan_id", "payg_plan_price_id", "payg_change_field", "old_price_net_amount", "old_price_gross_amount", "old_price_net_tiers", "old_price_gross_tiers", "old_price_tier_mode", "new_price_net_amount", "new_price_gross_amount", "new_price_net_tiers", "new_price_gross_tiers", "new_price_tier_mode", "new_currency", "old_unit_scale", "new_unit_scale", "article", "article_extension", "article_availability", "old_price_gross", "new_price_gross", "tax_rate", "currency"]
 
-    @field_validator('old_price', mode="before")
-    def old_price_validate_regular_expression(cls, value):
+    @field_validator('old_price_net_amount', mode="before")
+    def old_price_net_amount_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
@@ -77,8 +85,8 @@ class ScheduledPriceChangePublic(BaseModel):
             raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
         return value
 
-    @field_validator('new_price', mode="before")
-    def new_price_validate_regular_expression(cls, value):
+    @field_validator('new_price_net_amount', mode="before")
+    def new_price_net_amount_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
@@ -168,6 +176,30 @@ class ScheduledPriceChangePublic(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in old_price_net_tiers (list)
+        _items = []
+        if self.old_price_net_tiers:
+            for _item_old_price_net_tiers in self.old_price_net_tiers:
+                _items.append(_item_old_price_net_tiers.to_dict() if _item_old_price_net_tiers is not None else None)
+            _dict['old_price_net_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in old_price_gross_tiers (list)
+        _items = []
+        if self.old_price_gross_tiers:
+            for _item_old_price_gross_tiers in self.old_price_gross_tiers:
+                _items.append(_item_old_price_gross_tiers.to_dict() if _item_old_price_gross_tiers is not None else None)
+            _dict['old_price_gross_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in new_price_net_tiers (list)
+        _items = []
+        if self.new_price_net_tiers:
+            for _item_new_price_net_tiers in self.new_price_net_tiers:
+                _items.append(_item_new_price_net_tiers.to_dict() if _item_new_price_net_tiers is not None else None)
+            _dict['new_price_net_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in new_price_gross_tiers (list)
+        _items = []
+        if self.new_price_gross_tiers:
+            for _item_new_price_gross_tiers in self.new_price_gross_tiers:
+                _items.append(_item_new_price_gross_tiers.to_dict() if _item_new_price_gross_tiers is not None else None)
+            _dict['new_price_gross_tiers'] = _items
         # override the default output from pydantic by calling `to_dict()` of article
         if self.article:
             _dict['article'] = self.article.to_dict()
@@ -217,25 +249,55 @@ class ScheduledPriceChangePublic(BaseModel):
         if self.payg_change_field is None and "payg_change_field" in self.model_fields_set:
             _dict['payg_change_field'] = None
 
-        # set to None if old_price (nullable) is None
+        # set to None if old_price_net_amount (nullable) is None
         # and model_fields_set contains the field
-        if self.old_price is None and "old_price" in self.model_fields_set:
-            _dict['old_price'] = None
+        if self.old_price_net_amount is None and "old_price_net_amount" in self.model_fields_set:
+            _dict['old_price_net_amount'] = None
 
         # set to None if old_price_gross_amount (nullable) is None
         # and model_fields_set contains the field
         if self.old_price_gross_amount is None and "old_price_gross_amount" in self.model_fields_set:
             _dict['old_price_gross_amount'] = None
 
-        # set to None if new_price (nullable) is None
+        # set to None if old_price_net_tiers (nullable) is None
         # and model_fields_set contains the field
-        if self.new_price is None and "new_price" in self.model_fields_set:
-            _dict['new_price'] = None
+        if self.old_price_net_tiers is None and "old_price_net_tiers" in self.model_fields_set:
+            _dict['old_price_net_tiers'] = None
+
+        # set to None if old_price_gross_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.old_price_gross_tiers is None and "old_price_gross_tiers" in self.model_fields_set:
+            _dict['old_price_gross_tiers'] = None
+
+        # set to None if old_price_tier_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.old_price_tier_mode is None and "old_price_tier_mode" in self.model_fields_set:
+            _dict['old_price_tier_mode'] = None
+
+        # set to None if new_price_net_amount (nullable) is None
+        # and model_fields_set contains the field
+        if self.new_price_net_amount is None and "new_price_net_amount" in self.model_fields_set:
+            _dict['new_price_net_amount'] = None
 
         # set to None if new_price_gross_amount (nullable) is None
         # and model_fields_set contains the field
         if self.new_price_gross_amount is None and "new_price_gross_amount" in self.model_fields_set:
             _dict['new_price_gross_amount'] = None
+
+        # set to None if new_price_net_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.new_price_net_tiers is None and "new_price_net_tiers" in self.model_fields_set:
+            _dict['new_price_net_tiers'] = None
+
+        # set to None if new_price_gross_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.new_price_gross_tiers is None and "new_price_gross_tiers" in self.model_fields_set:
+            _dict['new_price_gross_tiers'] = None
+
+        # set to None if new_price_tier_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.new_price_tier_mode is None and "new_price_tier_mode" in self.model_fields_set:
+            _dict['new_price_tier_mode'] = None
 
         # set to None if new_currency (nullable) is None
         # and model_fields_set contains the field
@@ -307,10 +369,16 @@ class ScheduledPriceChangePublic(BaseModel):
             "payg_plan_id": obj.get("payg_plan_id"),
             "payg_plan_price_id": obj.get("payg_plan_price_id"),
             "payg_change_field": obj.get("payg_change_field"),
-            "old_price": obj.get("old_price"),
+            "old_price_net_amount": obj.get("old_price_net_amount"),
             "old_price_gross_amount": obj.get("old_price_gross_amount"),
-            "new_price": obj.get("new_price"),
+            "old_price_net_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["old_price_net_tiers"]] if obj.get("old_price_net_tiers") is not None else None,
+            "old_price_gross_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["old_price_gross_tiers"]] if obj.get("old_price_gross_tiers") is not None else None,
+            "old_price_tier_mode": obj.get("old_price_tier_mode"),
+            "new_price_net_amount": obj.get("new_price_net_amount"),
             "new_price_gross_amount": obj.get("new_price_gross_amount"),
+            "new_price_net_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["new_price_net_tiers"]] if obj.get("new_price_net_tiers") is not None else None,
+            "new_price_gross_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["new_price_gross_tiers"]] if obj.get("new_price_gross_tiers") is not None else None,
+            "new_price_tier_mode": obj.get("new_price_tier_mode"),
             "new_currency": obj.get("new_currency"),
             "old_unit_scale": obj.get("old_unit_scale"),
             "new_unit_scale": obj.get("new_unit_scale"),

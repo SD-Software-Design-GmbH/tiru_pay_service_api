@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **tax_category_id** | **str** |  | [optional] 
 **quantity** | [**Quantity1**](Quantity1.md) |  | [optional] 
 **unit_price** | [**UnitPrice**](UnitPrice.md) |  | [optional] 
+**unit_price_after_trial** | [**UnitPriceAfterTrial**](UnitPriceAfterTrial.md) |  | [optional] 
 **sort_order** | **int** |  | [optional] 
 **overwrite_name** | **str** |  | [optional] 
 **overwrite_description** | **str** |  | [optional] 

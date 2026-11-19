@@ -17,21 +17,28 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List
-from tiru_pay_service_api.models.coupon_category_public import CouponCategoryPublic
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class PaginatedResultCouponCategoryPublic(BaseModel):
+class PriceTierOutput(BaseModel):
     """
-    PaginatedResultCouponCategoryPublic
+    One tier of a price table: the price per unit from a quantity on.
     """ # noqa: E501
-    count: StrictInt = Field(description="Number of available items in the database following given criteria")
-    items: List[CouponCategoryPublic] = Field(description="list of items returned in the response following given criteria")
+    from_quantity: Annotated[int, Field(strict=True, ge=1)] = Field(description="First quantity this tier applies to. The first tier starts at 1.")
+    price: Annotated[str, Field(strict=True)] = Field(description="Price per unit within this tier.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["count", "items"]
+    __properties: ClassVar[List[str]] = ["from_quantity", "price"]
+
+    @field_validator('price', mode="before")
+    def price_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if isinstance(value, str) and not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
+            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -51,7 +58,7 @@ class PaginatedResultCouponCategoryPublic(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of PaginatedResultCouponCategoryPublic from a JSON string"""
+        """Create an instance of PriceTierOutput from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -74,12 +81,6 @@ class PaginatedResultCouponCategoryPublic(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in items (list)
-        _items = []
-        if self.items:
-            for _item_items in self.items:
-                _items.append(_item_items.to_dict() if _item_items is not None else None)
-            _dict['items'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -89,7 +90,7 @@ class PaginatedResultCouponCategoryPublic(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of PaginatedResultCouponCategoryPublic from a dict"""
+        """Create an instance of PriceTierOutput from a dict"""
         if obj is None:
             return None
 
@@ -97,8 +98,8 @@ class PaginatedResultCouponCategoryPublic(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "count": obj.get("count"),
-            "items": [CouponCategoryPublic.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None
+            "from_quantity": obj.get("from_quantity"),
+            "price": obj.get("price")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

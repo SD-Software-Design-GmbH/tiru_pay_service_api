@@ -39,6 +39,7 @@ class TestOrderPositionUpdate(unittest.TestCase):
                 tax_category_id = '',
                 quantity = None,
                 unit_price = None,
+                unit_price_after_trial = None,
                 sort_order = 56,
                 overwrite_name = '',
                 overwrite_description = ''

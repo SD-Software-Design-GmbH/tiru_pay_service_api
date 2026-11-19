@@ -24,18 +24,23 @@ from tiru_pay_service_api.models.article_balance_topup_create import ArticleBala
 from tiru_pay_service_api.models.article_extension_create_features_inner import ArticleExtensionCreateFeaturesInner
 from tiru_pay_service_api.models.gross_price import GrossPrice
 from tiru_pay_service_api.models.net_price import NetPrice
+from tiru_pay_service_api.models.price_tier_input import PriceTierInput
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class ArticleExtensionUpdate(BaseModel):
     """
-    The ArticleExtensionUpdate schema which is used to update an existing article extension.
+    The ArticleExtensionUpdate schema which is used to update an existing article extension.  Sending any of net_price, gross_price, net_price_tiers or gross_price_tiers replaces the extension's whole price, including its net/gross mode.
     """ # noqa: E501
-    name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
-    description: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     net_price: Optional[NetPrice] = None
     gross_price: Optional[GrossPrice] = None
+    net_price_tiers: Optional[List[PriceTierInput]] = Field(default=None, description="Net price tiers by quantity. The first tier starts at 1, boundaries ascend strictly.")
+    gross_price_tiers: Optional[List[PriceTierInput]] = Field(default=None, description="Gross (tax-included) price tiers by quantity. The first tier starts at 1, boundaries ascend strictly.")
+    price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="How tiers are billed: graduated (default) or volume. Ignored for a flat price.")
+    name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
+    description: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     hidden: Optional[StrictBool] = None
     allow_multiple: Optional[StrictBool] = None
     features: Optional[List[ArticleExtensionCreateFeaturesInner]] = None
@@ -43,7 +48,7 @@ class ArticleExtensionUpdate(BaseModel):
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "net_price", "gross_price", "hidden", "allow_multiple", "features", "balance_topups", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "name", "description", "hidden", "allow_multiple", "features", "balance_topups", "name_translations", "description_translations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,6 +97,18 @@ class ArticleExtensionUpdate(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of gross_price
         if self.gross_price:
             _dict['gross_price'] = self.gross_price.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in net_price_tiers (list)
+        _items = []
+        if self.net_price_tiers:
+            for _item_net_price_tiers in self.net_price_tiers:
+                _items.append(_item_net_price_tiers.to_dict() if _item_net_price_tiers is not None else None)
+            _dict['net_price_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in gross_price_tiers (list)
+        _items = []
+        if self.gross_price_tiers:
+            for _item_gross_price_tiers in self.gross_price_tiers:
+                _items.append(_item_gross_price_tiers.to_dict() if _item_gross_price_tiers is not None else None)
+            _dict['gross_price_tiers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in features (list)
         _items = []
         if self.features:
@@ -109,16 +126,6 @@ class ArticleExtensionUpdate(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
-        # set to None if name (nullable) is None
-        # and model_fields_set contains the field
-        if self.name is None and "name" in self.model_fields_set:
-            _dict['name'] = None
-
-        # set to None if description (nullable) is None
-        # and model_fields_set contains the field
-        if self.description is None and "description" in self.model_fields_set:
-            _dict['description'] = None
-
         # set to None if net_price (nullable) is None
         # and model_fields_set contains the field
         if self.net_price is None and "net_price" in self.model_fields_set:
@@ -128,6 +135,31 @@ class ArticleExtensionUpdate(BaseModel):
         # and model_fields_set contains the field
         if self.gross_price is None and "gross_price" in self.model_fields_set:
             _dict['gross_price'] = None
+
+        # set to None if net_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.net_price_tiers is None and "net_price_tiers" in self.model_fields_set:
+            _dict['net_price_tiers'] = None
+
+        # set to None if gross_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.gross_price_tiers is None and "gross_price_tiers" in self.model_fields_set:
+            _dict['gross_price_tiers'] = None
+
+        # set to None if price_tier_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.price_tier_mode is None and "price_tier_mode" in self.model_fields_set:
+            _dict['price_tier_mode'] = None
+
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
 
         # set to None if hidden (nullable) is None
         # and model_fields_set contains the field
@@ -171,10 +203,13 @@ class ArticleExtensionUpdate(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "name": obj.get("name"),
-            "description": obj.get("description"),
             "net_price": NetPrice.from_dict(obj["net_price"]) if obj.get("net_price") is not None else None,
             "gross_price": GrossPrice.from_dict(obj["gross_price"]) if obj.get("gross_price") is not None else None,
+            "net_price_tiers": [PriceTierInput.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
+            "gross_price_tiers": [PriceTierInput.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
+            "price_tier_mode": obj.get("price_tier_mode"),
+            "name": obj.get("name"),
+            "description": obj.get("description"),
             "hidden": obj.get("hidden"),
             "allow_multiple": obj.get("allow_multiple"),
             "features": [ArticleExtensionCreateFeaturesInner.from_dict(_item) for _item in obj["features"]] if obj.get("features") is not None else None,

@@ -26,6 +26,8 @@ from tiru_pay_service_api.models.article_document_link_public_extended import Ar
 from tiru_pay_service_api.models.article_extension_feature_link_public import ArticleExtensionFeatureLinkPublic
 from tiru_pay_service_api.models.article_payg_activation_public import ArticlePaygActivationPublic
 from tiru_pay_service_api.models.interval import Interval
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
+from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,8 +39,11 @@ class ArticleExtensionPublic(BaseModel):
     id: StrictStr
     name: StrictStr
     description: Optional[StrictStr] = None
-    net_price: Optional[Annotated[str, Field(strict=True)]] = None
-    gross_price: Optional[Annotated[str, Field(strict=True)]] = None
+    net_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Net price of the first tier, if priced net.")
+    gross_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Gross price of the first tier, if priced gross.")
+    net_price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Full net tier table, if priced net.")
+    gross_price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Full gross tier table, if priced gross.")
+    price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="How the tiers are billed: graduated or volume.")
     allow_multiple: StrictBool
     interval: Optional[Interval] = None
     article_id: StrictStr
@@ -51,7 +56,7 @@ class ArticleExtensionPublic(BaseModel):
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "net_price", "gross_price", "allow_multiple", "interval", "article_id", "feature_links", "balance_topup_links", "payg_activation_links", "document_links", "created_at", "updated_at", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "allow_multiple", "interval", "article_id", "feature_links", "balance_topup_links", "payg_activation_links", "document_links", "created_at", "updated_at", "name_translations", "description_translations"]
 
     @field_validator('net_price', mode="before")
     def net_price_validate_regular_expression(cls, value):
@@ -114,6 +119,18 @@ class ArticleExtensionPublic(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in net_price_tiers (list)
+        _items = []
+        if self.net_price_tiers:
+            for _item_net_price_tiers in self.net_price_tiers:
+                _items.append(_item_net_price_tiers.to_dict() if _item_net_price_tiers is not None else None)
+            _dict['net_price_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in gross_price_tiers (list)
+        _items = []
+        if self.gross_price_tiers:
+            for _item_gross_price_tiers in self.gross_price_tiers:
+                _items.append(_item_gross_price_tiers.to_dict() if _item_gross_price_tiers is not None else None)
+            _dict['gross_price_tiers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in feature_links (list)
         _items = []
         if self.feature_links:
@@ -158,6 +175,16 @@ class ArticleExtensionPublic(BaseModel):
         if self.gross_price is None and "gross_price" in self.model_fields_set:
             _dict['gross_price'] = None
 
+        # set to None if net_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.net_price_tiers is None and "net_price_tiers" in self.model_fields_set:
+            _dict['net_price_tiers'] = None
+
+        # set to None if gross_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.gross_price_tiers is None and "gross_price_tiers" in self.model_fields_set:
+            _dict['gross_price_tiers'] = None
+
         # set to None if interval (nullable) is None
         # and model_fields_set contains the field
         if self.interval is None and "interval" in self.model_fields_set:
@@ -190,6 +217,9 @@ class ArticleExtensionPublic(BaseModel):
             "description": obj.get("description"),
             "net_price": obj.get("net_price"),
             "gross_price": obj.get("gross_price"),
+            "net_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
+            "gross_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
+            "price_tier_mode": obj.get("price_tier_mode"),
             "allow_multiple": obj.get("allow_multiple"),
             "interval": obj.get("interval"),
             "article_id": obj.get("article_id"),

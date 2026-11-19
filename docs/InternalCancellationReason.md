@@ -16,6 +16,8 @@ Internal reason for a cancellation initiated by admin, service, or system.
 
 * `ARTICLE_UNAVAILABLE` (value: `'article_unavailable'`)
 
+* `TRIAL_ENDED` (value: `'trial_ended'`)
+
 * `OTHER` (value: `'other'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

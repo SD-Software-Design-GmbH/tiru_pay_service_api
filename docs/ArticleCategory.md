@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **name** | **str** |  | 
 **description** | **str** |  | [optional] 
 **excluded_from_referral_spend** | **bool** | If true, orders for articles (and their extensions) in this category never count toward a customer&#39;s cumulative spend for the referral program. | [optional] [default to False]
+**unique_subscription** | **bool** | If true, a customer can hold at most one running subscription of any subscription article in this category. One-time articles are not affected. | [optional] [default to False]
+**trial_once** | **bool** | If true, a customer can have at most one trial in this category. Recognised by the customer&#39;s e-mail address | [optional] [default to False]
 **service_id** | **str** |  | 
 **name_translations** | **Dict[str, str]** |  | [optional] 
 **description_translations** | **Dict[str, str]** |  | [optional] 

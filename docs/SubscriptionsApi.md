@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**cancel_subscription_service**](SubscriptionsApi.md#cancel_subscription_service) | **POST** /subscriptions/{subscription_id}/cancel | Cancel Subscription
 [**change_subscription_paying_customer_service**](SubscriptionsApi.md#change_subscription_paying_customer_service) | **PATCH** /subscriptions/{subscription_id}/paying-customer | Change Paying Customer
 [**change_subscription_service**](SubscriptionsApi.md#change_subscription_service) | **POST** /subscriptions/{subscription_id}/change | Change Subscription
+[**end_subscription_trial_service**](SubscriptionsApi.md#end_subscription_trial_service) | **POST** /subscriptions/{subscription_id}/end-trial | End Trial
 [**get_orders_of_subscription_service**](SubscriptionsApi.md#get_orders_of_subscription_service) | **GET** /subscriptions/{subscription_id}/orders | Get Orders Of Subscription
 [**get_subscription_current_and_next_price_service**](SubscriptionsApi.md#get_subscription_current_and_next_price_service) | **GET** /subscriptions/{subscription_id}/price | Get Subscription Current And Next Price
 [**get_subscription_service**](SubscriptionsApi.md#get_subscription_service) | **GET** /subscriptions/{subscription_id} | Get Subscription
@@ -17,6 +18,7 @@ Method | HTTP request | Description
 [**reactivate_subscription_service**](SubscriptionsApi.md#reactivate_subscription_service) | **POST** /subscriptions/{subscription_id}/reactivate | Reactivate Subscription
 [**switch_subscription_coupon_service**](SubscriptionsApi.md#switch_subscription_coupon_service) | **PUT** /subscriptions/{subscription_id}/coupon | Switch Subscription Coupon
 [**update_subscription_mandate_service**](SubscriptionsApi.md#update_subscription_mandate_service) | **PATCH** /subscriptions/{subscription_id}/mandate | Update Subscription Mandate
+[**update_subscription_trial_service**](SubscriptionsApi.md#update_subscription_trial_service) | **PATCH** /subscriptions/{subscription_id}/trial | Change Trial End
 
 
 # **cancel_subscription_change_service**
@@ -401,6 +403,96 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**404** | Not found |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **end_subscription_trial_service**
+> SubscriptionPublic end_subscription_trial_service(subscription_id)
+
+End Trial
+
+End the Trial of a subscription now.
+
+What follows is the same as at the regular end of the Trial: either the subscription continues
+as a paid plan and its first period is charged right away, or it ends and the customer moves
+to the Free Tier. A cancelled Trial simply fast-forwarded to the next predefined state.
+
+Args:
+    subscription_id (str): The subscription in a Trial.
+    session (Session): Database session.
+    principal (CachedUserSchema): The calling user or service.
+    scope_service_ids (list[str] | None): Services the principal may change.
+
+Returns:
+    Subscription: The subscription after the Trial ended.
+
+### Example
+
+* OAuth Authentication (OAuth2PasswordBearer):
+
+```python
+import tiru_pay_service_api
+from tiru_pay_service_api.models.subscription_public import SubscriptionPublic
+from tiru_pay_service_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://host.docker.internal:8100/service
+# See configuration.py for a list of all supported configuration parameters.
+configuration = tiru_pay_service_api.Configuration(
+    host = "http://host.docker.internal:8100/service"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with tiru_pay_service_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = tiru_pay_service_api.SubscriptionsApi(api_client)
+    subscription_id = 'subscription_id_example' # str | 
+
+    try:
+        # End Trial
+        api_response = api_instance.end_subscription_trial_service(subscription_id)
+        print("The response of SubscriptionsApi->end_subscription_trial_service:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SubscriptionsApi->end_subscription_trial_service: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subscription_id** | **str**|  | 
+
+### Return type
+
+[**SubscriptionPublic**](SubscriptionPublic.md)
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1052,6 +1144,99 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subscription_id** | **str**|  | 
  **subscription_update_mandate** | [**SubscriptionUpdateMandate**](SubscriptionUpdateMandate.md)|  | 
+
+### Return type
+
+[**SubscriptionPublic**](SubscriptionPublic.md)
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**404** | Not found |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_subscription_trial_service**
+> SubscriptionPublic update_subscription_trial_service(subscription_id, subscription_trial_update)
+
+Change Trial End
+
+Extend or shorten the Trial of a subscription, or let it run without end.
+
+The new end must lie in the future; to end the Trial now, use end-trial. The customer is
+reminded again before the new end.
+
+Args:
+    subscription_id (str): The subscription in a Trial.
+    body (SubscriptionTrialUpdate): The new end of the Trial.
+    session (Session): Database session.
+    principal (CachedUserSchema): The calling user or service.
+    scope_service_ids (list[str] | None): Services the principal may change.
+
+Returns:
+    Subscription: The subscription with its new Trial end.
+
+### Example
+
+* OAuth Authentication (OAuth2PasswordBearer):
+
+```python
+import tiru_pay_service_api
+from tiru_pay_service_api.models.subscription_public import SubscriptionPublic
+from tiru_pay_service_api.models.subscription_trial_update import SubscriptionTrialUpdate
+from tiru_pay_service_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://host.docker.internal:8100/service
+# See configuration.py for a list of all supported configuration parameters.
+configuration = tiru_pay_service_api.Configuration(
+    host = "http://host.docker.internal:8100/service"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with tiru_pay_service_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = tiru_pay_service_api.SubscriptionsApi(api_client)
+    subscription_id = 'subscription_id_example' # str | 
+    subscription_trial_update = tiru_pay_service_api.SubscriptionTrialUpdate() # SubscriptionTrialUpdate | 
+
+    try:
+        # Change Trial End
+        api_response = api_instance.update_subscription_trial_service(subscription_id, subscription_trial_update)
+        print("The response of SubscriptionsApi->update_subscription_trial_service:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SubscriptionsApi->update_subscription_trial_service: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subscription_id** | **str**|  | 
+ **subscription_trial_update** | [**SubscriptionTrialUpdate**](SubscriptionTrialUpdate.md)|  | 
 
 ### Return type
 

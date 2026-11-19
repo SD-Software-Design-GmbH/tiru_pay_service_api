@@ -31,12 +31,14 @@ class ArticleCategoryCreate(BaseModel):
     name: StrictStr
     description: Optional[StrictStr] = None
     excluded_from_referral_spend: Optional[StrictBool] = Field(default=False, description="If true, orders for articles (and their extensions) in this category never count toward a customer's cumulative spend for the referral program.")
+    unique_subscription: Optional[StrictBool] = Field(default=False, description="If true, a customer can hold at most one running subscription of any subscription article in this category. One-time articles are not affected.")
+    trial_once: Optional[StrictBool] = Field(default=False, description="If true, a customer can have at most one trial in this category. Recognised by the customer's e-mail address")
     service_id: StrictStr
     features: Optional[List[ArticleCategoryCreateFeaturesInner]] = None
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "excluded_from_referral_spend", "service_id", "features", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["name", "description", "excluded_from_referral_spend", "unique_subscription", "trial_once", "service_id", "features", "name_translations", "description_translations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -125,6 +127,8 @@ class ArticleCategoryCreate(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "excluded_from_referral_spend": obj.get("excluded_from_referral_spend") if obj.get("excluded_from_referral_spend") is not None else False,
+            "unique_subscription": obj.get("unique_subscription") if obj.get("unique_subscription") is not None else False,
+            "trial_once": obj.get("trial_once") if obj.get("trial_once") is not None else False,
             "service_id": obj.get("service_id"),
             "features": [ArticleCategoryCreateFeaturesInner.from_dict(_item) for _item in obj["features"]] if obj.get("features") is not None else None,
             "name_translations": obj.get("name_translations"),

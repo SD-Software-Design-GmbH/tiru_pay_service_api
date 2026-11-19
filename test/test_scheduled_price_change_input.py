@@ -44,6 +44,17 @@ class TestScheduledPriceChangeInput(unittest.TestCase):
                 payg_change_field = 'unit_scale',
                 new_price = None,
                 new_price_gross_amount = None,
+                new_price_net_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                new_price_gross_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                new_price_tier_mode = 'graduated',
                 new_currency = '',
                 new_unit_scale = 56
             )

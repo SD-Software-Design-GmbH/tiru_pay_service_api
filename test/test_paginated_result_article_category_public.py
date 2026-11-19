@@ -42,6 +42,8 @@ class TestPaginatedResultArticleCategoryPublic(unittest.TestCase):
                         name = '', 
                         description = '', 
                         excluded_from_referral_spend = True, 
+                        unique_subscription = True, 
+                        trial_once = True, 
                         feature_links = [
                             tiru_pay_service_api.models.article_category_feature_link_public.ArticleCategoryFeatureLinkPublic(
                                 feature_id = '', 
@@ -73,6 +75,8 @@ class TestPaginatedResultArticleCategoryPublic(unittest.TestCase):
                         name = '', 
                         description = '', 
                         excluded_from_referral_spend = True, 
+                        unique_subscription = True, 
+                        trial_once = True, 
                         feature_links = [
                             tiru_pay_service_api.models.article_category_feature_link_public.ArticleCategoryFeatureLinkPublic(
                                 feature_id = '', 

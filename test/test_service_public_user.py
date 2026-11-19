@@ -44,6 +44,7 @@ class TestServicePublicUser(unittest.TestCase):
                 invoicing_postal_code = '',
                 invoicing_city = '',
                 invoicing_country_code = '',
+                base_currency_code = '',
                 invoicing_email = '',
                 invoicing_phone = '',
                 invoicing_account_name = '',
@@ -56,6 +57,7 @@ class TestServicePublicUser(unittest.TestCase):
             return ServicePublicUser(
                 id = '',
                 name = '',
+                base_currency_code = '',
                 customer_mode = 'all',
                 service_locale = '',
                 organization_id = '',

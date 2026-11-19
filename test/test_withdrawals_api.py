@@ -26,6 +26,13 @@ class TestWithdrawalsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_accept_expired_withdrawal_service(self) -> None:
+        """Test case for accept_expired_withdrawal_service
+
+        Accept Expired Withdrawal (Service)
+        """
+        pass
+
     def test_activate_withdrawal_config_service(self) -> None:
         """Test case for activate_withdrawal_config_service
 

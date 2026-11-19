@@ -1,6 +1,6 @@
 # NewPriceGrossAmount
 
-The new gross (tax-included) price. Mutually exclusive with new_price. Only valid for article_id/article_extension_id/article_availability_id targets.
+The new gross (tax-included) price per unit; shorthand for a single gross tier. Only valid for article_id/article_extension_id/article_availability_id targets.
 
 ## Properties
 

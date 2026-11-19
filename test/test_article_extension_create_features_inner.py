@@ -37,13 +37,13 @@ class TestArticleExtensionCreateFeaturesInner(unittest.TestCase):
             return ArticleExtensionCreateFeaturesInner(
                 feature_id = '',
                 kind = 'integer_delta',
-                value = 56
+                value = 0.0
             )
         else:
             return ArticleExtensionCreateFeaturesInner(
                 feature_id = '',
                 kind = 'integer_delta',
-                value = 56,
+                value = 0.0,
         )
         """
 

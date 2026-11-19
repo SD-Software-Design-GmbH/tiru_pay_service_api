@@ -37,13 +37,13 @@ class TestIntFeatDelta(unittest.TestCase):
             return IntFeatDelta(
                 feature_id = '',
                 kind = 'integer_delta',
-                value = 56
+                value = 0.0
             )
         else:
             return IntFeatDelta(
                 feature_id = '',
                 kind = 'integer_delta',
-                value = 56,
+                value = 0.0,
         )
         """
 

@@ -47,8 +47,13 @@ class TestOrderPositionPublicLite(unittest.TestCase):
                 total_price = ERROR_TO_EXAMPLE_VALUE,
                 discount_amount = ERROR_TO_EXAMPLE_VALUE,
                 total_price_after_discount = ERROR_TO_EXAMPLE_VALUE,
+                price_tier_from = 56,
+                price_tier_group_id = '',
+                unit_price_after_trial = ERROR_TO_EXAMPLE_VALUE,
                 tax_rate = ERROR_TO_EXAMPLE_VALUE,
                 gross_price_after_discount = ERROR_TO_EXAMPLE_VALUE,
+                regular_total_price = ERROR_TO_EXAMPLE_VALUE,
+                regular_discount_amount = ERROR_TO_EXAMPLE_VALUE,
                 article = ERROR_TO_EXAMPLE_VALUE,
                 article_extension = ERROR_TO_EXAMPLE_VALUE
             )

@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.14"
+__version__ = "1.0.15"
 
 # Define package exports
 __all__ = [
@@ -111,6 +111,7 @@ __all__ = [
     "ArticlePaygActivationPublic",
     "ArticlePublic",
     "ArticlePublicLite",
+    "ArticleTrialFeatureLinkPublic",
     "ArticleUpdate",
     "ArticleWithdrawalConfigCreate",
     "ArticleWithdrawalConfigDraftUpdate",
@@ -363,6 +364,7 @@ __all__ = [
     "PaymentSelectionData",
     "PendingArticleChangePublic",
     "PendingPriceChangePublic",
+    "Price",
     "PriceAmount",
     "PriceChangeConsentPublic",
     "PriceChangeConsentPublicLite",
@@ -376,6 +378,9 @@ __all__ = [
     "PriceChangePolicy",
     "PricePerUnit",
     "PricePerUnit1",
+    "PriceTierInput",
+    "PriceTierMode",
+    "PriceTierOutput",
     "Quantity",
     "Quantity1",
     "RefereeRewardAmount",
@@ -427,6 +432,7 @@ __all__ = [
     "SubscriptionPriceChangePreview",
     "SubscriptionPublic",
     "SubscriptionStatus",
+    "SubscriptionTrialUpdate",
     "SubscriptionUpdateMandate",
     "SwitchSubscriptionCouponRequest",
     "TaxCategoryPublic",
@@ -440,7 +446,11 @@ __all__ = [
     "TaxStatus",
     "TerminationRightInfo",
     "TopupAmount",
+    "TrialEligibility",
+    "TrialEndAction",
+    "TrialIneligibilityReason",
     "UnitPrice",
+    "UnitPriceAfterTrial",
     "UnitsUsed",
     "UserBase",
     "UserCancellationReason",
@@ -564,6 +574,7 @@ from tiru_pay_service_api.models.article_payg_activation_create import ArticlePa
 from tiru_pay_service_api.models.article_payg_activation_public import ArticlePaygActivationPublic as ArticlePaygActivationPublic
 from tiru_pay_service_api.models.article_public import ArticlePublic as ArticlePublic
 from tiru_pay_service_api.models.article_public_lite import ArticlePublicLite as ArticlePublicLite
+from tiru_pay_service_api.models.article_trial_feature_link_public import ArticleTrialFeatureLinkPublic as ArticleTrialFeatureLinkPublic
 from tiru_pay_service_api.models.article_update import ArticleUpdate as ArticleUpdate
 from tiru_pay_service_api.models.article_withdrawal_config_create import ArticleWithdrawalConfigCreate as ArticleWithdrawalConfigCreate
 from tiru_pay_service_api.models.article_withdrawal_config_draft_update import ArticleWithdrawalConfigDraftUpdate as ArticleWithdrawalConfigDraftUpdate
@@ -816,6 +827,7 @@ from tiru_pay_service_api.models.payment_public_lite import PaymentPublicLite as
 from tiru_pay_service_api.models.payment_selection_data import PaymentSelectionData as PaymentSelectionData
 from tiru_pay_service_api.models.pending_article_change_public import PendingArticleChangePublic as PendingArticleChangePublic
 from tiru_pay_service_api.models.pending_price_change_public import PendingPriceChangePublic as PendingPriceChangePublic
+from tiru_pay_service_api.models.price import Price as Price
 from tiru_pay_service_api.models.price_amount import PriceAmount as PriceAmount
 from tiru_pay_service_api.models.price_change_consent_public import PriceChangeConsentPublic as PriceChangeConsentPublic
 from tiru_pay_service_api.models.price_change_consent_public_lite import PriceChangeConsentPublicLite as PriceChangeConsentPublicLite
@@ -829,6 +841,9 @@ from tiru_pay_service_api.models.price_change_group_update import PriceChangeGro
 from tiru_pay_service_api.models.price_change_policy import PriceChangePolicy as PriceChangePolicy
 from tiru_pay_service_api.models.price_per_unit import PricePerUnit as PricePerUnit
 from tiru_pay_service_api.models.price_per_unit1 import PricePerUnit1 as PricePerUnit1
+from tiru_pay_service_api.models.price_tier_input import PriceTierInput as PriceTierInput
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode as PriceTierMode
+from tiru_pay_service_api.models.price_tier_output import PriceTierOutput as PriceTierOutput
 from tiru_pay_service_api.models.quantity import Quantity as Quantity
 from tiru_pay_service_api.models.quantity1 import Quantity1 as Quantity1
 from tiru_pay_service_api.models.referee_reward_amount import RefereeRewardAmount as RefereeRewardAmount
@@ -880,6 +895,7 @@ from tiru_pay_service_api.models.subscription_pending_change_public import Subsc
 from tiru_pay_service_api.models.subscription_price_change_preview import SubscriptionPriceChangePreview as SubscriptionPriceChangePreview
 from tiru_pay_service_api.models.subscription_public import SubscriptionPublic as SubscriptionPublic
 from tiru_pay_service_api.models.subscription_status import SubscriptionStatus as SubscriptionStatus
+from tiru_pay_service_api.models.subscription_trial_update import SubscriptionTrialUpdate as SubscriptionTrialUpdate
 from tiru_pay_service_api.models.subscription_update_mandate import SubscriptionUpdateMandate as SubscriptionUpdateMandate
 from tiru_pay_service_api.models.switch_subscription_coupon_request import SwitchSubscriptionCouponRequest as SwitchSubscriptionCouponRequest
 from tiru_pay_service_api.models.tax_category_public import TaxCategoryPublic as TaxCategoryPublic
@@ -893,7 +909,11 @@ from tiru_pay_service_api.models.tax_payment_calculation_response import TaxPaym
 from tiru_pay_service_api.models.tax_status import TaxStatus as TaxStatus
 from tiru_pay_service_api.models.termination_right_info import TerminationRightInfo as TerminationRightInfo
 from tiru_pay_service_api.models.topup_amount import TopupAmount as TopupAmount
+from tiru_pay_service_api.models.trial_eligibility import TrialEligibility as TrialEligibility
+from tiru_pay_service_api.models.trial_end_action import TrialEndAction as TrialEndAction
+from tiru_pay_service_api.models.trial_ineligibility_reason import TrialIneligibilityReason as TrialIneligibilityReason
 from tiru_pay_service_api.models.unit_price import UnitPrice as UnitPrice
+from tiru_pay_service_api.models.unit_price_after_trial import UnitPriceAfterTrial as UnitPriceAfterTrial
 from tiru_pay_service_api.models.units_used import UnitsUsed as UnitsUsed
 from tiru_pay_service_api.models.user_base import UserBase as UserBase
 from tiru_pay_service_api.models.user_cancellation_reason import UserCancellationReason as UserCancellationReason

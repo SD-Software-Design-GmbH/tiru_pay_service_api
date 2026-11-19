@@ -187,7 +187,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **export_tax_data_service**
-> TaxExportJobResponse export_tax_data_service(file_service_id, export_format=export_format, service_ids=service_ids, country_codes=country_codes, tax_category_ids=tax_category_ids, invoice_date_from=invoice_date_from, invoice_date_to=invoice_date_to, sort_by=sort_by, sort_order=sort_order)
+> TaxExportJobResponse export_tax_data_service(file_service_id, export_format=export_format, service_ids=service_ids, country_codes=country_codes, tax_category_ids=tax_category_ids, invoice_date_from=invoice_date_from, invoice_date_to=invoice_date_to, sort_by=sort_by, sort_order=sort_order, mark_as_processed=mark_as_processed)
 
 Export Tax Data
 
@@ -231,10 +231,11 @@ with tiru_pay_service_api.ApiClient(configuration) as api_client:
     invoice_date_to = '2013-10-20' # date | Filter tax entries with invoice_date on or before this date. (optional)
     sort_by = 'country' # str | Sort the summary section by this field. (optional) (default to 'country')
     sort_order = 'asc' # str | Sort direction for the summary section. (optional) (default to 'asc')
+    mark_as_processed = False # bool | Mark exactly the exported tax entries as processed once the file is stored, like POST /tax/process-next-tax. Admin only, needs write access to every exported service. (optional) (default to False)
 
     try:
         # Export Tax Data
-        api_response = api_instance.export_tax_data_service(file_service_id, export_format=export_format, service_ids=service_ids, country_codes=country_codes, tax_category_ids=tax_category_ids, invoice_date_from=invoice_date_from, invoice_date_to=invoice_date_to, sort_by=sort_by, sort_order=sort_order)
+        api_response = api_instance.export_tax_data_service(file_service_id, export_format=export_format, service_ids=service_ids, country_codes=country_codes, tax_category_ids=tax_category_ids, invoice_date_from=invoice_date_from, invoice_date_to=invoice_date_to, sort_by=sort_by, sort_order=sort_order, mark_as_processed=mark_as_processed)
         print("The response of TaxApi->export_tax_data_service:\n")
         pprint(api_response)
     except Exception as e:
@@ -257,6 +258,7 @@ Name | Type | Description  | Notes
  **invoice_date_to** | **date**| Filter tax entries with invoice_date on or before this date. | [optional] 
  **sort_by** | **str**| Sort the summary section by this field. | [optional] [default to &#39;country&#39;]
  **sort_order** | **str**| Sort direction for the summary section. | [optional] [default to &#39;asc&#39;]
+ **mark_as_processed** | **bool**| Mark exactly the exported tax entries as processed once the file is stored, like POST /tax/process-next-tax. Admin only, needs write access to every exported service. | [optional] [default to False]
 
 ### Return type
 

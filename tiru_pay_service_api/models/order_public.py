@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from tiru_pay_service_api.models.applied_coupon_public import AppliedCouponPublic
@@ -27,6 +27,7 @@ from tiru_pay_service_api.models.country_public import CountryPublic
 from tiru_pay_service_api.models.customer_public import CustomerPublic
 from tiru_pay_service_api.models.customer_public_lite import CustomerPublicLite
 from tiru_pay_service_api.models.dunning_notice_public import DunningNoticePublic
+from tiru_pay_service_api.models.interval import Interval
 from tiru_pay_service_api.models.order_feature_log_public import OrderFeatureLogPublic
 from tiru_pay_service_api.models.order_position_public_lite import OrderPositionPublicLite
 from tiru_pay_service_api.models.order_status import OrderStatus
@@ -64,7 +65,11 @@ class OrderPublic(BaseModel):
     subscription_id: Optional[StrictStr] = None
     ext_invoice_id: Optional[StrictStr]
     ext_invoice_ids: List[Dict[str, Any]]
+    invoice_number: Optional[StrictStr] = Field(default=None, description="Number of the currently active invoice, if one was issued.")
     order_title: Optional[StrictStr] = None
+    is_trial: Optional[StrictBool] = False
+    trial_duration_value: Optional[StrictInt] = None
+    trial_duration_unit: Optional[Interval] = None
     country_code: Optional[StrictStr] = None
     tax_country: Optional[CountryPublic] = Field(default=None, description="Country the order is taxed in: the order's country override, else the country of the customer who pays.")
     testmode: StrictBool
@@ -77,7 +82,7 @@ class OrderPublic(BaseModel):
     dunning_notices: List[DunningNoticePublic]
     payments: List[PaymentPublicLite]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "order_number", "order_date", "valid_till", "created_at", "updated_at", "service_id", "order_status", "total_amount", "total_tax", "total_discount", "total_amount_after_discount", "total_tax_after_discount", "gross_price", "gross_price_before_discount", "credit_balance_used", "customer_id", "paying_customer", "paying_customer_anonymized", "currency_code", "applied_coupon", "applied_referral_code", "subscription_id", "ext_invoice_id", "ext_invoice_ids", "order_title", "country_code", "tax_country", "testmode", "items", "feature_logs", "customer", "next_dunning_date", "due_date", "features_activated_early", "dunning_notices", "payments"]
+    __properties: ClassVar[List[str]] = ["id", "order_number", "order_date", "valid_till", "created_at", "updated_at", "service_id", "order_status", "total_amount", "total_tax", "total_discount", "total_amount_after_discount", "total_tax_after_discount", "gross_price", "gross_price_before_discount", "credit_balance_used", "customer_id", "paying_customer", "paying_customer_anonymized", "currency_code", "applied_coupon", "applied_referral_code", "subscription_id", "ext_invoice_id", "ext_invoice_ids", "invoice_number", "order_title", "is_trial", "trial_duration_value", "trial_duration_unit", "country_code", "tax_country", "testmode", "items", "feature_logs", "customer", "next_dunning_date", "due_date", "features_activated_early", "dunning_notices", "payments"]
 
     @field_validator('total_amount', mode="before")
     def total_amount_validate_regular_expression(cls, value):
@@ -260,10 +265,25 @@ class OrderPublic(BaseModel):
         if self.ext_invoice_id is None and "ext_invoice_id" in self.model_fields_set:
             _dict['ext_invoice_id'] = None
 
+        # set to None if invoice_number (nullable) is None
+        # and model_fields_set contains the field
+        if self.invoice_number is None and "invoice_number" in self.model_fields_set:
+            _dict['invoice_number'] = None
+
         # set to None if order_title (nullable) is None
         # and model_fields_set contains the field
         if self.order_title is None and "order_title" in self.model_fields_set:
             _dict['order_title'] = None
+
+        # set to None if trial_duration_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_duration_value is None and "trial_duration_value" in self.model_fields_set:
+            _dict['trial_duration_value'] = None
+
+        # set to None if trial_duration_unit (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_duration_unit is None and "trial_duration_unit" in self.model_fields_set:
+            _dict['trial_duration_unit'] = None
 
         # set to None if country_code (nullable) is None
         # and model_fields_set contains the field
@@ -327,7 +347,11 @@ class OrderPublic(BaseModel):
             "subscription_id": obj.get("subscription_id"),
             "ext_invoice_id": obj.get("ext_invoice_id"),
             "ext_invoice_ids": obj.get("ext_invoice_ids"),
+            "invoice_number": obj.get("invoice_number"),
             "order_title": obj.get("order_title"),
+            "is_trial": obj.get("is_trial") if obj.get("is_trial") is not None else False,
+            "trial_duration_value": obj.get("trial_duration_value"),
+            "trial_duration_unit": obj.get("trial_duration_unit"),
             "country_code": obj.get("country_code"),
             "tax_country": CountryPublic.from_dict(obj["tax_country"]) if obj.get("tax_country") is not None else None,
             "testmode": obj.get("testmode"),

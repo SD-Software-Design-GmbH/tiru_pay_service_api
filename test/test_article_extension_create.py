@@ -37,10 +37,21 @@ class TestArticleExtensionCreate(unittest.TestCase):
             return ArticleExtensionCreate(
                 name = '0',
                 description = '0',
-                net_price = None,
-                gross_price = None,
                 allow_multiple = True,
                 hidden = True,
+                net_price = None,
+                gross_price = None,
+                net_price_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                gross_price_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                price_tier_mode = 'graduated',
                 article_id = '',
                 features = [
                     null

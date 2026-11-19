@@ -32,11 +32,13 @@ class ArticleCategoryUpdate(BaseModel):
     name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     description: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     excluded_from_referral_spend: Optional[StrictBool] = None
+    unique_subscription: Optional[StrictBool] = None
+    trial_once: Optional[StrictBool] = None
     features: Optional[List[ArticleCategoryCreateFeaturesInner]] = None
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "excluded_from_referral_spend", "features", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["name", "description", "excluded_from_referral_spend", "unique_subscription", "trial_once", "features", "name_translations", "description_translations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -105,6 +107,16 @@ class ArticleCategoryUpdate(BaseModel):
         if self.excluded_from_referral_spend is None and "excluded_from_referral_spend" in self.model_fields_set:
             _dict['excluded_from_referral_spend'] = None
 
+        # set to None if unique_subscription (nullable) is None
+        # and model_fields_set contains the field
+        if self.unique_subscription is None and "unique_subscription" in self.model_fields_set:
+            _dict['unique_subscription'] = None
+
+        # set to None if trial_once (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_once is None and "trial_once" in self.model_fields_set:
+            _dict['trial_once'] = None
+
         # set to None if features (nullable) is None
         # and model_fields_set contains the field
         if self.features is None and "features" in self.model_fields_set:
@@ -135,6 +147,8 @@ class ArticleCategoryUpdate(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "excluded_from_referral_spend": obj.get("excluded_from_referral_spend"),
+            "unique_subscription": obj.get("unique_subscription"),
+            "trial_once": obj.get("trial_once"),
             "features": [ArticleCategoryCreateFeaturesInner.from_dict(_item) for _item in obj["features"]] if obj.get("features") is not None else None,
             "name_translations": obj.get("name_translations"),
             "description_translations": obj.get("description_translations")

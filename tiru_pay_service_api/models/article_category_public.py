@@ -33,6 +33,8 @@ class ArticleCategoryPublic(BaseModel):
     name: StrictStr
     description: Optional[StrictStr] = None
     excluded_from_referral_spend: Optional[StrictBool] = False
+    unique_subscription: Optional[StrictBool] = False
+    trial_once: Optional[StrictBool] = False
     feature_links: Optional[List[ArticleCategoryFeatureLinkPublic]] = None
     service_id: StrictStr
     created_at: datetime
@@ -40,7 +42,7 @@ class ArticleCategoryPublic(BaseModel):
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "excluded_from_referral_spend", "feature_links", "service_id", "created_at", "updated_at", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "excluded_from_referral_spend", "unique_subscription", "trial_once", "feature_links", "service_id", "created_at", "updated_at", "name_translations", "description_translations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -125,6 +127,8 @@ class ArticleCategoryPublic(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "excluded_from_referral_spend": obj.get("excluded_from_referral_spend") if obj.get("excluded_from_referral_spend") is not None else False,
+            "unique_subscription": obj.get("unique_subscription") if obj.get("unique_subscription") is not None else False,
+            "trial_once": obj.get("trial_once") if obj.get("trial_once") is not None else False,
             "feature_links": [ArticleCategoryFeatureLinkPublic.from_dict(_item) for _item in obj["feature_links"]] if obj.get("feature_links") is not None else None,
             "service_id": obj.get("service_id"),
             "created_at": obj.get("created_at"),

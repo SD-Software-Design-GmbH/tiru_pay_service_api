@@ -35,11 +35,22 @@ class TestArticleAvailabilityCreate(unittest.TestCase):
         model = ArticleAvailabilityCreate()
         if include_optional:
             return ArticleAvailabilityCreate(
+                net_price = None,
+                gross_price = None,
+                net_price_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                gross_price_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                price_tier_mode = 'graduated',
                 article_id = '',
                 article_extension_id = '',
                 tax_category_id = '',
-                net_price = None,
-                gross_price = None,
                 currency = ''
             )
         else:

@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **description** | **str** |  | [optional] 
 **excluded_from_referral_spend** | **bool** |  | [optional] 
+**unique_subscription** | **bool** |  | [optional] 
+**trial_once** | **bool** |  | [optional] 
 **features** | [**List[ArticleCategoryCreateFeaturesInner]**](ArticleCategoryCreateFeaturesInner.md) |  | [optional] 
 **name_translations** | **Dict[str, str]** |  | [optional] 
 **description_translations** | **Dict[str, str]** |  | [optional] 

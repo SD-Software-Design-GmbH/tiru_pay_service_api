@@ -18,23 +18,26 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
+from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class ArticleExtension(BaseModel):
     """
-    An article extension is an additional article that can be added to an existing article.
+    An article extension is an additional article that can be added to an existing article.  Its price is a tier table (see api.models.price_tier_models); net_price / gross_price are views of the first tier.
     """ # noqa: E501
     deleted_at: Optional[datetime] = None
     deleted_by: Optional[StrictStr] = None
+    price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Tier table: [{'from_quantity': 1, 'price': '4.00'}, ...]. A flat price is a single tier.")
+    price_is_gross: Optional[StrictBool] = Field(default=False, description="Whether the tier prices are gross (tax-included).")
+    price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="How the tiers are billed: graduated or volume.")
     name: Annotated[str, Field(min_length=1, strict=True)]
     description: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
-    net_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="The net price of the article extension. Mutually exclusive with gross_price.")
-    gross_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="The gross (tax-included) price of the article extension. Mutually exclusive with net_price.")
     allow_multiple: Optional[StrictBool] = False
     hidden: Optional[StrictBool] = False
     created_at: Optional[datetime] = None
@@ -45,27 +48,7 @@ class ArticleExtension(BaseModel):
     updated_at: Optional[datetime] = None
     import_external_id: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["deleted_at", "deleted_by", "name", "description", "net_price", "gross_price", "allow_multiple", "hidden", "created_at", "article_id", "name_translations", "description_translations", "id", "updated_at", "import_external_id"]
-
-    @field_validator('net_price', mode="before")
-    def net_price_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if isinstance(value, str) and not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('gross_price', mode="before")
-    def gross_price_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if isinstance(value, str) and not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
+    __properties: ClassVar[List[str]] = ["deleted_at", "deleted_by", "price_tiers", "price_is_gross", "price_tier_mode", "name", "description", "allow_multiple", "hidden", "created_at", "article_id", "name_translations", "description_translations", "id", "updated_at", "import_external_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -108,6 +91,12 @@ class ArticleExtension(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in price_tiers (list)
+        _items = []
+        if self.price_tiers:
+            for _item_price_tiers in self.price_tiers:
+                _items.append(_item_price_tiers.to_dict() if _item_price_tiers is not None else None)
+            _dict['price_tiers'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -123,20 +112,15 @@ class ArticleExtension(BaseModel):
         if self.deleted_by is None and "deleted_by" in self.model_fields_set:
             _dict['deleted_by'] = None
 
+        # set to None if price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.price_tiers is None and "price_tiers" in self.model_fields_set:
+            _dict['price_tiers'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
-
-        # set to None if net_price (nullable) is None
-        # and model_fields_set contains the field
-        if self.net_price is None and "net_price" in self.model_fields_set:
-            _dict['net_price'] = None
-
-        # set to None if gross_price (nullable) is None
-        # and model_fields_set contains the field
-        if self.gross_price is None and "gross_price" in self.model_fields_set:
-            _dict['gross_price'] = None
 
         # set to None if name_translations (nullable) is None
         # and model_fields_set contains the field
@@ -167,10 +151,11 @@ class ArticleExtension(BaseModel):
         _obj = cls.model_validate({
             "deleted_at": obj.get("deleted_at"),
             "deleted_by": obj.get("deleted_by"),
+            "price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["price_tiers"]] if obj.get("price_tiers") is not None else None,
+            "price_is_gross": obj.get("price_is_gross") if obj.get("price_is_gross") is not None else False,
+            "price_tier_mode": obj.get("price_tier_mode"),
             "name": obj.get("name"),
             "description": obj.get("description"),
-            "net_price": obj.get("net_price"),
-            "gross_price": obj.get("gross_price"),
             "allow_multiple": obj.get("allow_multiple") if obj.get("allow_multiple") is not None else False,
             "hidden": obj.get("hidden") if obj.get("hidden") is not None else False,
             "created_at": obj.get("created_at"),

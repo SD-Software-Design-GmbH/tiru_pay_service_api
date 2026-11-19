@@ -1,6 +1,6 @@
 # ArticleExtension
 
-An article extension is an additional article that can be added to an existing article.
+An article extension is an additional article that can be added to an existing article.  Its price is a tier table (see api.models.price_tier_models); net_price / gross_price are views of the first tier.
 
 ## Properties
 
@@ -8,10 +8,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **deleted_at** | **datetime** |  | [optional] 
 **deleted_by** | **str** |  | [optional] 
+**price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Tier table: [{&#39;from_quantity&#39;: 1, &#39;price&#39;: &#39;4.00&#39;}, ...]. A flat price is a single tier. | [optional] 
+**price_is_gross** | **bool** | Whether the tier prices are gross (tax-included). | [optional] [default to False]
+**price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How the tiers are billed: graduated or volume. | [optional] 
 **name** | **str** |  | 
 **description** | **str** |  | [optional] 
-**net_price** | **str** | The net price of the article extension. Mutually exclusive with gross_price. | [optional] 
-**gross_price** | **str** | The gross (tax-included) price of the article extension. Mutually exclusive with net_price. | [optional] 
 **allow_multiple** | **bool** |  | [optional] [default to False]
 **hidden** | **bool** |  | [optional] [default to False]
 **created_at** | **datetime** |  | [optional] 

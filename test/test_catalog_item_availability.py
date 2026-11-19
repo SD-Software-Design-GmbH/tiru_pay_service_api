@@ -41,6 +41,9 @@ class TestCatalogItemAvailability(unittest.TestCase):
                 tax_rate = ERROR_TO_EXAMPLE_VALUE,
                 net_price = ERROR_TO_EXAMPLE_VALUE,
                 gross_price = ERROR_TO_EXAMPLE_VALUE,
+                net_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                gross_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                price_tier_mode = 'graduated',
                 currency = '',
                 has_own_price = True
             )
@@ -52,6 +55,9 @@ class TestCatalogItemAvailability(unittest.TestCase):
                 tax_rate = ERROR_TO_EXAMPLE_VALUE,
                 net_price = ERROR_TO_EXAMPLE_VALUE,
                 gross_price = ERROR_TO_EXAMPLE_VALUE,
+                net_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                gross_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                price_tier_mode = 'graduated',
                 has_own_price = True,
         )
         """

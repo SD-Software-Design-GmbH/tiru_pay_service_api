@@ -22,6 +22,8 @@ from typing import Any, ClassVar, Dict, List, Optional
 from tiru_pay_service_api.models.new_price import NewPrice
 from tiru_pay_service_api.models.new_price_gross_amount import NewPriceGrossAmount
 from tiru_pay_service_api.models.payg_change_field import PaygChangeField
+from tiru_pay_service_api.models.price_tier_input import PriceTierInput
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -39,10 +41,13 @@ class ScheduledPriceChangeInput(BaseModel):
     payg_change_field: Optional[PaygChangeField] = Field(default=None, description="Set to target a PAYG plan condition field instead of a price.")
     new_price: Optional[NewPrice] = None
     new_price_gross_amount: Optional[NewPriceGrossAmount] = None
+    new_price_net_tiers: Optional[List[PriceTierInput]] = Field(default=None, description="The new net price tier table. Only valid for article_id/article_extension_id/article_availability_id targets.")
+    new_price_gross_tiers: Optional[List[PriceTierInput]] = Field(default=None, description="The new gross price tier table. Only valid for article_id/article_extension_id/article_availability_id targets.")
+    new_price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="How the new tiers are billed: graduated (default) or volume. Ignored for a flat price.")
     new_currency: Optional[StrictStr] = Field(default=None, description="Only valid together with article_availability_id. Lets an availability that currently inherits the base currency switch to its own ISO 4217 currency.")
     new_unit_scale: Optional[StrictInt] = Field(default=None, description="The new unit_scale. Required for payg_change_field=UNIT_SCALE, not used otherwise.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["article_id", "article_extension_id", "article_availability_id", "payg_plan_price_item_id", "payg_plan_id", "payg_plan_price_id", "payg_change_field", "new_price", "new_price_gross_amount", "new_currency", "new_unit_scale"]
+    __properties: ClassVar[List[str]] = ["article_id", "article_extension_id", "article_availability_id", "payg_plan_price_item_id", "payg_plan_id", "payg_plan_price_id", "payg_change_field", "new_price", "new_price_gross_amount", "new_price_net_tiers", "new_price_gross_tiers", "new_price_tier_mode", "new_currency", "new_unit_scale"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +96,18 @@ class ScheduledPriceChangeInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of new_price_gross_amount
         if self.new_price_gross_amount:
             _dict['new_price_gross_amount'] = self.new_price_gross_amount.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in new_price_net_tiers (list)
+        _items = []
+        if self.new_price_net_tiers:
+            for _item_new_price_net_tiers in self.new_price_net_tiers:
+                _items.append(_item_new_price_net_tiers.to_dict() if _item_new_price_net_tiers is not None else None)
+            _dict['new_price_net_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in new_price_gross_tiers (list)
+        _items = []
+        if self.new_price_gross_tiers:
+            for _item_new_price_gross_tiers in self.new_price_gross_tiers:
+                _items.append(_item_new_price_gross_tiers.to_dict() if _item_new_price_gross_tiers is not None else None)
+            _dict['new_price_gross_tiers'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -141,6 +158,21 @@ class ScheduledPriceChangeInput(BaseModel):
         if self.new_price_gross_amount is None and "new_price_gross_amount" in self.model_fields_set:
             _dict['new_price_gross_amount'] = None
 
+        # set to None if new_price_net_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.new_price_net_tiers is None and "new_price_net_tiers" in self.model_fields_set:
+            _dict['new_price_net_tiers'] = None
+
+        # set to None if new_price_gross_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.new_price_gross_tiers is None and "new_price_gross_tiers" in self.model_fields_set:
+            _dict['new_price_gross_tiers'] = None
+
+        # set to None if new_price_tier_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.new_price_tier_mode is None and "new_price_tier_mode" in self.model_fields_set:
+            _dict['new_price_tier_mode'] = None
+
         # set to None if new_currency (nullable) is None
         # and model_fields_set contains the field
         if self.new_currency is None and "new_currency" in self.model_fields_set:
@@ -172,6 +204,9 @@ class ScheduledPriceChangeInput(BaseModel):
             "payg_change_field": obj.get("payg_change_field"),
             "new_price": NewPrice.from_dict(obj["new_price"]) if obj.get("new_price") is not None else None,
             "new_price_gross_amount": NewPriceGrossAmount.from_dict(obj["new_price_gross_amount"]) if obj.get("new_price_gross_amount") is not None else None,
+            "new_price_net_tiers": [PriceTierInput.from_dict(_item) for _item in obj["new_price_net_tiers"]] if obj.get("new_price_net_tiers") is not None else None,
+            "new_price_gross_tiers": [PriceTierInput.from_dict(_item) for _item in obj["new_price_gross_tiers"]] if obj.get("new_price_gross_tiers") is not None else None,
+            "new_price_tier_mode": obj.get("new_price_tier_mode"),
             "new_currency": obj.get("new_currency"),
             "new_unit_scale": obj.get("new_unit_scale")
         })

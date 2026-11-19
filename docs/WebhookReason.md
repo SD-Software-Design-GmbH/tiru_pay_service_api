@@ -24,6 +24,14 @@ The reason for a webhook event.
 
 * `SUBSCRIPTION_UPDATED` (value: `'subscription_updated'`)
 
+* `TRIAL_STARTED` (value: `'trial_started'`)
+
+* `TRIAL_ENDING_SOON` (value: `'trial_ending_soon'`)
+
+* `TRIAL_UPDATED` (value: `'trial_updated'`)
+
+* `TRIAL_ENDED` (value: `'trial_ended'`)
+
 * `WITHDRAWAL_RECEIVED` (value: `'withdrawal_received'`)
 
 * `WITHDRAWAL_COMPLETED` (value: `'withdrawal_completed'`)

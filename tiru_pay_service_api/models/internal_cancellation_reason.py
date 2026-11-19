@@ -32,6 +32,7 @@ class InternalCancellationReason(str, Enum):
     FRAUD = 'fraud'
     TERMS_VIOLATION = 'terms_violation'
     ARTICLE_UNAVAILABLE = 'article_unavailable'
+    TRIAL_ENDED = 'trial_ended'
     OTHER = 'other'
 
     @classmethod

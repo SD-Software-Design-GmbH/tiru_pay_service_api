@@ -17,26 +17,31 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from tiru_pay_service_api.models.gross_price import GrossPrice
 from tiru_pay_service_api.models.net_price import NetPrice
+from tiru_pay_service_api.models.price_tier_input import PriceTierInput
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class ArticleAvailabilityCreate(BaseModel):
     """
-    Schema for creating an article availability.
+    Schema for creating an article availability.  Leave every price field unset to inherit the article's/extension's price.
     """ # noqa: E501
+    net_price: Optional[NetPrice] = None
+    gross_price: Optional[GrossPrice] = None
+    net_price_tiers: Optional[List[PriceTierInput]] = Field(default=None, description="Net price tiers by quantity. The first tier starts at 1, boundaries ascend strictly.")
+    gross_price_tiers: Optional[List[PriceTierInput]] = Field(default=None, description="Gross (tax-included) price tiers by quantity. The first tier starts at 1, boundaries ascend strictly.")
+    price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="How tiers are billed: graduated (default) or volume. Ignored for a flat price.")
     article_id: Optional[StrictStr] = None
     article_extension_id: Optional[StrictStr] = None
     tax_category_id: StrictStr
-    net_price: Optional[NetPrice] = None
-    gross_price: Optional[GrossPrice] = None
     currency: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["article_id", "article_extension_id", "tax_category_id", "net_price", "gross_price", "currency"]
+    __properties: ClassVar[List[str]] = ["net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "article_id", "article_extension_id", "tax_category_id", "currency"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,20 +90,22 @@ class ArticleAvailabilityCreate(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of gross_price
         if self.gross_price:
             _dict['gross_price'] = self.gross_price.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in net_price_tiers (list)
+        _items = []
+        if self.net_price_tiers:
+            for _item_net_price_tiers in self.net_price_tiers:
+                _items.append(_item_net_price_tiers.to_dict() if _item_net_price_tiers is not None else None)
+            _dict['net_price_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in gross_price_tiers (list)
+        _items = []
+        if self.gross_price_tiers:
+            for _item_gross_price_tiers in self.gross_price_tiers:
+                _items.append(_item_gross_price_tiers.to_dict() if _item_gross_price_tiers is not None else None)
+            _dict['gross_price_tiers'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
-
-        # set to None if article_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.article_id is None and "article_id" in self.model_fields_set:
-            _dict['article_id'] = None
-
-        # set to None if article_extension_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.article_extension_id is None and "article_extension_id" in self.model_fields_set:
-            _dict['article_extension_id'] = None
 
         # set to None if net_price (nullable) is None
         # and model_fields_set contains the field
@@ -109,6 +116,31 @@ class ArticleAvailabilityCreate(BaseModel):
         # and model_fields_set contains the field
         if self.gross_price is None and "gross_price" in self.model_fields_set:
             _dict['gross_price'] = None
+
+        # set to None if net_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.net_price_tiers is None and "net_price_tiers" in self.model_fields_set:
+            _dict['net_price_tiers'] = None
+
+        # set to None if gross_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.gross_price_tiers is None and "gross_price_tiers" in self.model_fields_set:
+            _dict['gross_price_tiers'] = None
+
+        # set to None if price_tier_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.price_tier_mode is None and "price_tier_mode" in self.model_fields_set:
+            _dict['price_tier_mode'] = None
+
+        # set to None if article_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.article_id is None and "article_id" in self.model_fields_set:
+            _dict['article_id'] = None
+
+        # set to None if article_extension_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.article_extension_id is None and "article_extension_id" in self.model_fields_set:
+            _dict['article_extension_id'] = None
 
         # set to None if currency (nullable) is None
         # and model_fields_set contains the field
@@ -127,11 +159,14 @@ class ArticleAvailabilityCreate(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "net_price": NetPrice.from_dict(obj["net_price"]) if obj.get("net_price") is not None else None,
+            "gross_price": GrossPrice.from_dict(obj["gross_price"]) if obj.get("gross_price") is not None else None,
+            "net_price_tiers": [PriceTierInput.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
+            "gross_price_tiers": [PriceTierInput.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
+            "price_tier_mode": obj.get("price_tier_mode"),
             "article_id": obj.get("article_id"),
             "article_extension_id": obj.get("article_extension_id"),
             "tax_category_id": obj.get("tax_category_id"),
-            "net_price": NetPrice.from_dict(obj["net_price"]) if obj.get("net_price") is not None else None,
-            "gross_price": GrossPrice.from_dict(obj["gross_price"]) if obj.get("gross_price") is not None else None,
             "currency": obj.get("currency")
         })
         # store additional fields in additional_properties

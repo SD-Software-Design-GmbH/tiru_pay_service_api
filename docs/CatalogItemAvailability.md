@@ -12,6 +12,9 @@ Name | Type | Description | Notes
 **tax_rate** | **str** | Tax rate in percent | 
 **net_price** | **str** |  | 
 **gross_price** | **str** |  | 
+**net_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full net tier table in this country | 
+**gross_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full gross tier table in this country | 
+**price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How the tiers are billed: graduated or volume | 
 **currency** | **str** | Currency of the price; the service currency applies when empty | [optional] 
 **has_own_price** | **bool** | Whether the price is specific to this country | 
 

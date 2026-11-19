@@ -25,13 +25,20 @@ Name | Type | Description | Notes
 **paying_customer_anonymized** | **bool** | True when the paying customer was anonymized. paying_customer is then null. | [optional] [default to False]
 **viewer_role** | [**ViewerRole**](ViewerRole.md) | How the requesting customer relates to this subscription. Only set for customer-facing requests. | [optional] 
 **subscription_title** | **str** |  | [optional] 
+**is_trial** | **bool** |  | [optional] [default to False]
+**trial_started_at** | **datetime** |  | [optional] 
+**trial_ends_at** | **datetime** |  | [optional] 
+**trial_end_action** | [**TrialEndAction**](TrialEndAction.md) |  | [optional] 
+**is_free_tier** | **bool** | True when the subscription runs on a Free Tier article: free, no term, never renewed. | [optional] [default to False]
 **testmode** | **bool** |  | 
 **country_code** | **str** |  | [optional] 
 **min_term_periods** | **int** |  | 
 **coupon_id** | **str** |  | 
 **coupon** | [**CouponPublic**](CouponPublic.md) |  | [optional] 
 **currency_code** | **str** |  | [optional] 
-**locked_article_price** | **str** | Net price of the article locked for this subscription; charged on renewal instead of the article&#39;s current price. | [optional] 
+**locked_price** | **str** | Net price of the article&#39;s first tier locked for this subscription; charged on renewal instead of the article&#39;s current price. | [optional] 
+**locked_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Frozen net tier table of the article. | [optional] 
+**locked_price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | Billing mode of the frozen article tiers. | [optional] 
 **extensions** | [**List[SubscriptionExtensionLinkPublic]**](SubscriptionExtensionLinkPublic.md) |  | [optional] [default to []]
 **customer** | [**CustomerPublic**](CustomerPublic.md) |  | [optional] 
 **created_at** | **datetime** |  | 

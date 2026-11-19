@@ -1,5 +1,6 @@
 # NetPrice
 
+Net price per unit. Shorthand for a single net tier starting at quantity 1.
 
 ## Properties
 

@@ -18,8 +18,10 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
+from tiru_pay_service_api.models.interval import Interval
 from tiru_pay_service_api.models.order_position_create import OrderPositionCreate
 from typing import Optional, Set
 from typing_extensions import Self
@@ -36,8 +38,11 @@ class OrderCreate(BaseModel):
     country_code: Optional[StrictStr] = None
     items: Optional[List[OrderPositionCreate]] = None
     valid_till: Optional[datetime] = None
+    start_trial: Optional[StrictBool] = Field(default=False, description="Start a Trial of the order's subscription article instead of buying it right away. The article must offer a Trial and the customer must be eligible.")
+    trial_duration_value: Optional[Annotated[int, Field(strict=True, gt=0)]] = Field(default=None, description="Trial length for this order, overriding the article's. Only with start_trial.")
+    trial_duration_unit: Optional[Interval] = Field(default=None, description="Unit of trial_duration_value. Only with start_trial.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["order_number", "service_id", "customer_id", "paying_customer_id", "country_code", "items", "valid_till"]
+    __properties: ClassVar[List[str]] = ["order_number", "service_id", "customer_id", "paying_customer_id", "country_code", "items", "valid_till", "start_trial", "trial_duration_value", "trial_duration_unit"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -116,6 +121,16 @@ class OrderCreate(BaseModel):
         if self.valid_till is None and "valid_till" in self.model_fields_set:
             _dict['valid_till'] = None
 
+        # set to None if trial_duration_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_duration_value is None and "trial_duration_value" in self.model_fields_set:
+            _dict['trial_duration_value'] = None
+
+        # set to None if trial_duration_unit (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_duration_unit is None and "trial_duration_unit" in self.model_fields_set:
+            _dict['trial_duration_unit'] = None
+
         return _dict
 
     @classmethod
@@ -134,7 +149,10 @@ class OrderCreate(BaseModel):
             "paying_customer_id": obj.get("paying_customer_id"),
             "country_code": obj.get("country_code"),
             "items": [OrderPositionCreate.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
-            "valid_till": obj.get("valid_till")
+            "valid_till": obj.get("valid_till"),
+            "start_trial": obj.get("start_trial") if obj.get("start_trial") is not None else False,
+            "trial_duration_value": obj.get("trial_duration_value"),
+            "trial_duration_unit": obj.get("trial_duration_unit")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

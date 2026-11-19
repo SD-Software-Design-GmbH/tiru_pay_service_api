@@ -86,6 +86,7 @@ class TestUserDetailedPublic(unittest.TestCase):
                         invoicing_postal_code = '', 
                         invoicing_city = '', 
                         invoicing_country_code = '', 
+                        base_currency_code = '', 
                         invoicing_email = '', 
                         invoicing_phone = '', 
                         invoicing_account_name = '', 
@@ -93,7 +94,12 @@ class TestUserDetailedPublic(unittest.TestCase):
                         service_locale = '', 
                         default_url = '', 
                         organization_id = '', )
-                    ]
+                    ],
+                service_scopes = {
+                    'key' : [
+                        'catalogue:read'
+                        ]
+                    }
             )
         else:
             return UserDetailedPublic(

@@ -124,6 +124,13 @@ class TestArticlesApi(unittest.TestCase):
         """
         pass
 
+    def test_get_catalog_items_service(self) -> None:
+        """Test case for get_catalog_items_service
+
+        Get Catalog Items
+        """
+        pass
+
     def test_update_article_category_service(self) -> None:
         """Test case for update_article_category_service
 

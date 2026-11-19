@@ -1,6 +1,6 @@
 # ArticleExtensionCreate
 
-The ArticleExtensionCreate schema which is used to create a new article extension.
+The ArticleExtensionCreate schema which is used to create a new article extension.  Exactly one of net_price, gross_price, net_price_tiers or gross_price_tiers is required.
 
 ## Properties
 
@@ -8,10 +8,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | 
 **description** | **str** |  | [optional] 
-**net_price** | [**NetPrice**](NetPrice.md) |  | [optional] 
-**gross_price** | [**GrossPrice**](GrossPrice.md) |  | [optional] 
 **allow_multiple** | **bool** |  | [optional] [default to False]
 **hidden** | **bool** |  | [optional] [default to False]
+**net_price** | [**NetPrice**](NetPrice.md) |  | [optional] 
+**gross_price** | [**GrossPrice**](GrossPrice.md) |  | [optional] 
+**net_price_tiers** | [**List[PriceTierInput]**](PriceTierInput.md) | Net price tiers by quantity. The first tier starts at 1, boundaries ascend strictly. | [optional] 
+**gross_price_tiers** | [**List[PriceTierInput]**](PriceTierInput.md) | Gross (tax-included) price tiers by quantity. The first tier starts at 1, boundaries ascend strictly. | [optional] 
+**price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How tiers are billed: graduated (default) or volume. Ignored for a flat price. | [optional] 
 **article_id** | **str** |  | 
 **features** | [**List[ArticleExtensionCreateFeaturesInner]**](ArticleExtensionCreateFeaturesInner.md) |  | [optional] 
 **balance_topups** | [**List[ArticleBalanceTopupCreate]**](ArticleBalanceTopupCreate.md) |  | [optional] 

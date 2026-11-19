@@ -47,6 +47,13 @@ class TestCustomersApi(unittest.TestCase):
         """
         pass
 
+    def test_get_customer_trial_eligibility_service(self) -> None:
+        """Test case for get_customer_trial_eligibility_service
+
+        Check Trial Eligibility
+        """
+        pass
+
     def test_get_customers_service(self) -> None:
         """Test case for get_customers_service
 
@@ -58,6 +65,13 @@ class TestCustomersApi(unittest.TestCase):
         """Test case for get_features_for_customer_service
 
         Get The Features Of This Customer
+        """
+        pass
+
+    def test_get_features_for_customers_service(self) -> None:
+        """Test case for get_features_for_customers_service
+
+        Get The Features Of Many Customers
         """
         pass
 

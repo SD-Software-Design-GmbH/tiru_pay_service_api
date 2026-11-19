@@ -21,13 +21,15 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from tiru_pay_service_api.models.country_public import CountryPublic
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
+from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class ArticleAvailabilityPublic(BaseModel):
     """
-    Schema for returning an article availability, with net_price and gross_price always populated via live derivation.
+    Schema for returning an article availability, with net and gross prices always populated via live derivation, tier by tier.
     """ # noqa: E501
     id: StrictStr
     article_id: Optional[StrictStr]
@@ -35,12 +37,15 @@ class ArticleAvailabilityPublic(BaseModel):
     tax_category_id: StrictStr
     country_code: StrictStr
     currency: Optional[StrictStr]
-    net_price: Annotated[str, Field(strict=True)]
-    gross_price: Annotated[str, Field(strict=True)]
+    net_price: Annotated[str, Field(strict=True)] = Field(description="Net price of the first tier.")
+    gross_price: Annotated[str, Field(strict=True)] = Field(description="Gross price of the first tier.")
+    net_price_tiers: List[PriceTierOutput] = Field(description="Full net tier table in this country.")
+    gross_price_tiers: List[PriceTierOutput] = Field(description="Full gross tier table in this country.")
+    price_tier_mode: PriceTierMode = Field(description="How the tiers are billed: graduated or volume.")
     has_own_price: StrictBool
     country: CountryPublic
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "article_id", "article_extension_id", "tax_category_id", "country_code", "currency", "net_price", "gross_price", "has_own_price", "country"]
+    __properties: ClassVar[List[str]] = ["id", "article_id", "article_extension_id", "tax_category_id", "country_code", "currency", "net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "has_own_price", "country"]
 
     @field_validator('net_price', mode="before")
     def net_price_validate_regular_expression(cls, value):
@@ -97,6 +102,18 @@ class ArticleAvailabilityPublic(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in net_price_tiers (list)
+        _items = []
+        if self.net_price_tiers:
+            for _item_net_price_tiers in self.net_price_tiers:
+                _items.append(_item_net_price_tiers.to_dict() if _item_net_price_tiers is not None else None)
+            _dict['net_price_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in gross_price_tiers (list)
+        _items = []
+        if self.gross_price_tiers:
+            for _item_gross_price_tiers in self.gross_price_tiers:
+                _items.append(_item_gross_price_tiers.to_dict() if _item_gross_price_tiers is not None else None)
+            _dict['gross_price_tiers'] = _items
         # override the default output from pydantic by calling `to_dict()` of country
         if self.country:
             _dict['country'] = self.country.to_dict()
@@ -140,6 +157,9 @@ class ArticleAvailabilityPublic(BaseModel):
             "currency": obj.get("currency"),
             "net_price": obj.get("net_price"),
             "gross_price": obj.get("gross_price"),
+            "net_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
+            "gross_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
+            "price_tier_mode": obj.get("price_tier_mode"),
             "has_own_price": obj.get("has_own_price"),
             "country": CountryPublic.from_dict(obj["country"]) if obj.get("country") is not None else None
         })

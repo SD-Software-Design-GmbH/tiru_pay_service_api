@@ -1,15 +1,18 @@
 # ArticleExtensionUpdate
 
-The ArticleExtensionUpdate schema which is used to update an existing article extension.
+The ArticleExtensionUpdate schema which is used to update an existing article extension.  Sending any of net_price, gross_price, net_price_tiers or gross_price_tiers replaces the extension's whole price, including its net/gross mode.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** |  | [optional] 
-**description** | **str** |  | [optional] 
 **net_price** | [**NetPrice**](NetPrice.md) |  | [optional] 
 **gross_price** | [**GrossPrice**](GrossPrice.md) |  | [optional] 
+**net_price_tiers** | [**List[PriceTierInput]**](PriceTierInput.md) | Net price tiers by quantity. The first tier starts at 1, boundaries ascend strictly. | [optional] 
+**gross_price_tiers** | [**List[PriceTierInput]**](PriceTierInput.md) | Gross (tax-included) price tiers by quantity. The first tier starts at 1, boundaries ascend strictly. | [optional] 
+**price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How tiers are billed: graduated (default) or volume. Ignored for a flat price. | [optional] 
+**name** | **str** |  | [optional] 
+**description** | **str** |  | [optional] 
 **hidden** | **bool** |  | [optional] 
 **allow_multiple** | **bool** |  | [optional] 
 **features** | [**List[ArticleExtensionCreateFeaturesInner]**](ArticleExtensionCreateFeaturesInner.md) |  | [optional] 

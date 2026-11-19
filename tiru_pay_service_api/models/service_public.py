@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from tiru_pay_service_api.models.invoicing_provider_type import InvoicingProviderType
 from tiru_pay_service_api.models.service_customer_mode import ServiceCustomerMode
@@ -52,6 +52,8 @@ class ServicePublic(BaseModel):
     sev_desk_customer_category_field_id: Optional[StrictStr] = None
     sev_desk_contact_person_id: Optional[StrictStr] = None
     sev_desk_check_account_id: Optional[StrictStr] = None
+    sev_desk_letterpaper_id: Optional[StrictStr] = None
+    has_invoicing_api_token: Optional[StrictBool] = Field(default=False, description="Whether an invoicing API token is stored - the token itself is never returned")
     invoicing_vat_id: Optional[StrictStr] = None
     invoicing_tax_id: Optional[StrictStr] = None
     invoicing_iban: Optional[StrictStr] = None
@@ -61,7 +63,7 @@ class ServicePublic(BaseModel):
     created_at: datetime
     updated_at: datetime
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "color", "logo_file_id", "invoicing_street", "invoicing_postal_code", "invoicing_city", "invoicing_country_code", "base_currency_code", "invoicing_email", "invoicing_phone", "invoicing_account_name", "customer_mode", "service_locale", "default_url", "organization_id", "ext_invoicing_id", "invoicing_provider_type", "sev_desk_customer_category_field_id", "sev_desk_contact_person_id", "sev_desk_check_account_id", "invoicing_vat_id", "invoicing_tax_id", "invoicing_iban", "invoicing_bic", "invoicing_dunning_text", "invoicing_locale", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "color", "logo_file_id", "invoicing_street", "invoicing_postal_code", "invoicing_city", "invoicing_country_code", "base_currency_code", "invoicing_email", "invoicing_phone", "invoicing_account_name", "customer_mode", "service_locale", "default_url", "organization_id", "ext_invoicing_id", "invoicing_provider_type", "sev_desk_customer_category_field_id", "sev_desk_contact_person_id", "sev_desk_check_account_id", "sev_desk_letterpaper_id", "has_invoicing_api_token", "invoicing_vat_id", "invoicing_tax_id", "invoicing_iban", "invoicing_bic", "invoicing_dunning_text", "invoicing_locale", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -184,6 +186,11 @@ class ServicePublic(BaseModel):
         if self.sev_desk_check_account_id is None and "sev_desk_check_account_id" in self.model_fields_set:
             _dict['sev_desk_check_account_id'] = None
 
+        # set to None if sev_desk_letterpaper_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.sev_desk_letterpaper_id is None and "sev_desk_letterpaper_id" in self.model_fields_set:
+            _dict['sev_desk_letterpaper_id'] = None
+
         # set to None if invoicing_vat_id (nullable) is None
         # and model_fields_set contains the field
         if self.invoicing_vat_id is None and "invoicing_vat_id" in self.model_fields_set:
@@ -248,6 +255,8 @@ class ServicePublic(BaseModel):
             "sev_desk_customer_category_field_id": obj.get("sev_desk_customer_category_field_id"),
             "sev_desk_contact_person_id": obj.get("sev_desk_contact_person_id"),
             "sev_desk_check_account_id": obj.get("sev_desk_check_account_id"),
+            "sev_desk_letterpaper_id": obj.get("sev_desk_letterpaper_id"),
+            "has_invoicing_api_token": obj.get("has_invoicing_api_token") if obj.get("has_invoicing_api_token") is not None else False,
             "invoicing_vat_id": obj.get("invoicing_vat_id"),
             "invoicing_tax_id": obj.get("invoicing_tax_id"),
             "invoicing_iban": obj.get("invoicing_iban"),

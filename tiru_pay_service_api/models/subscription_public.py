@@ -27,8 +27,11 @@ from tiru_pay_service_api.models.customer_public_lite import CustomerPublicLite
 from tiru_pay_service_api.models.internal_cancellation_reason import InternalCancellationReason
 from tiru_pay_service_api.models.interval import Interval
 from tiru_pay_service_api.models.mandate_public_lite import MandatePublicLite
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
+from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from tiru_pay_service_api.models.subscription_extension_link_public import SubscriptionExtensionLinkPublic
 from tiru_pay_service_api.models.subscription_status import SubscriptionStatus
+from tiru_pay_service_api.models.trial_end_action import TrialEndAction
 from tiru_pay_service_api.models.user_cancellation_reason import UserCancellationReason
 from tiru_pay_service_api.models.viewer_role import ViewerRole
 from typing import Optional, Set
@@ -44,10 +47,10 @@ class SubscriptionPublic(BaseModel):
     service_id: StrictStr
     article_id: StrictStr
     status: SubscriptionStatus
-    interval: Interval
+    interval: Optional[Interval]
     started_at: datetime
     current_period_start: datetime
-    current_period_end: datetime
+    current_period_end: Optional[datetime]
     cancelled_at: Optional[datetime]
     cancellation_effective_at: Optional[datetime]
     user_cancellation_reason: Optional[UserCancellationReason]
@@ -59,22 +62,29 @@ class SubscriptionPublic(BaseModel):
     paying_customer_anonymized: Optional[StrictBool] = Field(default=False, description="True when the paying customer was anonymized. paying_customer is then null.")
     viewer_role: Optional[ViewerRole] = Field(default=None, description="How the requesting customer relates to this subscription. Only set for customer-facing requests.")
     subscription_title: Optional[StrictStr] = None
+    is_trial: Optional[StrictBool] = False
+    trial_started_at: Optional[datetime] = None
+    trial_ends_at: Optional[datetime] = None
+    trial_end_action: Optional[TrialEndAction] = None
+    is_free_tier: Optional[StrictBool] = Field(default=False, description="True when the subscription runs on a Free Tier article: free, no term, never renewed.")
     testmode: StrictBool
     country_code: Optional[StrictStr] = None
     min_term_periods: Optional[StrictInt]
     coupon_id: Optional[StrictStr]
     coupon: Optional[CouponPublic] = None
     currency_code: Optional[StrictStr] = None
-    locked_article_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Net price of the article locked for this subscription; charged on renewal instead of the article's current price.")
+    locked_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Net price of the article's first tier locked for this subscription; charged on renewal instead of the article's current price.")
+    locked_price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Frozen net tier table of the article.")
+    locked_price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="Billing mode of the frozen article tiers.")
     extensions: Optional[List[SubscriptionExtensionLinkPublic]] = None
     customer: Optional[CustomerPublic] = None
     created_at: datetime
     updated_at: datetime
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "customer_id", "service_id", "article_id", "status", "interval", "started_at", "current_period_start", "current_period_end", "cancelled_at", "cancellation_effective_at", "user_cancellation_reason", "internal_cancellation_reason", "cancelled_by_user_id", "mandate_id", "mandate", "paying_customer", "paying_customer_anonymized", "viewer_role", "subscription_title", "testmode", "country_code", "min_term_periods", "coupon_id", "coupon", "currency_code", "locked_article_price", "extensions", "customer", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "customer_id", "service_id", "article_id", "status", "interval", "started_at", "current_period_start", "current_period_end", "cancelled_at", "cancellation_effective_at", "user_cancellation_reason", "internal_cancellation_reason", "cancelled_by_user_id", "mandate_id", "mandate", "paying_customer", "paying_customer_anonymized", "viewer_role", "subscription_title", "is_trial", "trial_started_at", "trial_ends_at", "trial_end_action", "is_free_tier", "testmode", "country_code", "min_term_periods", "coupon_id", "coupon", "currency_code", "locked_price", "locked_price_tiers", "locked_price_tier_mode", "extensions", "customer", "created_at", "updated_at"]
 
-    @field_validator('locked_article_price', mode="before")
-    def locked_article_price_validate_regular_expression(cls, value):
+    @field_validator('locked_price', mode="before")
+    def locked_price_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
@@ -133,6 +143,12 @@ class SubscriptionPublic(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of coupon
         if self.coupon:
             _dict['coupon'] = self.coupon.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in locked_price_tiers (list)
+        _items = []
+        if self.locked_price_tiers:
+            for _item_locked_price_tiers in self.locked_price_tiers:
+                _items.append(_item_locked_price_tiers.to_dict() if _item_locked_price_tiers is not None else None)
+            _dict['locked_price_tiers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in extensions (list)
         _items = []
         if self.extensions:
@@ -146,6 +162,16 @@ class SubscriptionPublic(BaseModel):
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
+
+        # set to None if interval (nullable) is None
+        # and model_fields_set contains the field
+        if self.interval is None and "interval" in self.model_fields_set:
+            _dict['interval'] = None
+
+        # set to None if current_period_end (nullable) is None
+        # and model_fields_set contains the field
+        if self.current_period_end is None and "current_period_end" in self.model_fields_set:
+            _dict['current_period_end'] = None
 
         # set to None if cancelled_at (nullable) is None
         # and model_fields_set contains the field
@@ -197,6 +223,21 @@ class SubscriptionPublic(BaseModel):
         if self.subscription_title is None and "subscription_title" in self.model_fields_set:
             _dict['subscription_title'] = None
 
+        # set to None if trial_started_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_started_at is None and "trial_started_at" in self.model_fields_set:
+            _dict['trial_started_at'] = None
+
+        # set to None if trial_ends_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_ends_at is None and "trial_ends_at" in self.model_fields_set:
+            _dict['trial_ends_at'] = None
+
+        # set to None if trial_end_action (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_end_action is None and "trial_end_action" in self.model_fields_set:
+            _dict['trial_end_action'] = None
+
         # set to None if country_code (nullable) is None
         # and model_fields_set contains the field
         if self.country_code is None and "country_code" in self.model_fields_set:
@@ -222,10 +263,20 @@ class SubscriptionPublic(BaseModel):
         if self.currency_code is None and "currency_code" in self.model_fields_set:
             _dict['currency_code'] = None
 
-        # set to None if locked_article_price (nullable) is None
+        # set to None if locked_price (nullable) is None
         # and model_fields_set contains the field
-        if self.locked_article_price is None and "locked_article_price" in self.model_fields_set:
-            _dict['locked_article_price'] = None
+        if self.locked_price is None and "locked_price" in self.model_fields_set:
+            _dict['locked_price'] = None
+
+        # set to None if locked_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.locked_price_tiers is None and "locked_price_tiers" in self.model_fields_set:
+            _dict['locked_price_tiers'] = None
+
+        # set to None if locked_price_tier_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.locked_price_tier_mode is None and "locked_price_tier_mode" in self.model_fields_set:
+            _dict['locked_price_tier_mode'] = None
 
         # set to None if customer (nullable) is None
         # and model_fields_set contains the field
@@ -264,13 +315,20 @@ class SubscriptionPublic(BaseModel):
             "paying_customer_anonymized": obj.get("paying_customer_anonymized") if obj.get("paying_customer_anonymized") is not None else False,
             "viewer_role": obj.get("viewer_role"),
             "subscription_title": obj.get("subscription_title"),
+            "is_trial": obj.get("is_trial") if obj.get("is_trial") is not None else False,
+            "trial_started_at": obj.get("trial_started_at"),
+            "trial_ends_at": obj.get("trial_ends_at"),
+            "trial_end_action": obj.get("trial_end_action"),
+            "is_free_tier": obj.get("is_free_tier") if obj.get("is_free_tier") is not None else False,
             "testmode": obj.get("testmode"),
             "country_code": obj.get("country_code"),
             "min_term_periods": obj.get("min_term_periods"),
             "coupon_id": obj.get("coupon_id"),
             "coupon": CouponPublic.from_dict(obj["coupon"]) if obj.get("coupon") is not None else None,
             "currency_code": obj.get("currency_code"),
-            "locked_article_price": obj.get("locked_article_price"),
+            "locked_price": obj.get("locked_price"),
+            "locked_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["locked_price_tiers"]] if obj.get("locked_price_tiers") is not None else None,
+            "locked_price_tier_mode": obj.get("locked_price_tier_mode"),
             "extensions": [SubscriptionExtensionLinkPublic.from_dict(_item) for _item in obj["extensions"]] if obj.get("extensions") is not None else None,
             "customer": CustomerPublic.from_dict(obj["customer"]) if obj.get("customer") is not None else None,
             "created_at": obj.get("created_at"),

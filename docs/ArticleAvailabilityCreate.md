@@ -1,16 +1,19 @@
 # ArticleAvailabilityCreate
 
-Schema for creating an article availability.
+Schema for creating an article availability.  Leave every price field unset to inherit the article's/extension's price.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**net_price** | [**NetPrice**](NetPrice.md) |  | [optional] 
+**gross_price** | [**GrossPrice**](GrossPrice.md) |  | [optional] 
+**net_price_tiers** | [**List[PriceTierInput]**](PriceTierInput.md) | Net price tiers by quantity. The first tier starts at 1, boundaries ascend strictly. | [optional] 
+**gross_price_tiers** | [**List[PriceTierInput]**](PriceTierInput.md) | Gross (tax-included) price tiers by quantity. The first tier starts at 1, boundaries ascend strictly. | [optional] 
+**price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How tiers are billed: graduated (default) or volume. Ignored for a flat price. | [optional] 
 **article_id** | **str** |  | [optional] 
 **article_extension_id** | **str** |  | [optional] 
 **tax_category_id** | **str** |  | 
-**net_price** | [**NetPrice**](NetPrice.md) |  | [optional] 
-**gross_price** | [**GrossPrice**](GrossPrice.md) |  | [optional] 
 **currency** | **str** |  | [optional] 
 
 ## Example

@@ -1,6 +1,6 @@
 # NewPrice
 
-The new net price. Mutually exclusive with new_price_gross_amount. Required (net-only) for payg_plan_price_item_id price targets and for MONTHLY_FREE_AMOUNT/LIMIT_PAYG/MONTHLY_FREE_UNITS condition targets, none of which have gross/net duality. Not used for UNIT_SCALE (see new_unit_scale).
+The new net price per unit; shorthand for a single net tier. Exactly one of new_price, new_price_gross_amount, new_price_net_tiers or new_price_gross_tiers is required for price targets. Required (net-only) for payg_plan_price_item_id price targets and for MONTHLY_FREE_AMOUNT/LIMIT_PAYG/MONTHLY_FREE_UNITS condition targets, none of which have gross/net duality or tiers. Not used for UNIT_SCALE (see new_unit_scale).
 
 ## Properties
 

@@ -49,6 +49,7 @@ class TestServiceUpdate(unittest.TestCase):
                 sev_desk_customer_category_field_id = '0',
                 sev_desk_contact_person_id = '0',
                 sev_desk_check_account_id = '0',
+                sev_desk_letterpaper_id = '',
                 invoicing_street = '',
                 invoicing_postal_code = '',
                 invoicing_city = '',

@@ -37,7 +37,9 @@ class TestSubscriptionExtensionLinkPublic(unittest.TestCase):
             return SubscriptionExtensionLinkPublic(
                 article_extension_id = '',
                 quantity = ERROR_TO_EXAMPLE_VALUE,
-                locked_price = ERROR_TO_EXAMPLE_VALUE
+                locked_price = ERROR_TO_EXAMPLE_VALUE,
+                locked_price_tiers = ERROR_TO_EXAMPLE_VALUE,
+                locked_price_tier_mode = 'graduated'
             )
         else:
             return SubscriptionExtensionLinkPublic(

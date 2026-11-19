@@ -37,13 +37,13 @@ class TestArticleCategoryCreateFeaturesInner(unittest.TestCase):
             return ArticleCategoryCreateFeaturesInner(
                 feature_id = '',
                 kind = 'integer',
-                value = 56
+                value = 0.0
             )
         else:
             return ArticleCategoryCreateFeaturesInner(
                 feature_id = '',
                 kind = 'integer',
-                value = 56,
+                value = 0.0,
         )
         """
 

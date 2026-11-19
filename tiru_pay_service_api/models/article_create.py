@@ -25,30 +25,46 @@ from tiru_pay_service_api.models.article_category_create_features_inner import A
 from tiru_pay_service_api.models.gross_price import GrossPrice
 from tiru_pay_service_api.models.interval import Interval
 from tiru_pay_service_api.models.net_price import NetPrice
+from tiru_pay_service_api.models.price_tier_input import PriceTierInput
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
+from tiru_pay_service_api.models.trial_end_action import TrialEndAction
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class ArticleCreate(BaseModel):
     """
-    The ArticleCreate schema which is used to create a new article.
+    The ArticleCreate schema which is used to create a new article.  Exactly one of net_price, gross_price, net_price_tiers or gross_price_tiers is required.
     """ # noqa: E501
     name: Annotated[str, Field(min_length=1, strict=True)]
     description: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
-    net_price: Optional[NetPrice] = None
-    gross_price: Optional[GrossPrice] = None
     hidden: Optional[StrictBool] = False
     is_subscription: Optional[StrictBool] = False
     allow_multiple: Optional[StrictBool] = False
+    net_price: Optional[NetPrice] = None
+    gross_price: Optional[GrossPrice] = None
+    net_price_tiers: Optional[List[PriceTierInput]] = Field(default=None, description="Net price tiers by quantity. The first tier starts at 1, boundaries ascend strictly.")
+    gross_price_tiers: Optional[List[PriceTierInput]] = Field(default=None, description="Gross (tax-included) price tiers by quantity. The first tier starts at 1, boundaries ascend strictly.")
+    price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="How tiers are billed: graduated (default) or volume. Ignored for a flat price.")
     article_category_id: StrictStr
     interval: Optional[Interval] = None
     min_term_periods: Optional[StrictInt] = None
+    is_free_tier: Optional[StrictBool] = False
+    free_tier_fallback: Optional[StrictBool] = False
+    free_tier_requires_payment_details: Optional[StrictBool] = False
+    trial_enabled: Optional[StrictBool] = False
+    trial_duration_value: Optional[StrictInt] = None
+    trial_duration_unit: Optional[Interval] = None
+    trial_end_action: Optional[TrialEndAction] = None
+    trial_requires_payment_details: Optional[StrictBool] = False
+    trial_reminder_days: Optional[StrictInt] = 3
     features: Optional[List[ArticleCategoryCreateFeaturesInner]] = None
+    trial_features: Optional[List[ArticleCategoryCreateFeaturesInner]] = Field(default=None, description="Trial only: feature values that replace the article's values during a Trial. Each feature must be one of the article's features, with the same kind.")
     balance_topups: Optional[List[ArticleBalanceTopupCreate]] = None
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "net_price", "gross_price", "hidden", "is_subscription", "allow_multiple", "article_category_id", "interval", "min_term_periods", "features", "balance_topups", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["name", "description", "hidden", "is_subscription", "allow_multiple", "net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "article_category_id", "interval", "min_term_periods", "is_free_tier", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "features", "trial_features", "balance_topups", "name_translations", "description_translations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,12 +113,30 @@ class ArticleCreate(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of gross_price
         if self.gross_price:
             _dict['gross_price'] = self.gross_price.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in net_price_tiers (list)
+        _items = []
+        if self.net_price_tiers:
+            for _item_net_price_tiers in self.net_price_tiers:
+                _items.append(_item_net_price_tiers.to_dict() if _item_net_price_tiers is not None else None)
+            _dict['net_price_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in gross_price_tiers (list)
+        _items = []
+        if self.gross_price_tiers:
+            for _item_gross_price_tiers in self.gross_price_tiers:
+                _items.append(_item_gross_price_tiers.to_dict() if _item_gross_price_tiers is not None else None)
+            _dict['gross_price_tiers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in features (list)
         _items = []
         if self.features:
             for _item_features in self.features:
                 _items.append(_item_features.to_dict() if _item_features is not None else None)
             _dict['features'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in trial_features (list)
+        _items = []
+        if self.trial_features:
+            for _item_trial_features in self.trial_features:
+                _items.append(_item_trial_features.to_dict() if _item_trial_features is not None else None)
+            _dict['trial_features'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in balance_topups (list)
         _items = []
         if self.balance_topups:
@@ -129,6 +163,21 @@ class ArticleCreate(BaseModel):
         if self.gross_price is None and "gross_price" in self.model_fields_set:
             _dict['gross_price'] = None
 
+        # set to None if net_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.net_price_tiers is None and "net_price_tiers" in self.model_fields_set:
+            _dict['net_price_tiers'] = None
+
+        # set to None if gross_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.gross_price_tiers is None and "gross_price_tiers" in self.model_fields_set:
+            _dict['gross_price_tiers'] = None
+
+        # set to None if price_tier_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.price_tier_mode is None and "price_tier_mode" in self.model_fields_set:
+            _dict['price_tier_mode'] = None
+
         # set to None if interval (nullable) is None
         # and model_fields_set contains the field
         if self.interval is None and "interval" in self.model_fields_set:
@@ -139,10 +188,30 @@ class ArticleCreate(BaseModel):
         if self.min_term_periods is None and "min_term_periods" in self.model_fields_set:
             _dict['min_term_periods'] = None
 
+        # set to None if trial_duration_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_duration_value is None and "trial_duration_value" in self.model_fields_set:
+            _dict['trial_duration_value'] = None
+
+        # set to None if trial_duration_unit (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_duration_unit is None and "trial_duration_unit" in self.model_fields_set:
+            _dict['trial_duration_unit'] = None
+
+        # set to None if trial_end_action (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_end_action is None and "trial_end_action" in self.model_fields_set:
+            _dict['trial_end_action'] = None
+
         # set to None if features (nullable) is None
         # and model_fields_set contains the field
         if self.features is None and "features" in self.model_fields_set:
             _dict['features'] = None
+
+        # set to None if trial_features (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_features is None and "trial_features" in self.model_fields_set:
+            _dict['trial_features'] = None
 
         # set to None if balance_topups (nullable) is None
         # and model_fields_set contains the field
@@ -173,15 +242,28 @@ class ArticleCreate(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "description": obj.get("description"),
-            "net_price": NetPrice.from_dict(obj["net_price"]) if obj.get("net_price") is not None else None,
-            "gross_price": GrossPrice.from_dict(obj["gross_price"]) if obj.get("gross_price") is not None else None,
             "hidden": obj.get("hidden") if obj.get("hidden") is not None else False,
             "is_subscription": obj.get("is_subscription") if obj.get("is_subscription") is not None else False,
             "allow_multiple": obj.get("allow_multiple") if obj.get("allow_multiple") is not None else False,
+            "net_price": NetPrice.from_dict(obj["net_price"]) if obj.get("net_price") is not None else None,
+            "gross_price": GrossPrice.from_dict(obj["gross_price"]) if obj.get("gross_price") is not None else None,
+            "net_price_tiers": [PriceTierInput.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
+            "gross_price_tiers": [PriceTierInput.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
+            "price_tier_mode": obj.get("price_tier_mode"),
             "article_category_id": obj.get("article_category_id"),
             "interval": obj.get("interval"),
             "min_term_periods": obj.get("min_term_periods"),
+            "is_free_tier": obj.get("is_free_tier") if obj.get("is_free_tier") is not None else False,
+            "free_tier_fallback": obj.get("free_tier_fallback") if obj.get("free_tier_fallback") is not None else False,
+            "free_tier_requires_payment_details": obj.get("free_tier_requires_payment_details") if obj.get("free_tier_requires_payment_details") is not None else False,
+            "trial_enabled": obj.get("trial_enabled") if obj.get("trial_enabled") is not None else False,
+            "trial_duration_value": obj.get("trial_duration_value"),
+            "trial_duration_unit": obj.get("trial_duration_unit"),
+            "trial_end_action": obj.get("trial_end_action"),
+            "trial_requires_payment_details": obj.get("trial_requires_payment_details") if obj.get("trial_requires_payment_details") is not None else False,
+            "trial_reminder_days": obj.get("trial_reminder_days") if obj.get("trial_reminder_days") is not None else 3,
             "features": [ArticleCategoryCreateFeaturesInner.from_dict(_item) for _item in obj["features"]] if obj.get("features") is not None else None,
+            "trial_features": [ArticleCategoryCreateFeaturesInner.from_dict(_item) for _item in obj["trial_features"]] if obj.get("trial_features") is not None else None,
             "balance_topups": [ArticleBalanceTopupCreate.from_dict(_item) for _item in obj["balance_topups"]] if obj.get("balance_topups") is not None else None,
             "name_translations": obj.get("name_translations"),
             "description_translations": obj.get("description_translations")

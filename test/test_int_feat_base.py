@@ -37,13 +37,13 @@ class TestIntFeatBase(unittest.TestCase):
             return IntFeatBase(
                 feature_id = '',
                 kind = 'integer',
-                value = 56
+                value = 0.0
             )
         else:
             return IntFeatBase(
                 feature_id = '',
                 kind = 'integer',
-                value = 56,
+                value = 0.0,
         )
         """
 

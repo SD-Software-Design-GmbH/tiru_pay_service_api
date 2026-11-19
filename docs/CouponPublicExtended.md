@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **name_translations** | **Dict[str, str]** |  | [optional] 
 **description_translations** | **Dict[str, str]** |  | [optional] 
 **redemptions_count** | **int** | Number of times this coupon has been redeemed. | [optional] [default to 0]
+**has_unit_limitation** | **bool** | True if an availability caps how many units the coupon discounts. | [optional] [default to False]
 
 ## Example
 

@@ -43,15 +43,20 @@ class OrderPositionPublic(BaseModel):
     total_price: Annotated[str, Field(strict=True)]
     discount_amount: Annotated[str, Field(strict=True)]
     total_price_after_discount: Annotated[str, Field(strict=True)]
+    price_tier_from: Optional[StrictInt] = Field(default=None, description="from_quantity of the price tier this position bills; null for a flat or manually priced position.")
+    price_tier_group_id: Optional[StrictStr] = Field(default=None, description="Shared by the positions created from one tiered position request; null otherwise.")
+    unit_price_after_trial: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Trial orders only: net unit price per period once the Trial continues as a paid plan. None charges the catalog price.")
     tax_rate: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Tax rate percentage applicable to this position.")
     gross_price_after_discount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="total_price_after_discount converted to gross (tax-included) using tax_rate. None whenever tax_rate is None.")
+    regular_total_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Trial orders only: net price of the position per period once the Trial continues as a paid plan: unit_price_after_trial, else today's catalog price. The position itself costs nothing. None for other orders.")
+    regular_discount_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Trial orders only: net discount of the order's coupon on regular_total_price, for the first paid period after the Trial. 0 if the coupon is no longer valid at the end of the Trial.")
     article: Optional[ArticlePublic] = None
     article_extension: Optional[ArticleExtensionPublic] = None
     sort_order: StrictInt
     overwrite_name: Optional[StrictStr]
     overwrite_description: Optional[StrictStr]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "order_id", "position_type", "article_id", "article_extension_id", "balance_usage_id", "tax_category_id", "quantity", "unit_price", "total_price", "discount_amount", "total_price_after_discount", "tax_rate", "gross_price_after_discount", "article", "article_extension", "sort_order", "overwrite_name", "overwrite_description"]
+    __properties: ClassVar[List[str]] = ["id", "order_id", "position_type", "article_id", "article_extension_id", "balance_usage_id", "tax_category_id", "quantity", "unit_price", "total_price", "discount_amount", "total_price_after_discount", "price_tier_from", "price_tier_group_id", "unit_price_after_trial", "tax_rate", "gross_price_after_discount", "regular_total_price", "regular_discount_amount", "article", "article_extension", "sort_order", "overwrite_name", "overwrite_description"]
 
     @field_validator('quantity', mode="before")
     def quantity_validate_regular_expression(cls, value):
@@ -88,6 +93,16 @@ class OrderPositionPublic(BaseModel):
             raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
         return value
 
+    @field_validator('unit_price_after_trial', mode="before")
+    def unit_price_after_trial_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if isinstance(value, str) and not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
+            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
+        return value
+
     @field_validator('tax_rate', mode="before")
     def tax_rate_validate_regular_expression(cls, value):
         """Validates the regular expression"""
@@ -100,6 +115,26 @@ class OrderPositionPublic(BaseModel):
 
     @field_validator('gross_price_after_discount', mode="before")
     def gross_price_after_discount_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if isinstance(value, str) and not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
+            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
+        return value
+
+    @field_validator('regular_total_price', mode="before")
+    def regular_total_price_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if isinstance(value, str) and not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
+            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
+        return value
+
+    @field_validator('regular_discount_amount', mode="before")
+    def regular_discount_amount_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
@@ -180,6 +215,21 @@ class OrderPositionPublic(BaseModel):
         if self.tax_category_id is None and "tax_category_id" in self.model_fields_set:
             _dict['tax_category_id'] = None
 
+        # set to None if price_tier_from (nullable) is None
+        # and model_fields_set contains the field
+        if self.price_tier_from is None and "price_tier_from" in self.model_fields_set:
+            _dict['price_tier_from'] = None
+
+        # set to None if price_tier_group_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.price_tier_group_id is None and "price_tier_group_id" in self.model_fields_set:
+            _dict['price_tier_group_id'] = None
+
+        # set to None if unit_price_after_trial (nullable) is None
+        # and model_fields_set contains the field
+        if self.unit_price_after_trial is None and "unit_price_after_trial" in self.model_fields_set:
+            _dict['unit_price_after_trial'] = None
+
         # set to None if tax_rate (nullable) is None
         # and model_fields_set contains the field
         if self.tax_rate is None and "tax_rate" in self.model_fields_set:
@@ -189,6 +239,16 @@ class OrderPositionPublic(BaseModel):
         # and model_fields_set contains the field
         if self.gross_price_after_discount is None and "gross_price_after_discount" in self.model_fields_set:
             _dict['gross_price_after_discount'] = None
+
+        # set to None if regular_total_price (nullable) is None
+        # and model_fields_set contains the field
+        if self.regular_total_price is None and "regular_total_price" in self.model_fields_set:
+            _dict['regular_total_price'] = None
+
+        # set to None if regular_discount_amount (nullable) is None
+        # and model_fields_set contains the field
+        if self.regular_discount_amount is None and "regular_discount_amount" in self.model_fields_set:
+            _dict['regular_discount_amount'] = None
 
         # set to None if article (nullable) is None
         # and model_fields_set contains the field
@@ -234,8 +294,13 @@ class OrderPositionPublic(BaseModel):
             "total_price": obj.get("total_price"),
             "discount_amount": obj.get("discount_amount"),
             "total_price_after_discount": obj.get("total_price_after_discount"),
+            "price_tier_from": obj.get("price_tier_from"),
+            "price_tier_group_id": obj.get("price_tier_group_id"),
+            "unit_price_after_trial": obj.get("unit_price_after_trial"),
             "tax_rate": obj.get("tax_rate"),
             "gross_price_after_discount": obj.get("gross_price_after_discount"),
+            "regular_total_price": obj.get("regular_total_price"),
+            "regular_discount_amount": obj.get("regular_discount_amount"),
             "article": ArticlePublic.from_dict(obj["article"]) if obj.get("article") is not None else None,
             "article_extension": ArticleExtensionPublic.from_dict(obj["article_extension"]) if obj.get("article_extension") is not None else None,
             "sort_order": obj.get("sort_order"),

@@ -49,6 +49,8 @@ class TestCouponAvailabilityPublic(unittest.TestCase):
                     name = '0', 
                     description = '0', 
                     excluded_from_referral_spend = True, 
+                    unique_subscription = True, 
+                    trial_once = True, 
                     service_id = '', 
                     name_translations = {
                         'key' : ''
@@ -60,7 +62,8 @@ class TestCouponAvailabilityPublic(unittest.TestCase):
                     updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     import_external_id = '', ),
-                unit_limitation = 56
+                unit_limitation = 56,
+                parent_article_name = ''
             )
         else:
             return CouponAvailabilityPublic(

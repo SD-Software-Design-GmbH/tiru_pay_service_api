@@ -20,6 +20,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
+from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,10 +36,13 @@ class CatalogItemAvailability(BaseModel):
     tax_rate: Annotated[str, Field(strict=True)] = Field(description="Tax rate in percent")
     net_price: Annotated[str, Field(strict=True)]
     gross_price: Annotated[str, Field(strict=True)]
+    net_price_tiers: List[PriceTierOutput] = Field(description="Full net tier table in this country")
+    gross_price_tiers: List[PriceTierOutput] = Field(description="Full gross tier table in this country")
+    price_tier_mode: PriceTierMode = Field(description="How the tiers are billed: graduated or volume")
     currency: Optional[StrictStr] = Field(default=None, description="Currency of the price; the service currency applies when empty")
     has_own_price: StrictBool = Field(description="Whether the price is specific to this country")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["availability_id", "country_code", "tax_category_id", "tax_rate", "net_price", "gross_price", "currency", "has_own_price"]
+    __properties: ClassVar[List[str]] = ["availability_id", "country_code", "tax_category_id", "tax_rate", "net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "currency", "has_own_price"]
 
     @field_validator('tax_rate', mode="before")
     def tax_rate_validate_regular_expression(cls, value):
@@ -101,6 +106,18 @@ class CatalogItemAvailability(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in net_price_tiers (list)
+        _items = []
+        if self.net_price_tiers:
+            for _item_net_price_tiers in self.net_price_tiers:
+                _items.append(_item_net_price_tiers.to_dict() if _item_net_price_tiers is not None else None)
+            _dict['net_price_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in gross_price_tiers (list)
+        _items = []
+        if self.gross_price_tiers:
+            for _item_gross_price_tiers in self.gross_price_tiers:
+                _items.append(_item_gross_price_tiers.to_dict() if _item_gross_price_tiers is not None else None)
+            _dict['gross_price_tiers'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -129,6 +146,9 @@ class CatalogItemAvailability(BaseModel):
             "tax_rate": obj.get("tax_rate"),
             "net_price": obj.get("net_price"),
             "gross_price": obj.get("gross_price"),
+            "net_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
+            "gross_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
+            "price_tier_mode": obj.get("price_tier_mode"),
             "currency": obj.get("currency"),
             "has_own_price": obj.get("has_own_price")
         })

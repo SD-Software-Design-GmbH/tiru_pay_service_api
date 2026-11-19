@@ -25,7 +25,11 @@ from tiru_pay_service_api.models.article_balance_topup_public import ArticleBala
 from tiru_pay_service_api.models.article_document_link_public_extended import ArticleDocumentLinkPublicExtended
 from tiru_pay_service_api.models.article_feature_link_public import ArticleFeatureLinkPublic
 from tiru_pay_service_api.models.article_payg_activation_public import ArticlePaygActivationPublic
+from tiru_pay_service_api.models.article_trial_feature_link_public import ArticleTrialFeatureLinkPublic
 from tiru_pay_service_api.models.interval import Interval
+from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
+from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
+from tiru_pay_service_api.models.trial_end_action import TrialEndAction
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,14 +41,27 @@ class ArticlePublic(BaseModel):
     id: StrictStr
     name: StrictStr
     description: Optional[StrictStr] = None
-    net_price: Optional[Annotated[str, Field(strict=True)]] = None
-    gross_price: Optional[Annotated[str, Field(strict=True)]] = None
+    net_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Net price of the first tier, if priced net.")
+    gross_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Gross price of the first tier, if priced gross.")
+    net_price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Full net tier table, if priced net.")
+    gross_price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Full gross tier table, if priced gross.")
+    price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="How the tiers are billed: graduated or volume.")
     is_subscription: StrictBool
     allow_multiple: StrictBool
     interval: Optional[Interval] = None
     min_term_periods: Optional[StrictInt] = None
+    is_free_tier: Optional[StrictBool] = False
+    free_tier_fallback: Optional[StrictBool] = False
+    free_tier_requires_payment_details: Optional[StrictBool] = False
+    trial_enabled: Optional[StrictBool] = False
+    trial_duration_value: Optional[StrictInt] = None
+    trial_duration_unit: Optional[Interval] = None
+    trial_end_action: Optional[TrialEndAction] = None
+    trial_requires_payment_details: Optional[StrictBool] = False
+    trial_reminder_days: Optional[StrictInt] = 3
     article_category_id: StrictStr
     feature_links: Optional[List[ArticleFeatureLinkPublic]] = Field(default=None, description="list of features with their values")
+    trial_feature_links: Optional[List[ArticleTrialFeatureLinkPublic]] = Field(default=None, description="Trial only: feature values that replace the regular values during a Trial")
     balance_topup_links: Optional[List[ArticleBalanceTopupPublic]] = Field(default=None, description="list of balance topups this article provides")
     payg_activation_links: Optional[List[ArticlePaygActivationPublic]] = Field(default=None, description="list of PAYG activations this article triggers")
     document_links: Optional[List[ArticleDocumentLinkPublicExtended]] = Field(default=None, description="list of documents this article unlocks")
@@ -53,7 +70,7 @@ class ArticlePublic(BaseModel):
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "net_price", "gross_price", "is_subscription", "allow_multiple", "interval", "min_term_periods", "article_category_id", "feature_links", "balance_topup_links", "payg_activation_links", "document_links", "created_at", "updated_at", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "is_subscription", "allow_multiple", "interval", "min_term_periods", "is_free_tier", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "article_category_id", "feature_links", "trial_feature_links", "balance_topup_links", "payg_activation_links", "document_links", "created_at", "updated_at", "name_translations", "description_translations"]
 
     @field_validator('net_price', mode="before")
     def net_price_validate_regular_expression(cls, value):
@@ -116,12 +133,30 @@ class ArticlePublic(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in net_price_tiers (list)
+        _items = []
+        if self.net_price_tiers:
+            for _item_net_price_tiers in self.net_price_tiers:
+                _items.append(_item_net_price_tiers.to_dict() if _item_net_price_tiers is not None else None)
+            _dict['net_price_tiers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in gross_price_tiers (list)
+        _items = []
+        if self.gross_price_tiers:
+            for _item_gross_price_tiers in self.gross_price_tiers:
+                _items.append(_item_gross_price_tiers.to_dict() if _item_gross_price_tiers is not None else None)
+            _dict['gross_price_tiers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in feature_links (list)
         _items = []
         if self.feature_links:
             for _item_feature_links in self.feature_links:
                 _items.append(_item_feature_links.to_dict() if _item_feature_links is not None else None)
             _dict['feature_links'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in trial_feature_links (list)
+        _items = []
+        if self.trial_feature_links:
+            for _item_trial_feature_links in self.trial_feature_links:
+                _items.append(_item_trial_feature_links.to_dict() if _item_trial_feature_links is not None else None)
+            _dict['trial_feature_links'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in balance_topup_links (list)
         _items = []
         if self.balance_topup_links:
@@ -160,6 +195,16 @@ class ArticlePublic(BaseModel):
         if self.gross_price is None and "gross_price" in self.model_fields_set:
             _dict['gross_price'] = None
 
+        # set to None if net_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.net_price_tiers is None and "net_price_tiers" in self.model_fields_set:
+            _dict['net_price_tiers'] = None
+
+        # set to None if gross_price_tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.gross_price_tiers is None and "gross_price_tiers" in self.model_fields_set:
+            _dict['gross_price_tiers'] = None
+
         # set to None if interval (nullable) is None
         # and model_fields_set contains the field
         if self.interval is None and "interval" in self.model_fields_set:
@@ -169,6 +214,21 @@ class ArticlePublic(BaseModel):
         # and model_fields_set contains the field
         if self.min_term_periods is None and "min_term_periods" in self.model_fields_set:
             _dict['min_term_periods'] = None
+
+        # set to None if trial_duration_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_duration_value is None and "trial_duration_value" in self.model_fields_set:
+            _dict['trial_duration_value'] = None
+
+        # set to None if trial_duration_unit (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_duration_unit is None and "trial_duration_unit" in self.model_fields_set:
+            _dict['trial_duration_unit'] = None
+
+        # set to None if trial_end_action (nullable) is None
+        # and model_fields_set contains the field
+        if self.trial_end_action is None and "trial_end_action" in self.model_fields_set:
+            _dict['trial_end_action'] = None
 
         # set to None if name_translations (nullable) is None
         # and model_fields_set contains the field
@@ -197,12 +257,25 @@ class ArticlePublic(BaseModel):
             "description": obj.get("description"),
             "net_price": obj.get("net_price"),
             "gross_price": obj.get("gross_price"),
+            "net_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
+            "gross_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
+            "price_tier_mode": obj.get("price_tier_mode"),
             "is_subscription": obj.get("is_subscription"),
             "allow_multiple": obj.get("allow_multiple"),
             "interval": obj.get("interval"),
             "min_term_periods": obj.get("min_term_periods"),
+            "is_free_tier": obj.get("is_free_tier") if obj.get("is_free_tier") is not None else False,
+            "free_tier_fallback": obj.get("free_tier_fallback") if obj.get("free_tier_fallback") is not None else False,
+            "free_tier_requires_payment_details": obj.get("free_tier_requires_payment_details") if obj.get("free_tier_requires_payment_details") is not None else False,
+            "trial_enabled": obj.get("trial_enabled") if obj.get("trial_enabled") is not None else False,
+            "trial_duration_value": obj.get("trial_duration_value"),
+            "trial_duration_unit": obj.get("trial_duration_unit"),
+            "trial_end_action": obj.get("trial_end_action"),
+            "trial_requires_payment_details": obj.get("trial_requires_payment_details") if obj.get("trial_requires_payment_details") is not None else False,
+            "trial_reminder_days": obj.get("trial_reminder_days") if obj.get("trial_reminder_days") is not None else 3,
             "article_category_id": obj.get("article_category_id"),
             "feature_links": [ArticleFeatureLinkPublic.from_dict(_item) for _item in obj["feature_links"]] if obj.get("feature_links") is not None else None,
+            "trial_feature_links": [ArticleTrialFeatureLinkPublic.from_dict(_item) for _item in obj["trial_feature_links"]] if obj.get("trial_feature_links") is not None else None,
             "balance_topup_links": [ArticleBalanceTopupPublic.from_dict(_item) for _item in obj["balance_topup_links"]] if obj.get("balance_topup_links") is not None else None,
             "payg_activation_links": [ArticlePaygActivationPublic.from_dict(_item) for _item in obj["payg_activation_links"]] if obj.get("payg_activation_links") is not None else None,
             "document_links": [ArticleDocumentLinkPublicExtended.from_dict(_item) for _item in obj["document_links"]] if obj.get("document_links") is not None else None,

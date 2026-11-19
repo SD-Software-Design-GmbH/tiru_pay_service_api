@@ -35,16 +35,38 @@ class TestArticleUpdate(unittest.TestCase):
         model = ArticleUpdate()
         if include_optional:
             return ArticleUpdate(
-                name = '0',
-                description = '0',
                 net_price = None,
                 gross_price = None,
+                net_price_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                gross_price_tiers = [
+                    tiru_pay_service_api.models.price_tier.PriceTier(
+                        from_quantity = 1.0, 
+                        price = null, )
+                    ],
+                price_tier_mode = 'graduated',
+                name = '0',
+                description = '0',
                 hidden = True,
                 article_category_id = '0',
                 allow_multiple = True,
                 interval = 'day',
                 min_term_periods = 56,
+                free_tier_fallback = True,
+                free_tier_requires_payment_details = True,
+                trial_enabled = True,
+                trial_duration_value = 56,
+                trial_duration_unit = 'day',
+                trial_end_action = 'convert',
+                trial_requires_payment_details = True,
+                trial_reminder_days = 56,
                 features = [
+                    null
+                    ],
+                trial_features = [
                     null
                     ],
                 balance_topups = [

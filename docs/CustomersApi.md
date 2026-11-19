@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_customer_service**](CustomersApi.md#create_customer_service) | **POST** /customers/ | Create Customer
 [**delete_customer_service**](CustomersApi.md#delete_customer_service) | **DELETE** /customers/{customer_id} | Delete Customer
 [**get_customer_service**](CustomersApi.md#get_customer_service) | **GET** /customers/{customer_id} | Get Customer By Id
+[**get_customer_trial_eligibility_service**](CustomersApi.md#get_customer_trial_eligibility_service) | **GET** /customers/{customer_id}/trial-eligibility | Check Trial Eligibility
 [**get_customers_service**](CustomersApi.md#get_customers_service) | **GET** /customers/ | Get Customers
 [**get_features_for_customer_service**](CustomersApi.md#get_features_for_customer_service) | **GET** /customers/{customer_id}/features | Get The Features Of This Customer
 [**get_features_for_customers_service**](CustomersApi.md#get_features_for_customers_service) | **GET** /customers/features | Get The Features Of Many Customers
@@ -219,6 +220,102 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**CustomerPublic**](CustomerPublic.md)
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**404** | Not found |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_customer_trial_eligibility_service**
+> TrialEligibility get_customer_trial_eligibility_service(customer_id, article_id)
+
+Check Trial Eligibility
+
+Check whether a customer can start a Trial of an article.
+
+Use it to decide whether to offer a "try for free" option. If not, the reason tells why:
+the article offers no Trial, the customer already holds a paid plan of the article's category,
+or the customer already used the one Trial of the category.
+
+Args:
+    customer_id (str): The customer.
+    session (Session): Database session.
+    principal (CachedUserSchema): The calling user or service.
+    scope_service_ids (list[str] | None): Services the principal may read.
+    article_id (str): The article the customer would start a Trial of.
+
+Returns:
+    TrialEligibility: Whether the customer can start the Trial, and why not.
+
+Raises:
+    HTTPException: 404 if the customer does not exist or is not visible to the principal.
+
+### Example
+
+* OAuth Authentication (OAuth2PasswordBearer):
+
+```python
+import tiru_pay_service_api
+from tiru_pay_service_api.models.trial_eligibility import TrialEligibility
+from tiru_pay_service_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://host.docker.internal:8100/service
+# See configuration.py for a list of all supported configuration parameters.
+configuration = tiru_pay_service_api.Configuration(
+    host = "http://host.docker.internal:8100/service"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with tiru_pay_service_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = tiru_pay_service_api.CustomersApi(api_client)
+    customer_id = 'customer_id_example' # str | 
+    article_id = 'article_id_example' # str | The article the customer would start a Trial of.
+
+    try:
+        # Check Trial Eligibility
+        api_response = api_instance.get_customer_trial_eligibility_service(customer_id, article_id)
+        print("The response of CustomersApi->get_customer_trial_eligibility_service:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CustomersApi->get_customer_trial_eligibility_service: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **customer_id** | **str**|  | 
+ **article_id** | **str**| The article the customer would start a Trial of. | 
+
+### Return type
+
+[**TrialEligibility**](TrialEligibility.md)
 
 ### Authorization
 

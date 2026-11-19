@@ -45,6 +45,7 @@ class ServiceUpdate(BaseModel):
     sev_desk_customer_category_field_id: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     sev_desk_contact_person_id: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     sev_desk_check_account_id: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
+    sev_desk_letterpaper_id: Optional[StrictStr] = None
     invoicing_street: Optional[StrictStr] = None
     invoicing_postal_code: Optional[StrictStr] = None
     invoicing_city: Optional[StrictStr] = None
@@ -61,7 +62,7 @@ class ServiceUpdate(BaseModel):
     service_locale: Optional[StrictStr] = None
     default_url: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "logo_file_id", "description", "color", "ext_invoicing_id", "service_code", "customer_mode", "order_custom_text", "order_number_template", "invoicing_provider_type", "invoicing_api_token", "sev_desk_customer_category_field_id", "sev_desk_contact_person_id", "sev_desk_check_account_id", "invoicing_street", "invoicing_postal_code", "invoicing_city", "invoicing_country_code", "invoicing_email", "invoicing_vat_id", "invoicing_tax_id", "invoicing_iban", "invoicing_bic", "invoicing_account_name", "invoicing_phone", "invoicing_dunning_text", "invoicing_locale", "service_locale", "default_url"]
+    __properties: ClassVar[List[str]] = ["name", "logo_file_id", "description", "color", "ext_invoicing_id", "service_code", "customer_mode", "order_custom_text", "order_number_template", "invoicing_provider_type", "invoicing_api_token", "sev_desk_customer_category_field_id", "sev_desk_contact_person_id", "sev_desk_check_account_id", "sev_desk_letterpaper_id", "invoicing_street", "invoicing_postal_code", "invoicing_city", "invoicing_country_code", "invoicing_email", "invoicing_vat_id", "invoicing_tax_id", "invoicing_iban", "invoicing_bic", "invoicing_account_name", "invoicing_phone", "invoicing_dunning_text", "invoicing_locale", "service_locale", "default_url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -179,6 +180,11 @@ class ServiceUpdate(BaseModel):
         if self.sev_desk_check_account_id is None and "sev_desk_check_account_id" in self.model_fields_set:
             _dict['sev_desk_check_account_id'] = None
 
+        # set to None if sev_desk_letterpaper_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.sev_desk_letterpaper_id is None and "sev_desk_letterpaper_id" in self.model_fields_set:
+            _dict['sev_desk_letterpaper_id'] = None
+
         # set to None if invoicing_street (nullable) is None
         # and model_fields_set contains the field
         if self.invoicing_street is None and "invoicing_street" in self.model_fields_set:
@@ -280,6 +286,7 @@ class ServiceUpdate(BaseModel):
             "sev_desk_customer_category_field_id": obj.get("sev_desk_customer_category_field_id"),
             "sev_desk_contact_person_id": obj.get("sev_desk_contact_person_id"),
             "sev_desk_check_account_id": obj.get("sev_desk_check_account_id"),
+            "sev_desk_letterpaper_id": obj.get("sev_desk_letterpaper_id"),
             "invoicing_street": obj.get("invoicing_street"),
             "invoicing_postal_code": obj.get("invoicing_postal_code"),
             "invoicing_city": obj.get("invoicing_city"),

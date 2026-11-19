@@ -1,5 +1,6 @@
 # GrossPrice
 
+Gross (tax-included) price per unit. Shorthand for a single gross tier starting at quantity 1.
 
 ## Properties
 

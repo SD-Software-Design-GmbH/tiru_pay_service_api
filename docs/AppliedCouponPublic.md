@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **discount_amount_at_usage** | **str** |  | [optional] 
 **discount_amount_is_gross_at_usage** | **bool** |  | [optional] 
 **total_discount_granted** | **str** |  | 
+**order_position_sort_order** | [**OrderPositionSortOrder**](OrderPositionSortOrder.md) | Order in which positions drew on a unit_limitation when the discount was calculated. | [optional] 
+**has_unit_limitation** | **bool** | True if the coupon caps how many units it discounts, so order_position_sort_order matters. | [optional] [default to False]
 
 ## Example
 

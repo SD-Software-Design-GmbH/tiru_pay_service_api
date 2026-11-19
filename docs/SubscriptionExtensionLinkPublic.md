@@ -8,7 +8,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **article_extension_id** | **str** |  | 
 **quantity** | **str** |  | 
-**locked_price** | **str** |  | [optional] 
+**locked_price** | **str** | Frozen net price per unit of the first tier. | [optional] 
+**locked_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Frozen net tier table. | [optional] 
+**locked_price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | Billing mode of the frozen tiers. | [optional] 
 
 ## Example
 
