@@ -1,4 +1,4 @@
-# PriceTierOutput
+# PriceTier
 
 One tier of a price table: the price per unit from a quantity on.
 
@@ -12,19 +12,19 @@ Name | Type | Description | Notes
 ## Example
 
 ```python
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
+from tiru_pay_service_api.models.price_tier import PriceTier
 
 # TODO update the JSON string below
 json = "{}"
-# create an instance of PriceTierOutput from a JSON string
-price_tier_output_instance = PriceTierOutput.from_json(json)
+# create an instance of PriceTier from a JSON string
+price_tier_instance = PriceTier.from_json(json)
 # print the JSON string representation of the object
-print(PriceTierOutput.to_json())
+print(PriceTier.to_json())
 
 # convert the object into a dict
-price_tier_output_dict = price_tier_output_instance.to_dict()
-# create an instance of PriceTierOutput from a dict
-price_tier_output_from_dict = PriceTierOutput.from_dict(price_tier_output_dict)
+price_tier_dict = price_tier_instance.to_dict()
+# create an instance of PriceTier from a dict
+price_tier_from_dict = PriceTier.from_dict(price_tier_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

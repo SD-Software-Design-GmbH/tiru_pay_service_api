@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **first_name** | **str** |  | [optional] 
 **last_name** | **str** |  | [optional] 
-**street** | **str** |  | 
-**city** | **str** |  | 
-**postal_code** | **str** |  | 
+**street** | **str** | Set together with city and postal_code. Required to be invoiced or to store payment details. | [optional] 
+**city** | **str** | Set together with street and postal_code. | [optional] 
+**postal_code** | **str** | Set together with street and city. | [optional] 
 **email** | **str** |  | 
 **ext_invoicing_id** | **str** |  | [optional] 
 **phone** | **str** |  | [optional] 

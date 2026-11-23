@@ -338,9 +338,9 @@ from tiru_pay_service_api.models.price_change_group_update import PriceChangeGro
 from tiru_pay_service_api.models.price_change_policy import PriceChangePolicy
 from tiru_pay_service_api.models.price_per_unit import PricePerUnit
 from tiru_pay_service_api.models.price_per_unit1 import PricePerUnit1
+from tiru_pay_service_api.models.price_tier import PriceTier
 from tiru_pay_service_api.models.price_tier_input import PriceTierInput
 from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from tiru_pay_service_api.models.quantity import Quantity
 from tiru_pay_service_api.models.quantity1 import Quantity1
 from tiru_pay_service_api.models.referee_reward_amount import RefereeRewardAmount

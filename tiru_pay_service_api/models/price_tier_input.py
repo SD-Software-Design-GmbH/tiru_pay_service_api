@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class PriceTierInput(BaseModel):
     """
-    One tier of a price table: the price per unit from a quantity on.
+    A tier as sent in a request, its price limited to the precision prices are stored with.
     """ # noqa: E501
     from_quantity: Annotated[int, Field(strict=True, ge=1)] = Field(description="First quantity this tier applies to. The first tier starts at 1.")
     price: Price

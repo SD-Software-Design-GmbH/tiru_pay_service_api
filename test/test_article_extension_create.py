@@ -42,12 +42,12 @@ class TestArticleExtensionCreate(unittest.TestCase):
                 net_price = None,
                 gross_price = None,
                 net_price_tiers = [
-                    tiru_pay_service_api.models.price_tier.PriceTier(
+                    tiru_pay_service_api.models.price_tier_input.PriceTierInput(
                         from_quantity = 1.0, 
                         price = null, )
                     ],
                 gross_price_tiers = [
-                    tiru_pay_service_api.models.price_tier.PriceTier(
+                    tiru_pay_service_api.models.price_tier_input.PriceTierInput(
                         from_quantity = 1.0, 
                         price = null, )
                     ],

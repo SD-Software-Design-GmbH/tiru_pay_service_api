@@ -37,7 +37,7 @@ Name | Type | Description | Notes
 **coupon** | [**CouponPublic**](CouponPublic.md) |  | [optional] 
 **currency_code** | **str** |  | [optional] 
 **locked_price** | **str** | Net price of the article&#39;s first tier locked for this subscription; charged on renewal instead of the article&#39;s current price. | [optional] 
-**locked_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Frozen net tier table of the article. | [optional] 
+**locked_price_tiers** | [**List[PriceTier]**](PriceTier.md) | Frozen net tier table of the article. | [optional] 
 **locked_price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | Billing mode of the frozen article tiers. | [optional] 
 **extensions** | [**List[SubscriptionExtensionLinkPublic]**](SubscriptionExtensionLinkPublic.md) |  | [optional] [default to []]
 **customer** | [**CustomerPublic**](CustomerPublic.md) |  | [optional] 

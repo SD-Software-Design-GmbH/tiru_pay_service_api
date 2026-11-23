@@ -39,7 +39,8 @@ class TestCustomerPublicLite(unittest.TestCase):
                 is_company = True,
                 first_name = '',
                 last_name = '',
-                company_name = ''
+                company_name = '',
+                has_address = True
             )
         else:
             return CustomerPublicLite(

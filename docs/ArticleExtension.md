@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **deleted_at** | **datetime** |  | [optional] 
 **deleted_by** | **str** |  | [optional] 
-**price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Tier table: [{&#39;from_quantity&#39;: 1, &#39;price&#39;: &#39;4.00&#39;}, ...]. A flat price is a single tier. | [optional] 
+**price_tiers** | [**List[PriceTier]**](PriceTier.md) | Tier table: [{&#39;from_quantity&#39;: 1, &#39;price&#39;: &#39;4.00&#39;}, ...]. A flat price is a single tier. | [optional] 
 **price_is_gross** | **bool** | Whether the tier prices are gross (tax-included). | [optional] [default to False]
 **price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How the tiers are billed: graduated or volume. | [optional] 
 **name** | **str** |  | 

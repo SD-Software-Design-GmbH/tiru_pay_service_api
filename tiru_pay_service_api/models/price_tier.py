@@ -24,7 +24,7 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class PriceTierOutput(BaseModel):
+class PriceTier(BaseModel):
     """
     One tier of a price table: the price per unit from a quantity on.
     """ # noqa: E501
@@ -58,7 +58,7 @@ class PriceTierOutput(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of PriceTierOutput from a JSON string"""
+        """Create an instance of PriceTier from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -90,7 +90,7 @@ class PriceTierOutput(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of PriceTierOutput from a dict"""
+        """Create an instance of PriceTier from a dict"""
         if obj is None:
             return None
 

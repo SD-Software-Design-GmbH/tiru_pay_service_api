@@ -70,6 +70,7 @@ class OrderPublic(BaseModel):
     is_trial: Optional[StrictBool] = False
     trial_duration_value: Optional[StrictInt] = None
     trial_duration_unit: Optional[Interval] = None
+    requires_billing_address: Optional[StrictBool] = Field(default=True, description="The paying customer needs an address to finalize the order. False only for a Free Tier or Trial that does not collect payment details, and then only when paid with balance in the self-hosted checkout.")
     country_code: Optional[StrictStr] = None
     tax_country: Optional[CountryPublic] = Field(default=None, description="Country the order is taxed in: the order's country override, else the country of the customer who pays.")
     testmode: StrictBool
@@ -82,7 +83,7 @@ class OrderPublic(BaseModel):
     dunning_notices: List[DunningNoticePublic]
     payments: List[PaymentPublicLite]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "order_number", "order_date", "valid_till", "created_at", "updated_at", "service_id", "order_status", "total_amount", "total_tax", "total_discount", "total_amount_after_discount", "total_tax_after_discount", "gross_price", "gross_price_before_discount", "credit_balance_used", "customer_id", "paying_customer", "paying_customer_anonymized", "currency_code", "applied_coupon", "applied_referral_code", "subscription_id", "ext_invoice_id", "ext_invoice_ids", "invoice_number", "order_title", "is_trial", "trial_duration_value", "trial_duration_unit", "country_code", "tax_country", "testmode", "items", "feature_logs", "customer", "next_dunning_date", "due_date", "features_activated_early", "dunning_notices", "payments"]
+    __properties: ClassVar[List[str]] = ["id", "order_number", "order_date", "valid_till", "created_at", "updated_at", "service_id", "order_status", "total_amount", "total_tax", "total_discount", "total_amount_after_discount", "total_tax_after_discount", "gross_price", "gross_price_before_discount", "credit_balance_used", "customer_id", "paying_customer", "paying_customer_anonymized", "currency_code", "applied_coupon", "applied_referral_code", "subscription_id", "ext_invoice_id", "ext_invoice_ids", "invoice_number", "order_title", "is_trial", "trial_duration_value", "trial_duration_unit", "requires_billing_address", "country_code", "tax_country", "testmode", "items", "feature_logs", "customer", "next_dunning_date", "due_date", "features_activated_early", "dunning_notices", "payments"]
 
     @field_validator('total_amount', mode="before")
     def total_amount_validate_regular_expression(cls, value):
@@ -352,6 +353,7 @@ class OrderPublic(BaseModel):
             "is_trial": obj.get("is_trial") if obj.get("is_trial") is not None else False,
             "trial_duration_value": obj.get("trial_duration_value"),
             "trial_duration_unit": obj.get("trial_duration_unit"),
+            "requires_billing_address": obj.get("requires_billing_address") if obj.get("requires_billing_address") is not None else True,
             "country_code": obj.get("country_code"),
             "tax_country": CountryPublic.from_dict(obj["tax_country"]) if obj.get("tax_country") is not None else None,
             "testmode": obj.get("testmode"),

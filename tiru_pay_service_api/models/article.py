@@ -22,8 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from tiru_pay_service_api.models.interval import Interval
+from tiru_pay_service_api.models.price_tier import PriceTier
 from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from tiru_pay_service_api.models.trial_end_action import TrialEndAction
 from typing import Optional, Set
 from typing_extensions import Self
@@ -35,7 +35,7 @@ class Article(BaseModel):
     """ # noqa: E501
     deleted_at: Optional[datetime] = None
     deleted_by: Optional[StrictStr] = None
-    price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Tier table: [{'from_quantity': 1, 'price': '4.00'}, ...]. A flat price is a single tier.")
+    price_tiers: Optional[List[PriceTier]] = Field(default=None, description="Tier table: [{'from_quantity': 1, 'price': '4.00'}, ...]. A flat price is a single tier.")
     price_is_gross: Optional[StrictBool] = Field(default=False, description="Whether the tier prices are gross (tax-included).")
     price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="How the tiers are billed: graduated or volume.")
     name: Annotated[str, Field(min_length=1, strict=True)]
@@ -190,7 +190,7 @@ class Article(BaseModel):
         _obj = cls.model_validate({
             "deleted_at": obj.get("deleted_at"),
             "deleted_by": obj.get("deleted_by"),
-            "price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["price_tiers"]] if obj.get("price_tiers") is not None else None,
+            "price_tiers": [PriceTier.from_dict(_item) for _item in obj["price_tiers"]] if obj.get("price_tiers") is not None else None,
             "price_is_gross": obj.get("price_is_gross") if obj.get("price_is_gross") is not None else False,
             "price_tier_mode": obj.get("price_tier_mode"),
             "name": obj.get("name"),

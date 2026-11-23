@@ -28,7 +28,7 @@ PRICE_ANY_OF_SCHEMAS = ["float", "str"]
 
 class Price(BaseModel):
     """
-    Price per unit within this tier.
+    Price per unit within this tier, at most 6 decimals.
     """
 
     # data type: float

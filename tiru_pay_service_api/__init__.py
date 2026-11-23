@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.15"
+__version__ = "1.0.16"
 
 # Define package exports
 __all__ = [
@@ -378,9 +378,9 @@ __all__ = [
     "PriceChangePolicy",
     "PricePerUnit",
     "PricePerUnit1",
+    "PriceTier",
     "PriceTierInput",
     "PriceTierMode",
-    "PriceTierOutput",
     "Quantity",
     "Quantity1",
     "RefereeRewardAmount",
@@ -841,9 +841,9 @@ from tiru_pay_service_api.models.price_change_group_update import PriceChangeGro
 from tiru_pay_service_api.models.price_change_policy import PriceChangePolicy as PriceChangePolicy
 from tiru_pay_service_api.models.price_per_unit import PricePerUnit as PricePerUnit
 from tiru_pay_service_api.models.price_per_unit1 import PricePerUnit1 as PricePerUnit1
+from tiru_pay_service_api.models.price_tier import PriceTier as PriceTier
 from tiru_pay_service_api.models.price_tier_input import PriceTierInput as PriceTierInput
 from tiru_pay_service_api.models.price_tier_mode import PriceTierMode as PriceTierMode
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput as PriceTierOutput
 from tiru_pay_service_api.models.quantity import Quantity as Quantity
 from tiru_pay_service_api.models.quantity1 import Quantity1 as Quantity1
 from tiru_pay_service_api.models.referee_reward_amount import RefereeRewardAmount as RefereeRewardAmount

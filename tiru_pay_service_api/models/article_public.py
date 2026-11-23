@@ -27,8 +27,8 @@ from tiru_pay_service_api.models.article_feature_link_public import ArticleFeatu
 from tiru_pay_service_api.models.article_payg_activation_public import ArticlePaygActivationPublic
 from tiru_pay_service_api.models.article_trial_feature_link_public import ArticleTrialFeatureLinkPublic
 from tiru_pay_service_api.models.interval import Interval
+from tiru_pay_service_api.models.price_tier import PriceTier
 from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from tiru_pay_service_api.models.trial_end_action import TrialEndAction
 from typing import Optional, Set
 from typing_extensions import Self
@@ -43,8 +43,8 @@ class ArticlePublic(BaseModel):
     description: Optional[StrictStr] = None
     net_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Net price of the first tier, if priced net.")
     gross_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Gross price of the first tier, if priced gross.")
-    net_price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Full net tier table, if priced net.")
-    gross_price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Full gross tier table, if priced gross.")
+    net_price_tiers: Optional[List[PriceTier]] = Field(default=None, description="Full net tier table, if priced net.")
+    gross_price_tiers: Optional[List[PriceTier]] = Field(default=None, description="Full gross tier table, if priced gross.")
     price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="How the tiers are billed: graduated or volume.")
     is_subscription: StrictBool
     allow_multiple: StrictBool
@@ -257,8 +257,8 @@ class ArticlePublic(BaseModel):
             "description": obj.get("description"),
             "net_price": obj.get("net_price"),
             "gross_price": obj.get("gross_price"),
-            "net_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
-            "gross_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
+            "net_price_tiers": [PriceTier.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
+            "gross_price_tiers": [PriceTier.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
             "price_tier_mode": obj.get("price_tier_mode"),
             "is_subscription": obj.get("is_subscription"),
             "allow_multiple": obj.get("allow_multiple"),

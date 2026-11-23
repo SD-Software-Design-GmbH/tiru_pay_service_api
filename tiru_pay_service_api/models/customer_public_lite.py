@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,8 +32,9 @@ class CustomerPublicLite(BaseModel):
     first_name: Optional[StrictStr] = None
     last_name: Optional[StrictStr] = None
     company_name: Optional[StrictStr] = None
+    has_address: Optional[StrictBool] = Field(default=False, description="The customer has an address (street, postal_code, city), needed for invoices, offers and payment details.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "is_company", "first_name", "last_name", "company_name"]
+    __properties: ClassVar[List[str]] = ["id", "is_company", "first_name", "last_name", "company_name", "has_address"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -112,7 +113,8 @@ class CustomerPublicLite(BaseModel):
             "is_company": obj.get("is_company"),
             "first_name": obj.get("first_name"),
             "last_name": obj.get("last_name"),
-            "company_name": obj.get("company_name")
+            "company_name": obj.get("company_name"),
+            "has_address": obj.get("has_address") if obj.get("has_address") is not None else False
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

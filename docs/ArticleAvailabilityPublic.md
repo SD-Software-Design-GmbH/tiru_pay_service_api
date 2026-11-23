@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **currency** | **str** |  | 
 **net_price** | **str** | Net price of the first tier. | 
 **gross_price** | **str** | Gross price of the first tier. | 
-**net_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full net tier table in this country. | 
-**gross_price_tiers** | [**List[PriceTierOutput]**](PriceTierOutput.md) | Full gross tier table in this country. | 
+**net_price_tiers** | [**List[PriceTier]**](PriceTier.md) | Full net tier table in this country. | 
+**gross_price_tiers** | [**List[PriceTier]**](PriceTier.md) | Full gross tier table in this country. | 
 **price_tier_mode** | [**PriceTierMode**](PriceTierMode.md) | How the tiers are billed: graduated or volume. | 
 **has_own_price** | **bool** |  | 
 **country** | [**CountryPublic**](CountryPublic.md) |  | 

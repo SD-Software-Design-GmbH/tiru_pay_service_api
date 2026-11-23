@@ -30,9 +30,9 @@ class CustomerUpdate(BaseModel):
     """ # noqa: E501
     first_name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     last_name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
-    street: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
-    city: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
-    postal_code: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
+    street: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = None
+    city: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = None
+    postal_code: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=32)]] = None
     country_code: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     email: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     phone: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None

@@ -1,6 +1,6 @@
 # Price
 
-Price per unit within this tier.
+Price per unit within this tier, at most 6 decimals.
 
 ## Properties
 

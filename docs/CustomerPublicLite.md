@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **first_name** | **str** |  | [optional] 
 **last_name** | **str** |  | [optional] 
 **company_name** | **str** |  | [optional] 
+**has_address** | **bool** | The customer has an address (street, postal_code, city), needed for invoices, offers and payment details. | [optional] [default to False]
 
 ## Example
 

@@ -45,12 +45,12 @@ class TestScheduledPriceChangeInput(unittest.TestCase):
                 new_price = None,
                 new_price_gross_amount = None,
                 new_price_net_tiers = [
-                    tiru_pay_service_api.models.price_tier.PriceTier(
+                    tiru_pay_service_api.models.price_tier_input.PriceTierInput(
                         from_quantity = 1.0, 
                         price = null, )
                     ],
                 new_price_gross_tiers = [
-                    tiru_pay_service_api.models.price_tier.PriceTier(
+                    tiru_pay_service_api.models.price_tier_input.PriceTierInput(
                         from_quantity = 1.0, 
                         price = null, )
                     ],

@@ -348,9 +348,9 @@ docs/PriceChangePolicy.md
 docs/PriceChangesApi.md
 docs/PricePerUnit.md
 docs/PricePerUnit1.md
+docs/PriceTier.md
 docs/PriceTierInput.md
 docs/PriceTierMode.md
-docs/PriceTierOutput.md
 docs/Quantity.md
 docs/Quantity1.md
 docs/RedirectWhitelistApi.md
@@ -803,9 +803,9 @@ test/test_price_change_policy.py
 test/test_price_changes_api.py
 test/test_price_per_unit.py
 test/test_price_per_unit1.py
+test/test_price_tier.py
 test/test_price_tier_input.py
 test/test_price_tier_mode.py
-test/test_price_tier_output.py
 test/test_quantity.py
 test/test_quantity1.py
 test/test_redirect_whitelist_api.py
@@ -1266,9 +1266,9 @@ tiru_pay_service_api/models/price_change_group_update.py
 tiru_pay_service_api/models/price_change_policy.py
 tiru_pay_service_api/models/price_per_unit.py
 tiru_pay_service_api/models/price_per_unit1.py
+tiru_pay_service_api/models/price_tier.py
 tiru_pay_service_api/models/price_tier_input.py
 tiru_pay_service_api/models/price_tier_mode.py
-tiru_pay_service_api/models/price_tier_output.py
 tiru_pay_service_api/models/quantity.py
 tiru_pay_service_api/models/quantity1.py
 tiru_pay_service_api/models/referee_reward_amount.py

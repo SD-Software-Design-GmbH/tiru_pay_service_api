@@ -57,7 +57,8 @@ class TestOrderPublic(unittest.TestCase):
                     is_company = True, 
                     first_name = '', 
                     last_name = '', 
-                    company_name = '', ),
+                    company_name = '', 
+                    has_address = True, ),
                 paying_customer_anonymized = True,
                 currency_code = '',
                 applied_coupon = ERROR_TO_EXAMPLE_VALUE,
@@ -81,6 +82,7 @@ class TestOrderPublic(unittest.TestCase):
                 is_trial = True,
                 trial_duration_value = 56,
                 trial_duration_unit = 'day',
+                requires_billing_address = True,
                 country_code = '',
                 tax_country = tiru_pay_service_api.models.country_public.CountryPublic(
                     country_code = '', 

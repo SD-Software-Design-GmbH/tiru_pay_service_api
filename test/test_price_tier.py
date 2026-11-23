@@ -14,10 +14,10 @@
 
 import unittest
 
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
+from tiru_pay_service_api.models.price_tier import PriceTier
 
-class TestPriceTierOutput(unittest.TestCase):
-    """PriceTierOutput unit test stubs"""
+class TestPriceTier(unittest.TestCase):
+    """PriceTier unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,28 +25,28 @@ class TestPriceTierOutput(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> PriceTierOutput:
-        """Test PriceTierOutput
+    def make_instance(self, include_optional) -> PriceTier:
+        """Test PriceTier
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `PriceTierOutput`
+        # uncomment below to create an instance of `PriceTier`
         """
-        model = PriceTierOutput()
+        model = PriceTier()
         if include_optional:
-            return PriceTierOutput(
+            return PriceTier(
                 from_quantity = 1.0,
                 price = ERROR_TO_EXAMPLE_VALUE
             )
         else:
-            return PriceTierOutput(
+            return PriceTier(
                 from_quantity = 1.0,
                 price = ERROR_TO_EXAMPLE_VALUE,
         )
         """
 
-    def testPriceTierOutput(self):
-        """Test PriceTierOutput"""
+    def testPriceTier(self):
+        """Test PriceTier"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

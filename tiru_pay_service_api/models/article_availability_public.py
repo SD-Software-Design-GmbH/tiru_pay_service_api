@@ -21,8 +21,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from tiru_pay_service_api.models.country_public import CountryPublic
+from tiru_pay_service_api.models.price_tier import PriceTier
 from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -39,8 +39,8 @@ class ArticleAvailabilityPublic(BaseModel):
     currency: Optional[StrictStr]
     net_price: Annotated[str, Field(strict=True)] = Field(description="Net price of the first tier.")
     gross_price: Annotated[str, Field(strict=True)] = Field(description="Gross price of the first tier.")
-    net_price_tiers: List[PriceTierOutput] = Field(description="Full net tier table in this country.")
-    gross_price_tiers: List[PriceTierOutput] = Field(description="Full gross tier table in this country.")
+    net_price_tiers: List[PriceTier] = Field(description="Full net tier table in this country.")
+    gross_price_tiers: List[PriceTier] = Field(description="Full gross tier table in this country.")
     price_tier_mode: PriceTierMode = Field(description="How the tiers are billed: graduated or volume.")
     has_own_price: StrictBool
     country: CountryPublic
@@ -157,8 +157,8 @@ class ArticleAvailabilityPublic(BaseModel):
             "currency": obj.get("currency"),
             "net_price": obj.get("net_price"),
             "gross_price": obj.get("gross_price"),
-            "net_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
-            "gross_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
+            "net_price_tiers": [PriceTier.from_dict(_item) for _item in obj["net_price_tiers"]] if obj.get("net_price_tiers") is not None else None,
+            "gross_price_tiers": [PriceTier.from_dict(_item) for _item in obj["gross_price_tiers"]] if obj.get("gross_price_tiers") is not None else None,
             "price_tier_mode": obj.get("price_tier_mode"),
             "has_own_price": obj.get("has_own_price"),
             "country": CountryPublic.from_dict(obj["country"]) if obj.get("country") is not None else None

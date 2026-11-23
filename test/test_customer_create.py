@@ -56,9 +56,6 @@ class TestCustomerCreate(unittest.TestCase):
             )
         else:
             return CustomerCreate(
-                street = '0',
-                city = '0',
-                postal_code = '0',
                 email = '0',
                 service_id = '',
                 country_code = '',

@@ -27,8 +27,8 @@ from tiru_pay_service_api.models.customer_public_lite import CustomerPublicLite
 from tiru_pay_service_api.models.internal_cancellation_reason import InternalCancellationReason
 from tiru_pay_service_api.models.interval import Interval
 from tiru_pay_service_api.models.mandate_public_lite import MandatePublicLite
+from tiru_pay_service_api.models.price_tier import PriceTier
 from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from tiru_pay_service_api.models.subscription_extension_link_public import SubscriptionExtensionLinkPublic
 from tiru_pay_service_api.models.subscription_status import SubscriptionStatus
 from tiru_pay_service_api.models.trial_end_action import TrialEndAction
@@ -74,7 +74,7 @@ class SubscriptionPublic(BaseModel):
     coupon: Optional[CouponPublic] = None
     currency_code: Optional[StrictStr] = None
     locked_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Net price of the article's first tier locked for this subscription; charged on renewal instead of the article's current price.")
-    locked_price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Frozen net tier table of the article.")
+    locked_price_tiers: Optional[List[PriceTier]] = Field(default=None, description="Frozen net tier table of the article.")
     locked_price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="Billing mode of the frozen article tiers.")
     extensions: Optional[List[SubscriptionExtensionLinkPublic]] = None
     customer: Optional[CustomerPublic] = None
@@ -327,7 +327,7 @@ class SubscriptionPublic(BaseModel):
             "coupon": CouponPublic.from_dict(obj["coupon"]) if obj.get("coupon") is not None else None,
             "currency_code": obj.get("currency_code"),
             "locked_price": obj.get("locked_price"),
-            "locked_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["locked_price_tiers"]] if obj.get("locked_price_tiers") is not None else None,
+            "locked_price_tiers": [PriceTier.from_dict(_item) for _item in obj["locked_price_tiers"]] if obj.get("locked_price_tiers") is not None else None,
             "locked_price_tier_mode": obj.get("locked_price_tier_mode"),
             "extensions": [SubscriptionExtensionLinkPublic.from_dict(_item) for _item in obj["extensions"]] if obj.get("extensions") is not None else None,
             "customer": CustomerPublic.from_dict(obj["customer"]) if obj.get("customer") is not None else None,

@@ -24,8 +24,8 @@ from tiru_pay_service_api.models.article_availability_ref_public import ArticleA
 from tiru_pay_service_api.models.article_extension_public_lite import ArticleExtensionPublicLite
 from tiru_pay_service_api.models.article_public_lite import ArticlePublicLite
 from tiru_pay_service_api.models.payg_change_field import PaygChangeField
+from tiru_pay_service_api.models.price_tier import PriceTier
 from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -44,13 +44,13 @@ class ScheduledPriceChangePublic(BaseModel):
     payg_change_field: Optional[PaygChangeField] = None
     old_price_net_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Old net price of the first tier, if net.")
     old_price_gross_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Old gross price of the first tier, if gross.")
-    old_price_net_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Old net tier table, if net.")
-    old_price_gross_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Old gross tier table, if gross.")
+    old_price_net_tiers: Optional[List[PriceTier]] = Field(default=None, description="Old net tier table, if net.")
+    old_price_gross_tiers: Optional[List[PriceTier]] = Field(default=None, description="Old gross tier table, if gross.")
     old_price_tier_mode: Optional[PriceTierMode] = None
     new_price_net_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="New net price of the first tier, if net.")
     new_price_gross_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="New gross price of the first tier, if gross.")
-    new_price_net_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="New net tier table, if net.")
-    new_price_gross_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="New gross tier table, if gross.")
+    new_price_net_tiers: Optional[List[PriceTier]] = Field(default=None, description="New net tier table, if net.")
+    new_price_gross_tiers: Optional[List[PriceTier]] = Field(default=None, description="New gross tier table, if gross.")
     new_price_tier_mode: Optional[PriceTierMode] = None
     new_currency: Optional[StrictStr] = None
     old_unit_scale: Optional[StrictInt] = None
@@ -371,13 +371,13 @@ class ScheduledPriceChangePublic(BaseModel):
             "payg_change_field": obj.get("payg_change_field"),
             "old_price_net_amount": obj.get("old_price_net_amount"),
             "old_price_gross_amount": obj.get("old_price_gross_amount"),
-            "old_price_net_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["old_price_net_tiers"]] if obj.get("old_price_net_tiers") is not None else None,
-            "old_price_gross_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["old_price_gross_tiers"]] if obj.get("old_price_gross_tiers") is not None else None,
+            "old_price_net_tiers": [PriceTier.from_dict(_item) for _item in obj["old_price_net_tiers"]] if obj.get("old_price_net_tiers") is not None else None,
+            "old_price_gross_tiers": [PriceTier.from_dict(_item) for _item in obj["old_price_gross_tiers"]] if obj.get("old_price_gross_tiers") is not None else None,
             "old_price_tier_mode": obj.get("old_price_tier_mode"),
             "new_price_net_amount": obj.get("new_price_net_amount"),
             "new_price_gross_amount": obj.get("new_price_gross_amount"),
-            "new_price_net_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["new_price_net_tiers"]] if obj.get("new_price_net_tiers") is not None else None,
-            "new_price_gross_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["new_price_gross_tiers"]] if obj.get("new_price_gross_tiers") is not None else None,
+            "new_price_net_tiers": [PriceTier.from_dict(_item) for _item in obj["new_price_net_tiers"]] if obj.get("new_price_net_tiers") is not None else None,
+            "new_price_gross_tiers": [PriceTier.from_dict(_item) for _item in obj["new_price_gross_tiers"]] if obj.get("new_price_gross_tiers") is not None else None,
             "new_price_tier_mode": obj.get("new_price_tier_mode"),
             "new_currency": obj.get("new_currency"),
             "old_unit_scale": obj.get("old_unit_scale"),

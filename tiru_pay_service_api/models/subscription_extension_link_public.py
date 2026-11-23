@@ -20,8 +20,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from tiru_pay_service_api.models.price_tier import PriceTier
 from tiru_pay_service_api.models.price_tier_mode import PriceTierMode
-from tiru_pay_service_api.models.price_tier_output import PriceTierOutput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,7 +33,7 @@ class SubscriptionExtensionLinkPublic(BaseModel):
     article_extension_id: StrictStr
     quantity: Annotated[str, Field(strict=True)]
     locked_price: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Frozen net price per unit of the first tier.")
-    locked_price_tiers: Optional[List[PriceTierOutput]] = Field(default=None, description="Frozen net tier table.")
+    locked_price_tiers: Optional[List[PriceTier]] = Field(default=None, description="Frozen net tier table.")
     locked_price_tier_mode: Optional[PriceTierMode] = Field(default=None, description="Billing mode of the frozen tiers.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["article_extension_id", "quantity", "locked_price", "locked_price_tiers", "locked_price_tier_mode"]
@@ -137,7 +137,7 @@ class SubscriptionExtensionLinkPublic(BaseModel):
             "article_extension_id": obj.get("article_extension_id"),
             "quantity": obj.get("quantity"),
             "locked_price": obj.get("locked_price"),
-            "locked_price_tiers": [PriceTierOutput.from_dict(_item) for _item in obj["locked_price_tiers"]] if obj.get("locked_price_tiers") is not None else None,
+            "locked_price_tiers": [PriceTier.from_dict(_item) for _item in obj["locked_price_tiers"]] if obj.get("locked_price_tiers") is not None else None,
             "locked_price_tier_mode": obj.get("locked_price_tier_mode")
         })
         # store additional fields in additional_properties

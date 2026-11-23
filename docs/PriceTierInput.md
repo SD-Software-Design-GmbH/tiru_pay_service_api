@@ -1,6 +1,6 @@
 # PriceTierInput
 
-One tier of a price table: the price per unit from a quantity on.
+A tier as sent in a request, its price limited to the precision prices are stored with.
 
 ## Properties
 

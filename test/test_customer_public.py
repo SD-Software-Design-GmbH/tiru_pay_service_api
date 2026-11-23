@@ -64,9 +64,6 @@ class TestCustomerPublic(unittest.TestCase):
             )
         else:
             return CustomerPublic(
-                street = '0',
-                city = '0',
-                postal_code = '0',
                 email = '0',
                 locale = '',
                 service_id = '',

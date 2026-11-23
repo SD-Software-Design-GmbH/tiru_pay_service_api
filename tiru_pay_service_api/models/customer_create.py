@@ -30,9 +30,9 @@ class CustomerCreate(BaseModel):
     """ # noqa: E501
     first_name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     last_name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
-    street: Annotated[str, Field(min_length=1, strict=True)]
-    city: Annotated[str, Field(min_length=1, strict=True)]
-    postal_code: Annotated[str, Field(min_length=1, strict=True)]
+    street: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="Set together with city and postal_code. Required to be invoiced or to store payment details.")
+    city: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="Set together with street and postal_code.")
+    postal_code: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=32)]] = Field(default=None, description="Set together with street and city.")
     email: Annotated[str, Field(min_length=1, strict=True)]
     ext_invoicing_id: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     phone: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
@@ -104,6 +104,21 @@ class CustomerCreate(BaseModel):
         # and model_fields_set contains the field
         if self.last_name is None and "last_name" in self.model_fields_set:
             _dict['last_name'] = None
+
+        # set to None if street (nullable) is None
+        # and model_fields_set contains the field
+        if self.street is None and "street" in self.model_fields_set:
+            _dict['street'] = None
+
+        # set to None if city (nullable) is None
+        # and model_fields_set contains the field
+        if self.city is None and "city" in self.model_fields_set:
+            _dict['city'] = None
+
+        # set to None if postal_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.postal_code is None and "postal_code" in self.model_fields_set:
+            _dict['postal_code'] = None
 
         # set to None if ext_invoicing_id (nullable) is None
         # and model_fields_set contains the field

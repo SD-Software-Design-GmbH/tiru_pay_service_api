@@ -36,6 +36,7 @@ Name | Type | Description | Notes
 **is_trial** | **bool** |  | [optional] [default to False]
 **trial_duration_value** | **int** |  | [optional] 
 **trial_duration_unit** | [**Interval**](Interval.md) |  | [optional] 
+**requires_billing_address** | **bool** | The paying customer needs an address to finalize the order. False only for a Free Tier or Trial that does not collect payment details, and then only when paid with balance in the self-hosted checkout. | [optional] [default to True]
 **country_code** | **str** |  | [optional] 
 **tax_country** | [**CountryPublic**](CountryPublic.md) | Country the order is taxed in: the order&#39;s country override, else the country of the customer who pays. | [optional] 
 **testmode** | **bool** |  | 
