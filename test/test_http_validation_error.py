@@ -43,7 +43,7 @@ class TestHTTPValidationError(unittest.TestCase):
                         msg = '', 
                         type = '', 
                         input = null, 
-                        ctx = tiru_pay_service_api.models.context.Context(), )
+                        ctx = { }, )
                     ]
             )
         else:

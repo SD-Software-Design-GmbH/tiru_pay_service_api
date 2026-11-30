@@ -15,7 +15,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from tiru_pay_service_api.models.http_validation_error import HTTPValidationError
+from pydantic import StrictStr
+from typing import Any
 from tiru_pay_service_api.models.webhook import Webhook
 
 from tiru_pay_service_api.api_client import ApiClient, RequestSerialized
@@ -39,8 +40,8 @@ class DefaultApi:
     @validate_call
     def update_webhookupdate_post(
         self,
-        x_signature: ,
-        webhook: ,
+        x_signature: StrictStr,
+        webhook: Webhook,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -111,8 +112,8 @@ class DefaultApi:
     @validate_call
     def update_webhookupdate_post_with_http_info(
         self,
-        x_signature: ,
-        webhook: ,
+        x_signature: StrictStr,
+        webhook: Webhook,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -183,8 +184,8 @@ class DefaultApi:
     @validate_call
     def update_webhookupdate_post_without_preload_content(
         self,
-        x_signature: ,
-        webhook: ,
+        x_signature: StrictStr,
+        webhook: Webhook,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -265,7 +266,7 @@ class DefaultApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -276,7 +277,7 @@ class DefaultApi:
         # process the query parameters
         # process the header parameters
         if x_signature is not None:
-            _header_params['x-signature'] = x_signature
+            self.api_client._set_header(_header_params, 'x-signature', x_signature)
         # process the form parameters
         # process the body parameter
         if webhook is not None:
@@ -284,7 +285,7 @@ class DefaultApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -293,7 +294,7 @@ class DefaultApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -303,7 +304,7 @@ class DefaultApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

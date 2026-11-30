@@ -75,6 +75,20 @@ class TestPriceChangesApi(unittest.TestCase):
         """
         pass
 
+    def test_get_price_change_group_consents_service(self) -> None:
+        """Test case for get_price_change_group_consents_service
+
+        List Price Change Group Consents
+        """
+        pass
+
+    def test_get_price_change_group_impact_service(self) -> None:
+        """Test case for get_price_change_group_impact_service
+
+        Get Price Change Group Impact
+        """
+        pass
+
     def test_get_price_change_group_service(self) -> None:
         """Test case for get_price_change_group_service
 

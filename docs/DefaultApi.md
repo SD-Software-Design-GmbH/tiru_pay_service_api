@@ -19,6 +19,7 @@ When a webhook from TiruPay to your service is invoked, this webhook is sent
 
 ```python
 import tiru_pay_service_api
+from tiru_pay_service_api.models.webhook import Webhook
 from tiru_pay_service_api.rest import ApiException
 from pprint import pprint
 

@@ -57,6 +57,7 @@ class TestArticle(unittest.TestCase):
                 trial_end_action = 'convert',
                 trial_requires_payment_details = True,
                 trial_reminder_days = 56,
+                renewal_reminder_days = 56,
                 name_translations = {
                     'key' : ''
                     },

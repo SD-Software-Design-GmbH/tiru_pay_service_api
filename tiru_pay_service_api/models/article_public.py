@@ -59,6 +59,7 @@ class ArticlePublic(BaseModel):
     trial_end_action: Optional[TrialEndAction] = None
     trial_requires_payment_details: Optional[StrictBool] = False
     trial_reminder_days: Optional[StrictInt] = 3
+    renewal_reminder_days: Optional[StrictInt] = 0
     article_category_id: StrictStr
     feature_links: Optional[List[ArticleFeatureLinkPublic]] = Field(default=None, description="list of features with their values")
     trial_feature_links: Optional[List[ArticleTrialFeatureLinkPublic]] = Field(default=None, description="Trial only: feature values that replace the regular values during a Trial")
@@ -70,7 +71,7 @@ class ArticlePublic(BaseModel):
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "is_subscription", "allow_multiple", "interval", "min_term_periods", "is_free_tier", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "article_category_id", "feature_links", "trial_feature_links", "balance_topup_links", "payg_activation_links", "document_links", "created_at", "updated_at", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "is_subscription", "allow_multiple", "interval", "min_term_periods", "is_free_tier", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "renewal_reminder_days", "article_category_id", "feature_links", "trial_feature_links", "balance_topup_links", "payg_activation_links", "document_links", "created_at", "updated_at", "name_translations", "description_translations"]
 
     @field_validator('net_price', mode="before")
     def net_price_validate_regular_expression(cls, value):
@@ -273,6 +274,7 @@ class ArticlePublic(BaseModel):
             "trial_end_action": obj.get("trial_end_action"),
             "trial_requires_payment_details": obj.get("trial_requires_payment_details") if obj.get("trial_requires_payment_details") is not None else False,
             "trial_reminder_days": obj.get("trial_reminder_days") if obj.get("trial_reminder_days") is not None else 3,
+            "renewal_reminder_days": obj.get("renewal_reminder_days") if obj.get("renewal_reminder_days") is not None else 0,
             "article_category_id": obj.get("article_category_id"),
             "feature_links": [ArticleFeatureLinkPublic.from_dict(_item) for _item in obj["feature_links"]] if obj.get("feature_links") is not None else None,
             "trial_feature_links": [ArticleTrialFeatureLinkPublic.from_dict(_item) for _item in obj["trial_feature_links"]] if obj.get("trial_feature_links") is not None else None,

@@ -55,6 +55,7 @@ class Article(BaseModel):
     trial_end_action: Optional[TrialEndAction] = Field(default=None, description="Trial only: convert to the paid subscription, fall back to the category's Free Tier or simply expire.")
     trial_requires_payment_details: Optional[StrictBool] = Field(default=False, description="Trial only: checkout requires payment details. Always required with trial_end_action=convert.")
     trial_reminder_days: Optional[StrictInt] = Field(default=3, description="Trial only: days before the end of a Trial the customer is reminded. 0 sends no reminder.")
+    renewal_reminder_days: Optional[StrictInt] = Field(default=0, description="Paid subscription only: days before a renewal the customer is reminded of it. 0 sends no reminder.")
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     id: Optional[StrictStr] = None
@@ -62,7 +63,7 @@ class Article(BaseModel):
     created_at: Optional[datetime] = None
     import_external_id: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["deleted_at", "deleted_by", "price_tiers", "price_is_gross", "price_tier_mode", "name", "description", "hidden", "is_subscription", "allow_multiple", "interval", "min_term_periods", "article_category_id", "is_free_tier", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "name_translations", "description_translations", "id", "updated_at", "created_at", "import_external_id"]
+    __properties: ClassVar[List[str]] = ["deleted_at", "deleted_by", "price_tiers", "price_is_gross", "price_tier_mode", "name", "description", "hidden", "is_subscription", "allow_multiple", "interval", "min_term_periods", "article_category_id", "is_free_tier", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "renewal_reminder_days", "name_translations", "description_translations", "id", "updated_at", "created_at", "import_external_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -210,6 +211,7 @@ class Article(BaseModel):
             "trial_end_action": obj.get("trial_end_action"),
             "trial_requires_payment_details": obj.get("trial_requires_payment_details") if obj.get("trial_requires_payment_details") is not None else False,
             "trial_reminder_days": obj.get("trial_reminder_days") if obj.get("trial_reminder_days") is not None else 3,
+            "renewal_reminder_days": obj.get("renewal_reminder_days") if obj.get("renewal_reminder_days") is not None else 0,
             "name_translations": obj.get("name_translations"),
             "description_translations": obj.get("description_translations"),
             "id": obj.get("id"),

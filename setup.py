@@ -19,8 +19,8 @@ from setuptools import setup, find_packages  # noqa: H301
 # prerequisite: setuptools
 # http://pypi.python.org/pypi/setuptools
 NAME = "tiru_pay_service_api"
-VERSION = "1.0.16"
-PYTHON_REQUIRES = ">= 3.10"
+VERSION = "1.0.17"
+PYTHON_REQUIRES = ">= 3.11"
 REQUIRES = [
     "urllib3 >= 2.7.0, < 3.0.0",
     "python-dateutil >= 2.8.2",

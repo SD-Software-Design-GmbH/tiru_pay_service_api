@@ -41,7 +41,7 @@ class TestValidationError(unittest.TestCase):
                 msg = '',
                 type = '',
                 input = None,
-                ctx = tiru_pay_service_api.models.context.Context()
+                ctx = { }
             )
         else:
             return ValidationError(

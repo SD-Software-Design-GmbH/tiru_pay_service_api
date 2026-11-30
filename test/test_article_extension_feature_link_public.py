@@ -39,6 +39,7 @@ class TestArticleExtensionFeatureLinkPublic(unittest.TestCase):
                 feature = tiru_pay_service_api.models.feature_public_lite.FeaturePublicLite(
                     id = '', 
                     public_name = '', 
+                    internal_name = '', 
                     type = 'boolean', ),
                 value_bool = True,
                 value_int_delta = 56,
@@ -50,6 +51,7 @@ class TestArticleExtensionFeatureLinkPublic(unittest.TestCase):
                 feature = tiru_pay_service_api.models.feature_public_lite.FeaturePublicLite(
                     id = '', 
                     public_name = '', 
+                    internal_name = '', 
                     type = 'boolean', ),
                 value = None,
         )

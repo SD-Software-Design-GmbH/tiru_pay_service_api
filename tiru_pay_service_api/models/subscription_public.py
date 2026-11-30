@@ -67,9 +67,11 @@ class SubscriptionPublic(BaseModel):
     trial_ends_at: Optional[datetime] = None
     trial_end_action: Optional[TrialEndAction] = None
     is_free_tier: Optional[StrictBool] = Field(default=False, description="True when the subscription runs on a Free Tier article: free, no term, never renewed.")
+    is_paid: Optional[StrictBool] = Field(default=True, description="True when the subscription is paid for: neither in a trial nor on a free tier. Says nothing about whether it still runs; see status.")
     testmode: StrictBool
     country_code: Optional[StrictStr] = None
     min_term_periods: Optional[StrictInt]
+    cancelled_by_price_change_group_id: Optional[StrictStr] = Field(default=None, description="Price change group whose consent outcome or termination right cancelled the subscription.")
     coupon_id: Optional[StrictStr]
     coupon: Optional[CouponPublic] = None
     currency_code: Optional[StrictStr] = None
@@ -81,7 +83,7 @@ class SubscriptionPublic(BaseModel):
     created_at: datetime
     updated_at: datetime
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "customer_id", "service_id", "article_id", "status", "interval", "started_at", "current_period_start", "current_period_end", "cancelled_at", "cancellation_effective_at", "user_cancellation_reason", "internal_cancellation_reason", "cancelled_by_user_id", "mandate_id", "mandate", "paying_customer", "paying_customer_anonymized", "viewer_role", "subscription_title", "is_trial", "trial_started_at", "trial_ends_at", "trial_end_action", "is_free_tier", "testmode", "country_code", "min_term_periods", "coupon_id", "coupon", "currency_code", "locked_price", "locked_price_tiers", "locked_price_tier_mode", "extensions", "customer", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "customer_id", "service_id", "article_id", "status", "interval", "started_at", "current_period_start", "current_period_end", "cancelled_at", "cancellation_effective_at", "user_cancellation_reason", "internal_cancellation_reason", "cancelled_by_user_id", "mandate_id", "mandate", "paying_customer", "paying_customer_anonymized", "viewer_role", "subscription_title", "is_trial", "trial_started_at", "trial_ends_at", "trial_end_action", "is_free_tier", "is_paid", "testmode", "country_code", "min_term_periods", "cancelled_by_price_change_group_id", "coupon_id", "coupon", "currency_code", "locked_price", "locked_price_tiers", "locked_price_tier_mode", "extensions", "customer", "created_at", "updated_at"]
 
     @field_validator('locked_price', mode="before")
     def locked_price_validate_regular_expression(cls, value):
@@ -248,6 +250,11 @@ class SubscriptionPublic(BaseModel):
         if self.min_term_periods is None and "min_term_periods" in self.model_fields_set:
             _dict['min_term_periods'] = None
 
+        # set to None if cancelled_by_price_change_group_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.cancelled_by_price_change_group_id is None and "cancelled_by_price_change_group_id" in self.model_fields_set:
+            _dict['cancelled_by_price_change_group_id'] = None
+
         # set to None if coupon_id (nullable) is None
         # and model_fields_set contains the field
         if self.coupon_id is None and "coupon_id" in self.model_fields_set:
@@ -320,9 +327,11 @@ class SubscriptionPublic(BaseModel):
             "trial_ends_at": obj.get("trial_ends_at"),
             "trial_end_action": obj.get("trial_end_action"),
             "is_free_tier": obj.get("is_free_tier") if obj.get("is_free_tier") is not None else False,
+            "is_paid": obj.get("is_paid") if obj.get("is_paid") is not None else True,
             "testmode": obj.get("testmode"),
             "country_code": obj.get("country_code"),
             "min_term_periods": obj.get("min_term_periods"),
+            "cancelled_by_price_change_group_id": obj.get("cancelled_by_price_change_group_id"),
             "coupon_id": obj.get("coupon_id"),
             "coupon": CouponPublic.from_dict(obj["coupon"]) if obj.get("coupon") is not None else None,
             "currency_code": obj.get("currency_code"),

@@ -20,6 +20,7 @@ from pydantic import Field, StrictBool, StrictInt, StrictStr
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from tiru_pay_service_api.models.file_category import FileCategory
+from tiru_pay_service_api.models.file_download_url import FileDownloadUrl
 from tiru_pay_service_api.models.file_public import FilePublic
 from tiru_pay_service_api.models.paginated_result_file_public import PaginatedResultFilePublic
 
@@ -47,6 +48,7 @@ class FilesApi:
         file_id: StrictStr,
         format: Optional[Any] = None,
         aspect_ratio: Optional[Any] = None,
+        redirect: Optional[StrictBool] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -59,10 +61,10 @@ class FilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> FileDownloadUrl:
         """Download File
 
-        Downloads a file by redirecting to S3
+        Returns a time-limited download URL for the file, or redirects to it with `redirect=true`
 
         :param file_id: (required)
         :type file_id: str
@@ -70,6 +72,8 @@ class FilesApi:
         :type format: FileVariantFormat
         :param aspect_ratio:
         :type aspect_ratio: FileVariantAspectRatio
+        :param redirect:
+        :type redirect: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -96,6 +100,7 @@ class FilesApi:
             file_id=file_id,
             format=format,
             aspect_ratio=aspect_ratio,
+            redirect=redirect,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -103,8 +108,9 @@ class FilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '307': None,
+            '200': "FileDownloadUrl",
             '404': None,
+            '307': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -124,6 +130,7 @@ class FilesApi:
         file_id: StrictStr,
         format: Optional[Any] = None,
         aspect_ratio: Optional[Any] = None,
+        redirect: Optional[StrictBool] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -136,10 +143,10 @@ class FilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[FileDownloadUrl]:
         """Download File
 
-        Downloads a file by redirecting to S3
+        Returns a time-limited download URL for the file, or redirects to it with `redirect=true`
 
         :param file_id: (required)
         :type file_id: str
@@ -147,6 +154,8 @@ class FilesApi:
         :type format: FileVariantFormat
         :param aspect_ratio:
         :type aspect_ratio: FileVariantAspectRatio
+        :param redirect:
+        :type redirect: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -173,6 +182,7 @@ class FilesApi:
             file_id=file_id,
             format=format,
             aspect_ratio=aspect_ratio,
+            redirect=redirect,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -180,8 +190,9 @@ class FilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '307': None,
+            '200': "FileDownloadUrl",
             '404': None,
+            '307': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -201,6 +212,7 @@ class FilesApi:
         file_id: StrictStr,
         format: Optional[Any] = None,
         aspect_ratio: Optional[Any] = None,
+        redirect: Optional[StrictBool] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -216,7 +228,7 @@ class FilesApi:
     ) -> RESTResponseType:
         """Download File
 
-        Downloads a file by redirecting to S3
+        Returns a time-limited download URL for the file, or redirects to it with `redirect=true`
 
         :param file_id: (required)
         :type file_id: str
@@ -224,6 +236,8 @@ class FilesApi:
         :type format: FileVariantFormat
         :param aspect_ratio:
         :type aspect_ratio: FileVariantAspectRatio
+        :param redirect:
+        :type redirect: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -250,6 +264,7 @@ class FilesApi:
             file_id=file_id,
             format=format,
             aspect_ratio=aspect_ratio,
+            redirect=redirect,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -257,8 +272,9 @@ class FilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '307': None,
+            '200': "FileDownloadUrl",
             '404': None,
+            '307': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -273,6 +289,7 @@ class FilesApi:
         file_id,
         format,
         aspect_ratio,
+        redirect,
         _request_auth,
         _content_type,
         _headers,
@@ -286,7 +303,7 @@ class FilesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -305,13 +322,17 @@ class FilesApi:
             
             _query_params.append(('aspect_ratio', aspect_ratio.value))
             
+        if redirect is not None:
+            
+            _query_params.append(('redirect', redirect))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -561,7 +582,7 @@ class FilesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -578,7 +599,7 @@ class FilesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -972,7 +993,7 @@ class FilesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1053,7 +1074,7 @@ class FilesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1342,7 +1363,7 @@ class FilesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1371,7 +1392,7 @@ class FilesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'

@@ -11,11 +11,11 @@ Method | HTTP request | Description
 
 
 # **download_file_by_id_service**
-> download_file_by_id_service(file_id, format=format, aspect_ratio=aspect_ratio)
+> FileDownloadUrl download_file_by_id_service(file_id, format=format, aspect_ratio=aspect_ratio, redirect=redirect)
 
 Download File
 
-Downloads a file by redirecting to S3
+Returns a time-limited download URL for the file, or redirects to it with `redirect=true`
 
 ### Example
 
@@ -23,6 +23,7 @@ Downloads a file by redirecting to S3
 
 ```python
 import tiru_pay_service_api
+from tiru_pay_service_api.models.file_download_url import FileDownloadUrl
 from tiru_pay_service_api.rest import ApiException
 from pprint import pprint
 
@@ -46,10 +47,13 @@ with tiru_pay_service_api.ApiClient(configuration) as api_client:
     file_id = 'file_id_example' # str | 
     format = tiru_pay_service_api.FileVariantFormat() # FileVariantFormat |  (optional)
     aspect_ratio = tiru_pay_service_api.FileVariantAspectRatio() # FileVariantAspectRatio |  (optional)
+    redirect = False # bool |  (optional) (default to False)
 
     try:
         # Download File
-        api_instance.download_file_by_id_service(file_id, format=format, aspect_ratio=aspect_ratio)
+        api_response = api_instance.download_file_by_id_service(file_id, format=format, aspect_ratio=aspect_ratio, redirect=redirect)
+        print("The response of FilesApi->download_file_by_id_service:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling FilesApi->download_file_by_id_service: %s\n" % e)
 ```
@@ -64,10 +68,11 @@ Name | Type | Description  | Notes
  **file_id** | **str**|  | 
  **format** | [**FileVariantFormat**](.md)|  | [optional] 
  **aspect_ratio** | [**FileVariantAspectRatio**](.md)|  | [optional] 
+ **redirect** | **bool**|  | [optional] [default to False]
 
 ### Return type
 
-void (empty response body)
+[**FileDownloadUrl**](FileDownloadUrl.md)
 
 ### Authorization
 
@@ -82,8 +87,9 @@ void (empty response body)
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**307** | Successful Response |  -  |
+**200** | Successful Response |  -  |
 **404** | Not found |  -  |
+**307** | Redirect to the download URL (with &#x60;redirect&#x3D;true&#x60;) |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

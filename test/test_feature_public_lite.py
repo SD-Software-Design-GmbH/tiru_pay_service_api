@@ -37,12 +37,14 @@ class TestFeaturePublicLite(unittest.TestCase):
             return FeaturePublicLite(
                 id = '',
                 public_name = '',
+                internal_name = '',
                 type = 'boolean'
             )
         else:
             return FeaturePublicLite(
                 id = '',
                 public_name = '',
+                internal_name = '',
                 type = 'boolean',
         )
         """

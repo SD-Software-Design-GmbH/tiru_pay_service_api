@@ -34,6 +34,8 @@ Name | Type | Description | Notes
 **invoice_number** | **str** | Number of the currently active invoice, if one was issued. | [optional] 
 **order_title** | **str** |  | [optional] 
 **is_trial** | **bool** |  | [optional] [default to False]
+**is_free_tier** | **bool** | True when the order sells a free tier: free, no term, never invoiced. | [optional] [default to False]
+**is_paid** | **bool** | True when the order is paid for: neither a trial nor a free tier. A coupon does not change that: an order discounted to 0 is still paid. | [optional] [default to True]
 **trial_duration_value** | **int** |  | [optional] 
 **trial_duration_unit** | [**Interval**](Interval.md) |  | [optional] 
 **requires_billing_address** | **bool** | The paying customer needs an address to finalize the order. False only for a Free Tier or Trial that does not collect payment details, and then only when paid with balance in the self-hosted checkout. | [optional] [default to True]

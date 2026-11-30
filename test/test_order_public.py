@@ -80,6 +80,8 @@ class TestOrderPublic(unittest.TestCase):
                 invoice_number = '',
                 order_title = '',
                 is_trial = True,
+                is_free_tier = True,
+                is_paid = True,
                 trial_duration_value = 56,
                 trial_duration_unit = 'day',
                 requires_billing_address = True,

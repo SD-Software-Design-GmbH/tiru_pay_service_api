@@ -21,13 +21,16 @@ from typing_extensions import Annotated
 from tiru_pay_service_api.models.exercise_termination_right_request import ExerciseTerminationRightRequest
 from tiru_pay_service_api.models.exercise_termination_right_response import ExerciseTerminationRightResponse
 from tiru_pay_service_api.models.paginated_result_price_change_consent_public import PaginatedResultPriceChangeConsentPublic
-from tiru_pay_service_api.models.paginated_result_price_change_group_public_lite import PaginatedResultPriceChangeGroupPublicLite
+from tiru_pay_service_api.models.paginated_result_price_change_group_consent_public import PaginatedResultPriceChangeGroupConsentPublic
+from tiru_pay_service_api.models.paginated_result_price_change_group_list_item_public import PaginatedResultPriceChangeGroupListItemPublic
 from tiru_pay_service_api.models.paginated_result_special_termination_right_public import PaginatedResultSpecialTerminationRightPublic
 from tiru_pay_service_api.models.pending_price_change_public import PendingPriceChangePublic
 from tiru_pay_service_api.models.price_change_consent_public import PriceChangeConsentPublic
 from tiru_pay_service_api.models.price_change_consent_submit import PriceChangeConsentSubmit
 from tiru_pay_service_api.models.price_change_group_create import PriceChangeGroupCreate
+from tiru_pay_service_api.models.price_change_group_impact_public import PriceChangeGroupImpactPublic
 from tiru_pay_service_api.models.price_change_group_public import PriceChangeGroupPublic
+from tiru_pay_service_api.models.price_change_group_status import PriceChangeGroupStatus
 from tiru_pay_service_api.models.price_change_group_update import PriceChangeGroupUpdate
 from tiru_pay_service_api.models.special_termination_right_create import SpecialTerminationRightCreate
 from tiru_pay_service_api.models.special_termination_right_public import SpecialTerminationRightPublic
@@ -266,7 +269,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -283,7 +286,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -543,7 +546,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -564,7 +567,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -573,7 +576,7 @@ class PriceChangesApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -583,7 +586,7 @@ class PriceChangesApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -837,7 +840,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -856,7 +859,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -865,7 +868,7 @@ class PriceChangesApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -875,7 +878,7 @@ class PriceChangesApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1116,7 +1119,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1133,7 +1136,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1393,7 +1396,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1412,7 +1415,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1421,7 +1424,7 @@ class PriceChangesApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1431,7 +1434,7 @@ class PriceChangesApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1672,7 +1675,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1689,7 +1692,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2002,7 +2005,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2041,7 +2044,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2057,6 +2060,625 @@ class PriceChangesApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/price-changes/consents',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_price_change_group_consents_service(
+        self,
+        group_id: StrictStr,
+        status: Optional[Any] = None,
+        country_code: Optional[StrictStr] = None,
+        search: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PaginatedResultPriceChangeGroupConsentPublic:
+        """List Price Change Group Consents
+
+        The consents of a price change group with the customer who decides and how many of their subscriptions the group changes. Answered consents come first, newest answer first.  `search` matches the customer's name, company name and email.
+
+        :param group_id: (required)
+        :type group_id: str
+        :param status:
+        :type status: PriceChangeConsentStatus
+        :param country_code:
+        :type country_code: str
+        :param search:
+        :type search: str
+        :param offset:
+        :type offset: int
+        :param limit:
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_price_change_group_consents_service_serialize(
+            group_id=group_id,
+            status=status,
+            country_code=country_code,
+            search=search,
+            offset=offset,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PaginatedResultPriceChangeGroupConsentPublic",
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_price_change_group_consents_service_with_http_info(
+        self,
+        group_id: StrictStr,
+        status: Optional[Any] = None,
+        country_code: Optional[StrictStr] = None,
+        search: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PaginatedResultPriceChangeGroupConsentPublic]:
+        """List Price Change Group Consents
+
+        The consents of a price change group with the customer who decides and how many of their subscriptions the group changes. Answered consents come first, newest answer first.  `search` matches the customer's name, company name and email.
+
+        :param group_id: (required)
+        :type group_id: str
+        :param status:
+        :type status: PriceChangeConsentStatus
+        :param country_code:
+        :type country_code: str
+        :param search:
+        :type search: str
+        :param offset:
+        :type offset: int
+        :param limit:
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_price_change_group_consents_service_serialize(
+            group_id=group_id,
+            status=status,
+            country_code=country_code,
+            search=search,
+            offset=offset,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PaginatedResultPriceChangeGroupConsentPublic",
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_price_change_group_consents_service_without_preload_content(
+        self,
+        group_id: StrictStr,
+        status: Optional[Any] = None,
+        country_code: Optional[StrictStr] = None,
+        search: Optional[StrictStr] = None,
+        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Price Change Group Consents
+
+        The consents of a price change group with the customer who decides and how many of their subscriptions the group changes. Answered consents come first, newest answer first.  `search` matches the customer's name, company name and email.
+
+        :param group_id: (required)
+        :type group_id: str
+        :param status:
+        :type status: PriceChangeConsentStatus
+        :param country_code:
+        :type country_code: str
+        :param search:
+        :type search: str
+        :param offset:
+        :type offset: int
+        :param limit:
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_price_change_group_consents_service_serialize(
+            group_id=group_id,
+            status=status,
+            country_code=country_code,
+            search=search,
+            offset=offset,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PaginatedResultPriceChangeGroupConsentPublic",
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_price_change_group_consents_service_serialize(
+        self,
+        group_id,
+        status,
+        country_code,
+        search,
+        offset,
+        limit,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if group_id is not None:
+            _path_params['group_id'] = group_id
+        # process the query parameters
+        if status is not None:
+            
+            _query_params.append(('status', status.value))
+            
+        if country_code is not None:
+            
+            _query_params.append(('country_code', country_code))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/price-changes/groups/{group_id}/consents',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_price_change_group_impact_service(
+        self,
+        group_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PriceChangeGroupImpactPublic:
+        """Get Price Change Group Impact
+
+        Who the price change group affects, its effect on monthly recurring revenue and how its consents progress, in total and per country.  A draft is a preview of what publishing would reach now. Once published the counts come from the consents. Revenue is net, per currency without conversion, and only reported while the new prices are still pending.
+
+        :param group_id: (required)
+        :type group_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_price_change_group_impact_service_serialize(
+            group_id=group_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PriceChangeGroupImpactPublic",
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_price_change_group_impact_service_with_http_info(
+        self,
+        group_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PriceChangeGroupImpactPublic]:
+        """Get Price Change Group Impact
+
+        Who the price change group affects, its effect on monthly recurring revenue and how its consents progress, in total and per country.  A draft is a preview of what publishing would reach now. Once published the counts come from the consents. Revenue is net, per currency without conversion, and only reported while the new prices are still pending.
+
+        :param group_id: (required)
+        :type group_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_price_change_group_impact_service_serialize(
+            group_id=group_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PriceChangeGroupImpactPublic",
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_price_change_group_impact_service_without_preload_content(
+        self,
+        group_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Price Change Group Impact
+
+        Who the price change group affects, its effect on monthly recurring revenue and how its consents progress, in total and per country.  A draft is a preview of what publishing would reach now. Once published the counts come from the consents. Revenue is net, per currency without conversion, and only reported while the new prices are still pending.
+
+        :param group_id: (required)
+        :type group_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_price_change_group_impact_service_serialize(
+            group_id=group_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PriceChangeGroupImpactPublic",
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_price_change_group_impact_service_serialize(
+        self,
+        group_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if group_id is not None:
+            _path_params['group_id'] = group_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/price-changes/groups/{group_id}/impact',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2288,7 +2910,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2305,7 +2927,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2341,6 +2963,8 @@ class PriceChangesApi:
         self,
         service_id: Annotated[StrictStr, Field(description="Service ID")],
         active_only: Annotated[Optional[StrictBool], Field(description="Only return active groups")] = None,
+        statuses: Annotated[Optional[List[PriceChangeGroupStatus]], Field(description="Only groups in these statuses")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Matched against the group's name")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         _request_timeout: Union[
@@ -2355,14 +2979,19 @@ class PriceChangesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> PaginatedResultPriceChangeGroupPublicLite:
+    ) -> PaginatedResultPriceChangeGroupListItemPublic:
         """Get Price Change Groups
 
+        List a service's price change groups, newest first, with change and consent counts.
 
         :param service_id: Service ID (required)
         :type service_id: str
         :param active_only: Only return active groups
         :type active_only: bool
+        :param statuses: Only groups in these statuses
+        :type statuses: List[PriceChangeGroupStatus]
+        :param search: Matched against the group's name
+        :type search: str
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -2392,6 +3021,8 @@ class PriceChangesApi:
         _param = self._get_price_change_groups_service_serialize(
             service_id=service_id,
             active_only=active_only,
+            statuses=statuses,
+            search=search,
             offset=offset,
             limit=limit,
             _request_auth=_request_auth,
@@ -2401,7 +3032,7 @@ class PriceChangesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedResultPriceChangeGroupPublicLite",
+            '200': "PaginatedResultPriceChangeGroupListItemPublic",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -2421,6 +3052,8 @@ class PriceChangesApi:
         self,
         service_id: Annotated[StrictStr, Field(description="Service ID")],
         active_only: Annotated[Optional[StrictBool], Field(description="Only return active groups")] = None,
+        statuses: Annotated[Optional[List[PriceChangeGroupStatus]], Field(description="Only groups in these statuses")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Matched against the group's name")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         _request_timeout: Union[
@@ -2435,14 +3068,19 @@ class PriceChangesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[PaginatedResultPriceChangeGroupPublicLite]:
+    ) -> ApiResponse[PaginatedResultPriceChangeGroupListItemPublic]:
         """Get Price Change Groups
 
+        List a service's price change groups, newest first, with change and consent counts.
 
         :param service_id: Service ID (required)
         :type service_id: str
         :param active_only: Only return active groups
         :type active_only: bool
+        :param statuses: Only groups in these statuses
+        :type statuses: List[PriceChangeGroupStatus]
+        :param search: Matched against the group's name
+        :type search: str
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -2472,6 +3110,8 @@ class PriceChangesApi:
         _param = self._get_price_change_groups_service_serialize(
             service_id=service_id,
             active_only=active_only,
+            statuses=statuses,
+            search=search,
             offset=offset,
             limit=limit,
             _request_auth=_request_auth,
@@ -2481,7 +3121,7 @@ class PriceChangesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedResultPriceChangeGroupPublicLite",
+            '200': "PaginatedResultPriceChangeGroupListItemPublic",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -2501,6 +3141,8 @@ class PriceChangesApi:
         self,
         service_id: Annotated[StrictStr, Field(description="Service ID")],
         active_only: Annotated[Optional[StrictBool], Field(description="Only return active groups")] = None,
+        statuses: Annotated[Optional[List[PriceChangeGroupStatus]], Field(description="Only groups in these statuses")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Matched against the group's name")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         _request_timeout: Union[
@@ -2518,11 +3160,16 @@ class PriceChangesApi:
     ) -> RESTResponseType:
         """Get Price Change Groups
 
+        List a service's price change groups, newest first, with change and consent counts.
 
         :param service_id: Service ID (required)
         :type service_id: str
         :param active_only: Only return active groups
         :type active_only: bool
+        :param statuses: Only groups in these statuses
+        :type statuses: List[PriceChangeGroupStatus]
+        :param search: Matched against the group's name
+        :type search: str
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -2552,6 +3199,8 @@ class PriceChangesApi:
         _param = self._get_price_change_groups_service_serialize(
             service_id=service_id,
             active_only=active_only,
+            statuses=statuses,
+            search=search,
             offset=offset,
             limit=limit,
             _request_auth=_request_auth,
@@ -2561,7 +3210,7 @@ class PriceChangesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedResultPriceChangeGroupPublicLite",
+            '200': "PaginatedResultPriceChangeGroupListItemPublic",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -2576,6 +3225,8 @@ class PriceChangesApi:
         self,
         service_id,
         active_only,
+        statuses,
+        search,
         offset,
         limit,
         _request_auth,
@@ -2587,11 +3238,12 @@ class PriceChangesApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'statuses': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2608,6 +3260,14 @@ class PriceChangesApi:
             
             _query_params.append(('active_only', active_only))
             
+        if statuses is not None:
+            
+            _query_params.append(('statuses', statuses))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
         if offset is not None:
             
             _query_params.append(('offset', offset))
@@ -2622,7 +3282,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2869,7 +3529,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2886,7 +3546,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3159,7 +3819,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3184,7 +3844,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3431,7 +4091,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3448,7 +4108,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3708,7 +4368,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3727,7 +4387,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3736,7 +4396,7 @@ class PriceChangesApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3746,7 +4406,7 @@ class PriceChangesApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4000,7 +4660,7 @@ class PriceChangesApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4019,7 +4679,7 @@ class PriceChangesApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4028,7 +4688,7 @@ class PriceChangesApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4038,7 +4698,7 @@ class PriceChangesApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

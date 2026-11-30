@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **trial_end_action** | [**TrialEndAction**](TrialEndAction.md) |  | [optional] 
 **trial_requires_payment_details** | **bool** |  | [optional] [default to False]
 **trial_reminder_days** | **int** |  | [optional] [default to 3]
+**renewal_reminder_days** | **int** |  | [optional] [default to 0]
 **article_category_id** | **str** |  | 
 **feature_links** | [**List[ArticleFeatureLinkPublic]**](ArticleFeatureLinkPublic.md) | list of features with their values | [optional] 
 **trial_feature_links** | [**List[ArticleTrialFeatureLinkPublic]**](ArticleTrialFeatureLinkPublic.md) | Trial only: feature values that replace the regular values during a Trial | [optional] 

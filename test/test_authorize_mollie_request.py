@@ -35,7 +35,7 @@ class TestAuthorizeMollieRequest(unittest.TestCase):
         model = AuthorizeMollieRequest()
         if include_optional:
             return AuthorizeMollieRequest(
-                redirect_path = ''
+                redirect_path = '/lR,rZ#UM/?R,Fp^l6$ARjbhJk C>i H\'qT\\{<?\'es#)#iK.YM{Rag2/!KB!k@5oXh.:'
             )
         else:
             return AuthorizeMollieRequest(

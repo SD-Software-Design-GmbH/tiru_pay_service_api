@@ -21,6 +21,7 @@ Method | HTTP request | Description
 [**list_countries_service**](TaxApi.md#list_countries_service) | **GET** /tax/countries | List Countries
 [**list_currencies_service**](TaxApi.md#list_currencies_service) | **GET** /tax/currencies | List Currencies
 [**list_tax_categories_service**](TaxApi.md#list_tax_categories_service) | **GET** /tax/categories | List Tax Categories
+[**update_article_availability_price_service**](TaxApi.md#update_article_availability_price_service) | **PATCH** /tax/availabilities/{availability_id}/price | Update Article Availability Price
 
 
 # **calculate_next_tax_payment_service**
@@ -1387,6 +1388,91 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**404** | Not found |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_article_availability_price_service**
+> ArticleAvailabilityPublic update_article_availability_price_service(availability_id, article_availability_price_update)
+
+Update Article Availability Price
+
+Replace the availability's own price. Takes effect immediately for new orders.
+
+Existing subscriptions keep their price; use a scheduled price change to move them
+to a new one. Send no price to inherit the article's or extension's price again.
+Rejected while a price change for this availability is being prepared or published, or one
+for the article's or extension's price while the availability inherits it or would inherit it again.
+
+### Example
+
+* OAuth Authentication (OAuth2PasswordBearer):
+
+```python
+import tiru_pay_service_api
+from tiru_pay_service_api.models.article_availability_price_update import ArticleAvailabilityPriceUpdate
+from tiru_pay_service_api.models.article_availability_public import ArticleAvailabilityPublic
+from tiru_pay_service_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://host.docker.internal:8100/service
+# See configuration.py for a list of all supported configuration parameters.
+configuration = tiru_pay_service_api.Configuration(
+    host = "http://host.docker.internal:8100/service"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with tiru_pay_service_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = tiru_pay_service_api.TaxApi(api_client)
+    availability_id = 'availability_id_example' # str | 
+    article_availability_price_update = tiru_pay_service_api.ArticleAvailabilityPriceUpdate() # ArticleAvailabilityPriceUpdate | 
+
+    try:
+        # Update Article Availability Price
+        api_response = api_instance.update_article_availability_price_service(availability_id, article_availability_price_update)
+        print("The response of TaxApi->update_article_availability_price_service:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling TaxApi->update_article_availability_price_service: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **availability_id** | **str**|  | 
+ **article_availability_price_update** | [**ArticleAvailabilityPriceUpdate**](ArticleAvailabilityPriceUpdate.md)|  | 
+
+### Return type
+
+[**ArticleAvailabilityPublic**](ArticleAvailabilityPublic.md)
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

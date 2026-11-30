@@ -748,13 +748,13 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_subscriptions_service**
-> PaginatedResultSubscriptionPublic list_subscriptions_service(service_ids=service_ids, customer_id=customer_id, subscription_status=subscription_status, search=search, article_category_ids=article_category_ids, article_ids=article_ids, offset=offset, limit=limit, testmode=testmode)
+> PaginatedResultSubscriptionPublic list_subscriptions_service(service_ids=service_ids, customer_id=customer_id, subscription_status=subscription_status, search=search, article_category_ids=article_category_ids, article_ids=article_ids, is_trial=is_trial, is_free_tier=is_free_tier, is_paid=is_paid, offset=offset, limit=limit, testmode=testmode)
 
 List Subscriptions
 
 List subscriptions with pagination.
 
-Can optionally be filtered by service, customer, status and a search term.
+Can optionally be filtered by service, customer, status, a search term, and whether a subscription is in a trial, on a free tier or paid (`is_trial`, `is_free_tier`, `is_paid`). A subscription is paid when it is neither in a trial nor on a free tier.
 
 ### Example
 
@@ -790,13 +790,16 @@ with tiru_pay_service_api.ApiClient(configuration) as api_client:
     search = 'search_example' # str | Search on subscription id/title and customer name/email/phone (optional)
     article_category_ids = ['article_category_ids_example'] # List[str] | Filter by article category ids (optional)
     article_ids = ['article_ids_example'] # List[str] | Filter by article ids (optional)
+    is_trial = True # bool | true: only subscriptions in a trial, false: only the others (optional)
+    is_free_tier = True # bool | true: only subscriptions on a free tier, false: only the others (optional)
+    is_paid = True # bool | true: only paid subscriptions (neither in a trial nor on a free tier), false: only the others (optional)
     offset = 0 # int | Pagination offset (optional) (default to 0)
     limit = 100 # int | Pagination limit (optional) (default to 100)
     testmode = True # bool | ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles. (optional)
 
     try:
         # List Subscriptions
-        api_response = api_instance.list_subscriptions_service(service_ids=service_ids, customer_id=customer_id, subscription_status=subscription_status, search=search, article_category_ids=article_category_ids, article_ids=article_ids, offset=offset, limit=limit, testmode=testmode)
+        api_response = api_instance.list_subscriptions_service(service_ids=service_ids, customer_id=customer_id, subscription_status=subscription_status, search=search, article_category_ids=article_category_ids, article_ids=article_ids, is_trial=is_trial, is_free_tier=is_free_tier, is_paid=is_paid, offset=offset, limit=limit, testmode=testmode)
         print("The response of SubscriptionsApi->list_subscriptions_service:\n")
         pprint(api_response)
     except Exception as e:
@@ -816,6 +819,9 @@ Name | Type | Description  | Notes
  **search** | **str**| Search on subscription id/title and customer name/email/phone | [optional] 
  **article_category_ids** | [**List[str]**](str.md)| Filter by article category ids | [optional] 
  **article_ids** | [**List[str]**](str.md)| Filter by article ids | [optional] 
+ **is_trial** | **bool**| true: only subscriptions in a trial, false: only the others | [optional] 
+ **is_free_tier** | **bool**| true: only subscriptions on a free tier, false: only the others | [optional] 
+ **is_paid** | **bool**| true: only paid subscriptions (neither in a trial nor on a free tier), false: only the others | [optional] 
  **offset** | **int**| Pagination offset | [optional] [default to 0]
  **limit** | **int**| Pagination limit | [optional] [default to 100]
  **testmode** | **bool**| ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles. | [optional] 

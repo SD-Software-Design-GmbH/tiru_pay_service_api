@@ -50,6 +50,7 @@ class TestPaginatedResultArticleCategoryPublic(unittest.TestCase):
                                 feature = tiru_pay_service_api.models.feature_public_lite.FeaturePublicLite(
                                     id = '', 
                                     public_name = '', 
+                                    internal_name = '', 
                                     type = 'boolean', ), 
                                 value_bool = True, 
                                 value_int = 56, 
@@ -83,6 +84,7 @@ class TestPaginatedResultArticleCategoryPublic(unittest.TestCase):
                                 feature = tiru_pay_service_api.models.feature_public_lite.FeaturePublicLite(
                                     id = '', 
                                     public_name = '', 
+                                    internal_name = '', 
                                     type = 'boolean', ), 
                                 value_bool = True, 
                                 value_int = 56, 

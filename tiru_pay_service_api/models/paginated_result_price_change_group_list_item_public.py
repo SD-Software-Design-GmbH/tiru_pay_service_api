@@ -19,17 +19,17 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List
-from tiru_pay_service_api.models.price_change_group_public_lite import PriceChangeGroupPublicLite
+from tiru_pay_service_api.models.price_change_group_list_item_public import PriceChangeGroupListItemPublic
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class PaginatedResultPriceChangeGroupPublicLite(BaseModel):
+class PaginatedResultPriceChangeGroupListItemPublic(BaseModel):
     """
-    PaginatedResultPriceChangeGroupPublicLite
+    PaginatedResultPriceChangeGroupListItemPublic
     """ # noqa: E501
     count: StrictInt = Field(description="Number of available items in the database following given criteria")
-    items: List[PriceChangeGroupPublicLite] = Field(description="list of items returned in the response following given criteria")
+    items: List[PriceChangeGroupListItemPublic] = Field(description="list of items returned in the response following given criteria")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["count", "items"]
 
@@ -51,7 +51,7 @@ class PaginatedResultPriceChangeGroupPublicLite(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of PaginatedResultPriceChangeGroupPublicLite from a JSON string"""
+        """Create an instance of PaginatedResultPriceChangeGroupListItemPublic from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -89,7 +89,7 @@ class PaginatedResultPriceChangeGroupPublicLite(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of PaginatedResultPriceChangeGroupPublicLite from a dict"""
+        """Create an instance of PaginatedResultPriceChangeGroupListItemPublic from a dict"""
         if obj is None:
             return None
 
@@ -98,7 +98,7 @@ class PaginatedResultPriceChangeGroupPublicLite(BaseModel):
 
         _obj = cls.model_validate({
             "count": obj.get("count"),
-            "items": [PriceChangeGroupPublicLite.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None
+            "items": [PriceChangeGroupListItemPublic.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

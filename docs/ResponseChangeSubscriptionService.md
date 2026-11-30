@@ -30,9 +30,11 @@ Name | Type | Description | Notes
 **trial_ends_at** | **datetime** |  | [optional] 
 **trial_end_action** | [**TrialEndAction**](TrialEndAction.md) |  | [optional] 
 **is_free_tier** | **bool** | True when the subscription runs on a Free Tier article: free, no term, never renewed. | [optional] [default to False]
+**is_paid** | **bool** | True when the subscription is paid for: neither in a trial nor on a free tier. Says nothing about whether it still runs; see status. | [optional] [default to True]
 **testmode** | **bool** |  | 
 **country_code** | **str** |  | [optional] 
 **min_term_periods** | **int** |  | 
+**cancelled_by_price_change_group_id** | **str** | Price change group whose consent outcome or termination right cancelled the subscription. | [optional] 
 **coupon_id** | **str** |  | 
 **coupon** | [**CouponPublic**](CouponPublic.md) |  | [optional] 
 **currency_code** | **str** |  | [optional] 

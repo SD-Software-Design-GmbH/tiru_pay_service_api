@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **trial_end_action** | [**TrialEndAction**](TrialEndAction.md) |  | [optional] 
 **trial_requires_payment_details** | **bool** |  | [optional] [default to False]
 **trial_reminder_days** | **int** |  | [optional] [default to 3]
+**renewal_reminder_days** | **int** |  | [optional] [default to 0]
 **features** | [**List[ArticleCategoryCreateFeaturesInner]**](ArticleCategoryCreateFeaturesInner.md) |  | [optional] 
 **trial_features** | [**List[ArticleCategoryCreateFeaturesInner]**](ArticleCategoryCreateFeaturesInner.md) | Trial only: feature values that replace the article&#39;s values during a Trial. Each feature must be one of the article&#39;s features, with the same kind. | [optional] 
 **balance_topups** | [**List[ArticleBalanceTopupCreate]**](ArticleBalanceTopupCreate.md) |  | [optional] 

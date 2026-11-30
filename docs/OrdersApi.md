@@ -1480,13 +1480,15 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_orders_service**
-> PaginatedResultOrderPublic get_orders_service(service_ids=service_ids, customer_id=customer_id, subscription_id=subscription_id, article_category_id=article_category_id, article_id=article_id, article_extension_id=article_extension_id, search=search, include_paid_for=include_paid_for, order_status=order_status, offset=offset, limit=limit, testmode=testmode)
+> PaginatedResultOrderPublic get_orders_service(service_ids=service_ids, customer_id=customer_id, subscription_id=subscription_id, article_category_id=article_category_id, article_id=article_id, article_extension_id=article_extension_id, search=search, include_paid_for=include_paid_for, order_status=order_status, is_trial=is_trial, is_free_tier=is_free_tier, is_paid=is_paid, offset=offset, limit=limit, testmode=testmode)
 
 Get Orders
 
 List orders with pagination.
 
-Can optionally be filtered by service, customer, subscription, article category, article, article extension, search term, and order status.
+Can optionally be filtered by service, customer, subscription, article category, article, article extension, search term, order status, and whether an order is a trial, a free tier or paid (`is_trial`, `is_free_tier`, `is_paid`).
+
+An order is paid when it is neither a trial nor a free tier. A coupon does not change that: an order discounted to 0 is still a paid order.
 
 ### Example
 
@@ -1525,13 +1527,16 @@ with tiru_pay_service_api.ApiClient(configuration) as api_client:
     search = 'search_example' # str |  (optional)
     include_paid_for = False # bool | With customer_id, also list orders this customer pays for (optional) (default to False)
     order_status = [tiru_pay_service_api.OrderStatus()] # List[OrderStatus] | Filter by order status (optional)
+    is_trial = True # bool | true: only trial orders, false: only the others (optional)
+    is_free_tier = True # bool | true: only orders of a free tier, false: only the others (optional)
+    is_paid = True # bool | true: only paid orders (neither a trial nor a free tier), false: only trial and free tier orders (optional)
     offset = 0 # int | Pagination offset (optional) (default to 0)
     limit = 100 # int | Pagination limit (optional) (default to 100)
     testmode = True # bool | ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live orders explicitly. Ignored for other roles. (optional)
 
     try:
         # Get Orders
-        api_response = api_instance.get_orders_service(service_ids=service_ids, customer_id=customer_id, subscription_id=subscription_id, article_category_id=article_category_id, article_id=article_id, article_extension_id=article_extension_id, search=search, include_paid_for=include_paid_for, order_status=order_status, offset=offset, limit=limit, testmode=testmode)
+        api_response = api_instance.get_orders_service(service_ids=service_ids, customer_id=customer_id, subscription_id=subscription_id, article_category_id=article_category_id, article_id=article_id, article_extension_id=article_extension_id, search=search, include_paid_for=include_paid_for, order_status=order_status, is_trial=is_trial, is_free_tier=is_free_tier, is_paid=is_paid, offset=offset, limit=limit, testmode=testmode)
         print("The response of OrdersApi->get_orders_service:\n")
         pprint(api_response)
     except Exception as e:
@@ -1554,6 +1559,9 @@ Name | Type | Description  | Notes
  **search** | **str**|  | [optional] 
  **include_paid_for** | **bool**| With customer_id, also list orders this customer pays for | [optional] [default to False]
  **order_status** | [**List[OrderStatus]**](OrderStatus.md)| Filter by order status | [optional] 
+ **is_trial** | **bool**| true: only trial orders, false: only the others | [optional] 
+ **is_free_tier** | **bool**| true: only orders of a free tier, false: only the others | [optional] 
+ **is_paid** | **bool**| true: only paid orders (neither a trial nor a free tier), false: only trial and free tier orders | [optional] 
  **offset** | **int**| Pagination offset | [optional] [default to 0]
  **limit** | **int**| Pagination limit | [optional] [default to 100]
  **testmode** | **bool**| ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live orders explicitly. Ignored for other roles. | [optional] 

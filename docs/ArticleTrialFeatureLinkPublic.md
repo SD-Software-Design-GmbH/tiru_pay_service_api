@@ -7,6 +7,7 @@ A feature value during a Trial, as returned to the client.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **feature_id** | **str** |  | 
+**feature** | [**FeaturePublicLite**](FeaturePublicLite.md) |  | 
 **value_bool** | **bool** |  | [optional] 
 **value_int** | **int** |  | [optional] 
 **value** | [**Value1**](Value1.md) |  | 

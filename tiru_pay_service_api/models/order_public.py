@@ -68,6 +68,8 @@ class OrderPublic(BaseModel):
     invoice_number: Optional[StrictStr] = Field(default=None, description="Number of the currently active invoice, if one was issued.")
     order_title: Optional[StrictStr] = None
     is_trial: Optional[StrictBool] = False
+    is_free_tier: Optional[StrictBool] = Field(default=False, description="True when the order sells a free tier: free, no term, never invoiced.")
+    is_paid: Optional[StrictBool] = Field(default=True, description="True when the order is paid for: neither a trial nor a free tier. A coupon does not change that: an order discounted to 0 is still paid.")
     trial_duration_value: Optional[StrictInt] = None
     trial_duration_unit: Optional[Interval] = None
     requires_billing_address: Optional[StrictBool] = Field(default=True, description="The paying customer needs an address to finalize the order. False only for a Free Tier or Trial that does not collect payment details, and then only when paid with balance in the self-hosted checkout.")
@@ -83,7 +85,7 @@ class OrderPublic(BaseModel):
     dunning_notices: List[DunningNoticePublic]
     payments: List[PaymentPublicLite]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "order_number", "order_date", "valid_till", "created_at", "updated_at", "service_id", "order_status", "total_amount", "total_tax", "total_discount", "total_amount_after_discount", "total_tax_after_discount", "gross_price", "gross_price_before_discount", "credit_balance_used", "customer_id", "paying_customer", "paying_customer_anonymized", "currency_code", "applied_coupon", "applied_referral_code", "subscription_id", "ext_invoice_id", "ext_invoice_ids", "invoice_number", "order_title", "is_trial", "trial_duration_value", "trial_duration_unit", "requires_billing_address", "country_code", "tax_country", "testmode", "items", "feature_logs", "customer", "next_dunning_date", "due_date", "features_activated_early", "dunning_notices", "payments"]
+    __properties: ClassVar[List[str]] = ["id", "order_number", "order_date", "valid_till", "created_at", "updated_at", "service_id", "order_status", "total_amount", "total_tax", "total_discount", "total_amount_after_discount", "total_tax_after_discount", "gross_price", "gross_price_before_discount", "credit_balance_used", "customer_id", "paying_customer", "paying_customer_anonymized", "currency_code", "applied_coupon", "applied_referral_code", "subscription_id", "ext_invoice_id", "ext_invoice_ids", "invoice_number", "order_title", "is_trial", "is_free_tier", "is_paid", "trial_duration_value", "trial_duration_unit", "requires_billing_address", "country_code", "tax_country", "testmode", "items", "feature_logs", "customer", "next_dunning_date", "due_date", "features_activated_early", "dunning_notices", "payments"]
 
     @field_validator('total_amount', mode="before")
     def total_amount_validate_regular_expression(cls, value):
@@ -351,6 +353,8 @@ class OrderPublic(BaseModel):
             "invoice_number": obj.get("invoice_number"),
             "order_title": obj.get("order_title"),
             "is_trial": obj.get("is_trial") if obj.get("is_trial") is not None else False,
+            "is_free_tier": obj.get("is_free_tier") if obj.get("is_free_tier") is not None else False,
+            "is_paid": obj.get("is_paid") if obj.get("is_paid") is not None else True,
             "trial_duration_value": obj.get("trial_duration_value"),
             "trial_duration_unit": obj.get("trial_duration_unit"),
             "requires_billing_address": obj.get("requires_billing_address") if obj.get("requires_billing_address") is not None else True,

@@ -56,10 +56,16 @@ class TestArticlePublicLite(unittest.TestCase):
                 trial_end_action = 'convert',
                 trial_requires_payment_details = True,
                 trial_reminder_days = 56,
+                renewal_reminder_days = 56,
                 article_category_id = '',
                 feature_links = [
                     tiru_pay_service_api.models.article_feature_link_public.ArticleFeatureLinkPublic(
                         feature_id = '', 
+                        feature = tiru_pay_service_api.models.feature_public_lite.FeaturePublicLite(
+                            id = '', 
+                            public_name = '', 
+                            internal_name = '', 
+                            type = 'boolean', ), 
                         value_bool = True, 
                         value_int = 56, 
                         value = null, )
@@ -67,6 +73,11 @@ class TestArticlePublicLite(unittest.TestCase):
                 trial_feature_links = [
                     tiru_pay_service_api.models.article_trial_feature_link_public.ArticleTrialFeatureLinkPublic(
                         feature_id = '', 
+                        feature = tiru_pay_service_api.models.feature_public_lite.FeaturePublicLite(
+                            id = '', 
+                            public_name = '', 
+                            internal_name = '', 
+                            type = 'boolean', ), 
                         value_bool = True, 
                         value_int = 56, 
                         value = null, )

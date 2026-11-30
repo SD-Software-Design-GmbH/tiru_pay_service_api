@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from tiru_pay_service_api.models.feature_public_lite import FeaturePublicLite
 from tiru_pay_service_api.models.value1 import Value1
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,11 +30,12 @@ class ArticleTrialFeatureLinkPublic(BaseModel):
     A feature value during a Trial, as returned to the client.
     """ # noqa: E501
     feature_id: StrictStr
+    feature: FeaturePublicLite
     value_bool: Optional[StrictBool] = None
     value_int: Optional[StrictInt] = None
     value: Optional[Value1]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["feature_id", "value_bool", "value_int", "value"]
+    __properties: ClassVar[List[str]] = ["feature_id", "feature", "value_bool", "value_int", "value"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,6 +78,9 @@ class ArticleTrialFeatureLinkPublic(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of feature
+        if self.feature:
+            _dict['feature'] = self.feature.to_dict()
         # override the default output from pydantic by calling `to_dict()` of value
         if self.value:
             _dict['value'] = self.value.to_dict()
@@ -112,6 +117,7 @@ class ArticleTrialFeatureLinkPublic(BaseModel):
 
         _obj = cls.model_validate({
             "feature_id": obj.get("feature_id"),
+            "feature": FeaturePublicLite.from_dict(obj["feature"]) if obj.get("feature") is not None else None,
             "value_bool": obj.get("value_bool"),
             "value_int": obj.get("value_int"),
             "value": Value1.from_dict(obj["value"]) if obj.get("value") is not None else None

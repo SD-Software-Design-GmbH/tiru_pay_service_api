@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from tiru_pay_service_api.models.feature_type import FeatureType
 from typing import Optional, Set
@@ -30,9 +30,10 @@ class FeaturePublicLite(BaseModel):
     """ # noqa: E501
     id: StrictStr
     public_name: StrictStr
+    internal_name: StrictStr = Field(description="Internal name of the feature, can be used to request the feature")
     type: FeatureType
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "public_name", "type"]
+    __properties: ClassVar[List[str]] = ["id", "public_name", "internal_name", "type"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,6 +95,7 @@ class FeaturePublicLite(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "public_name": obj.get("public_name"),
+            "internal_name": obj.get("internal_name"),
             "type": obj.get("type")
         })
         # store additional fields in additional_properties

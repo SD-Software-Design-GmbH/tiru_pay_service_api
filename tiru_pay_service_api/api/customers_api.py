@@ -21,10 +21,11 @@ from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
 from tiru_pay_service_api.models.customer_create import CustomerCreate
 from tiru_pay_service_api.models.customer_features_batch import CustomerFeaturesBatch
+from tiru_pay_service_api.models.customer_paid_status_public import CustomerPaidStatusPublic
 from tiru_pay_service_api.models.customer_public import CustomerPublic
 from tiru_pay_service_api.models.customer_update import CustomerUpdate
 from tiru_pay_service_api.models.feature_assignment_public_filled import FeatureAssignmentPublicFilled
-from tiru_pay_service_api.models.paginated_result_customer_public import PaginatedResultCustomerPublic
+from tiru_pay_service_api.models.paginated_result_customer_paid_status_public import PaginatedResultCustomerPaidStatusPublic
 from tiru_pay_service_api.models.trial_eligibility import TrialEligibility
 from tiru_pay_service_api.models.user_base import UserBase
 
@@ -262,7 +263,7 @@ class CustomersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -279,7 +280,7 @@ class CustomersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -288,7 +289,7 @@ class CustomersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -298,7 +299,7 @@ class CustomersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -539,7 +540,7 @@ class CustomersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -556,7 +557,7 @@ class CustomersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -603,9 +604,10 @@ class CustomersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CustomerPublic:
+    ) -> CustomerPaidStatusPublic:
         """Get Customer By Id
 
+        Get one customer.  Services and admins also see whether the customer pays: `has_paid_subscription` while they pay for a running subscription outside a trial and the free tier, `has_paid_order` once they have paid for an order outside a trial and the free tier. Orders and subscriptions paid by someone else count for the one who pays.
 
         :param customer_id: (required)
         :type customer_id: str
@@ -640,7 +642,7 @@ class CustomersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomerPublic",
+            '200': "CustomerPaidStatusPublic",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -671,9 +673,10 @@ class CustomersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CustomerPublic]:
+    ) -> ApiResponse[CustomerPaidStatusPublic]:
         """Get Customer By Id
 
+        Get one customer.  Services and admins also see whether the customer pays: `has_paid_subscription` while they pay for a running subscription outside a trial and the free tier, `has_paid_order` once they have paid for an order outside a trial and the free tier. Orders and subscriptions paid by someone else count for the one who pays.
 
         :param customer_id: (required)
         :type customer_id: str
@@ -708,7 +711,7 @@ class CustomersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomerPublic",
+            '200': "CustomerPaidStatusPublic",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -742,6 +745,7 @@ class CustomersApi:
     ) -> RESTResponseType:
         """Get Customer By Id
 
+        Get one customer.  Services and admins also see whether the customer pays: `has_paid_subscription` while they pay for a running subscription outside a trial and the free tier, `has_paid_order` once they have paid for an order outside a trial and the free tier. Orders and subscriptions paid by someone else count for the one who pays.
 
         :param customer_id: (required)
         :type customer_id: str
@@ -776,7 +780,7 @@ class CustomersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomerPublic",
+            '200': "CustomerPaidStatusPublic",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -803,7 +807,7 @@ class CustomersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -820,7 +824,7 @@ class CustomersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1083,7 +1087,7 @@ class CustomersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1104,7 +1108,7 @@ class CustomersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1143,6 +1147,8 @@ class CustomersApi:
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live customers explicitly. Ignored for other roles.")] = None,
+        has_paid_subscription: Annotated[Optional[StrictBool], Field(description="true: only customers who pay for a running subscription that is neither in a trial nor on a free tier, false: only the others.")] = None,
+        has_paid_order: Annotated[Optional[StrictBool], Field(description="true: only customers who have paid for an order that is neither a trial nor a free tier, false: only the others.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1155,10 +1161,10 @@ class CustomersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> PaginatedResultCustomerPublic:
+    ) -> PaginatedResultCustomerPaidStatusPublic:
         """Get Customers
 
-        List customers for your services or one service.  Args:     session: Database session     principal: Logged in user     service_ids: Your scoped service_ids     service_id: Optional service ID to filter by     search: Optional search filter     offset: Pagination offset     limit: Pagination limit     testmode: ADMIN/SUPERADMIN only - explicit override of the default         live-only view
+        List customers for your services or one service.  Each customer says whether they pay: `has_paid_subscription` while they pay for a running subscription outside a trial and the free tier, `has_paid_order` once they have paid for an order outside a trial and the free tier. Orders and subscriptions paid by someone else count for the one who pays.  Args:     session: Database session     principal: Logged in user     service_ids: Your scoped service_ids     service_id: Optional service ID to filter by     search: Optional search filter     offset: Pagination offset     limit: Pagination limit     testmode: ADMIN/SUPERADMIN only - explicit override of the default         live-only view     has_paid_subscription: Only customers who do (true) or don't (false) pay for a running subscription     has_paid_order: Only customers who have (true) or haven't (false) paid for an order
 
         :param service_id:
         :type service_id: str
@@ -1170,6 +1176,10 @@ class CustomersApi:
         :type limit: int
         :param testmode: ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live customers explicitly. Ignored for other roles.
         :type testmode: bool
+        :param has_paid_subscription: true: only customers who pay for a running subscription that is neither in a trial nor on a free tier, false: only the others.
+        :type has_paid_subscription: bool
+        :param has_paid_order: true: only customers who have paid for an order that is neither a trial nor a free tier, false: only the others.
+        :type has_paid_order: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1198,6 +1208,8 @@ class CustomersApi:
             offset=offset,
             limit=limit,
             testmode=testmode,
+            has_paid_subscription=has_paid_subscription,
+            has_paid_order=has_paid_order,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1205,7 +1217,7 @@ class CustomersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedResultCustomerPublic",
+            '200': "PaginatedResultCustomerPaidStatusPublic",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -1228,6 +1240,8 @@ class CustomersApi:
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live customers explicitly. Ignored for other roles.")] = None,
+        has_paid_subscription: Annotated[Optional[StrictBool], Field(description="true: only customers who pay for a running subscription that is neither in a trial nor on a free tier, false: only the others.")] = None,
+        has_paid_order: Annotated[Optional[StrictBool], Field(description="true: only customers who have paid for an order that is neither a trial nor a free tier, false: only the others.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1240,10 +1254,10 @@ class CustomersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[PaginatedResultCustomerPublic]:
+    ) -> ApiResponse[PaginatedResultCustomerPaidStatusPublic]:
         """Get Customers
 
-        List customers for your services or one service.  Args:     session: Database session     principal: Logged in user     service_ids: Your scoped service_ids     service_id: Optional service ID to filter by     search: Optional search filter     offset: Pagination offset     limit: Pagination limit     testmode: ADMIN/SUPERADMIN only - explicit override of the default         live-only view
+        List customers for your services or one service.  Each customer says whether they pay: `has_paid_subscription` while they pay for a running subscription outside a trial and the free tier, `has_paid_order` once they have paid for an order outside a trial and the free tier. Orders and subscriptions paid by someone else count for the one who pays.  Args:     session: Database session     principal: Logged in user     service_ids: Your scoped service_ids     service_id: Optional service ID to filter by     search: Optional search filter     offset: Pagination offset     limit: Pagination limit     testmode: ADMIN/SUPERADMIN only - explicit override of the default         live-only view     has_paid_subscription: Only customers who do (true) or don't (false) pay for a running subscription     has_paid_order: Only customers who have (true) or haven't (false) paid for an order
 
         :param service_id:
         :type service_id: str
@@ -1255,6 +1269,10 @@ class CustomersApi:
         :type limit: int
         :param testmode: ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live customers explicitly. Ignored for other roles.
         :type testmode: bool
+        :param has_paid_subscription: true: only customers who pay for a running subscription that is neither in a trial nor on a free tier, false: only the others.
+        :type has_paid_subscription: bool
+        :param has_paid_order: true: only customers who have paid for an order that is neither a trial nor a free tier, false: only the others.
+        :type has_paid_order: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1283,6 +1301,8 @@ class CustomersApi:
             offset=offset,
             limit=limit,
             testmode=testmode,
+            has_paid_subscription=has_paid_subscription,
+            has_paid_order=has_paid_order,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1290,7 +1310,7 @@ class CustomersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedResultCustomerPublic",
+            '200': "PaginatedResultCustomerPaidStatusPublic",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -1313,6 +1333,8 @@ class CustomersApi:
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live customers explicitly. Ignored for other roles.")] = None,
+        has_paid_subscription: Annotated[Optional[StrictBool], Field(description="true: only customers who pay for a running subscription that is neither in a trial nor on a free tier, false: only the others.")] = None,
+        has_paid_order: Annotated[Optional[StrictBool], Field(description="true: only customers who have paid for an order that is neither a trial nor a free tier, false: only the others.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1328,7 +1350,7 @@ class CustomersApi:
     ) -> RESTResponseType:
         """Get Customers
 
-        List customers for your services or one service.  Args:     session: Database session     principal: Logged in user     service_ids: Your scoped service_ids     service_id: Optional service ID to filter by     search: Optional search filter     offset: Pagination offset     limit: Pagination limit     testmode: ADMIN/SUPERADMIN only - explicit override of the default         live-only view
+        List customers for your services or one service.  Each customer says whether they pay: `has_paid_subscription` while they pay for a running subscription outside a trial and the free tier, `has_paid_order` once they have paid for an order outside a trial and the free tier. Orders and subscriptions paid by someone else count for the one who pays.  Args:     session: Database session     principal: Logged in user     service_ids: Your scoped service_ids     service_id: Optional service ID to filter by     search: Optional search filter     offset: Pagination offset     limit: Pagination limit     testmode: ADMIN/SUPERADMIN only - explicit override of the default         live-only view     has_paid_subscription: Only customers who do (true) or don't (false) pay for a running subscription     has_paid_order: Only customers who have (true) or haven't (false) paid for an order
 
         :param service_id:
         :type service_id: str
@@ -1340,6 +1362,10 @@ class CustomersApi:
         :type limit: int
         :param testmode: ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live customers explicitly. Ignored for other roles.
         :type testmode: bool
+        :param has_paid_subscription: true: only customers who pay for a running subscription that is neither in a trial nor on a free tier, false: only the others.
+        :type has_paid_subscription: bool
+        :param has_paid_order: true: only customers who have paid for an order that is neither a trial nor a free tier, false: only the others.
+        :type has_paid_order: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1368,6 +1394,8 @@ class CustomersApi:
             offset=offset,
             limit=limit,
             testmode=testmode,
+            has_paid_subscription=has_paid_subscription,
+            has_paid_order=has_paid_order,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1375,7 +1403,7 @@ class CustomersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedResultCustomerPublic",
+            '200': "PaginatedResultCustomerPaidStatusPublic",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -1393,6 +1421,8 @@ class CustomersApi:
         offset,
         limit,
         testmode,
+        has_paid_subscription,
+        has_paid_order,
         _request_auth,
         _content_type,
         _headers,
@@ -1406,7 +1436,7 @@ class CustomersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1435,13 +1465,21 @@ class CustomersApi:
             
             _query_params.append(('testmode', testmode))
             
+        if has_paid_subscription is not None:
+            
+            _query_params.append(('has_paid_subscription', has_paid_subscription))
+            
+        if has_paid_order is not None:
+            
+            _query_params.append(('has_paid_order', has_paid_order))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1691,7 +1729,7 @@ class CustomersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1708,7 +1746,7 @@ class CustomersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2010,7 +2048,7 @@ class CustomersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2054,7 +2092,7 @@ class CustomersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2304,7 +2342,7 @@ class CustomersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2321,7 +2359,7 @@ class CustomersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2581,7 +2619,7 @@ class CustomersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2600,7 +2638,7 @@ class CustomersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2609,7 +2647,7 @@ class CustomersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -2619,7 +2657,7 @@ class CustomersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

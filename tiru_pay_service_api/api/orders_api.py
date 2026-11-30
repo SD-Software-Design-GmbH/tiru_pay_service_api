@@ -299,7 +299,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -322,7 +322,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -572,7 +572,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -589,7 +589,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -839,7 +839,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -856,7 +856,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1106,7 +1106,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1123,7 +1123,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1386,7 +1386,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1405,7 +1405,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1414,7 +1414,7 @@ class OrdersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1424,7 +1424,7 @@ class OrdersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1681,7 +1681,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1700,7 +1700,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1709,7 +1709,7 @@ class OrdersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1719,7 +1719,7 @@ class OrdersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1976,7 +1976,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1997,7 +1997,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2006,7 +2006,7 @@ class OrdersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -2016,7 +2016,7 @@ class OrdersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -2273,7 +2273,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2292,7 +2292,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2568,7 +2568,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2591,7 +2591,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2600,7 +2600,7 @@ class OrdersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -2610,7 +2610,7 @@ class OrdersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -2854,7 +2854,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2871,7 +2871,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3134,7 +3134,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3155,7 +3155,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3418,7 +3418,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3439,7 +3439,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3754,7 +3754,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3793,7 +3793,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4043,7 +4043,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4060,7 +4060,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4310,7 +4310,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4327,7 +4327,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4590,7 +4590,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4609,7 +4609,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4859,7 +4859,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4876,7 +4876,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5126,7 +5126,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5143,7 +5143,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5186,6 +5186,9 @@ class OrdersApi:
         search: Optional[StrictStr] = None,
         include_paid_for: Annotated[Optional[StrictBool], Field(description="With customer_id, also list orders this customer pays for")] = None,
         order_status: Annotated[Optional[List[OrderStatus]], Field(description="Filter by order status")] = None,
+        is_trial: Annotated[Optional[StrictBool], Field(description="true: only trial orders, false: only the others")] = None,
+        is_free_tier: Annotated[Optional[StrictBool], Field(description="true: only orders of a free tier, false: only the others")] = None,
+        is_paid: Annotated[Optional[StrictBool], Field(description="true: only paid orders (neither a trial nor a free tier), false: only trial and free tier orders")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live orders explicitly. Ignored for other roles.")] = None,
@@ -5204,7 +5207,7 @@ class OrdersApi:
     ) -> PaginatedResultOrderPublic:
         """Get Orders
 
-        List orders with pagination.  Can optionally be filtered by service, customer, subscription, article category, article, article extension, search term, and order status.
+        List orders with pagination.  Can optionally be filtered by service, customer, subscription, article category, article, article extension, search term, order status, and whether an order is a trial, a free tier or paid (`is_trial`, `is_free_tier`, `is_paid`).  An order is paid when it is neither a trial nor a free tier. A coupon does not change that: an order discounted to 0 is still a paid order.
 
         :param service_ids:
         :type service_ids: List[str]
@@ -5224,6 +5227,12 @@ class OrdersApi:
         :type include_paid_for: bool
         :param order_status: Filter by order status
         :type order_status: List[OrderStatus]
+        :param is_trial: true: only trial orders, false: only the others
+        :type is_trial: bool
+        :param is_free_tier: true: only orders of a free tier, false: only the others
+        :type is_free_tier: bool
+        :param is_paid: true: only paid orders (neither a trial nor a free tier), false: only trial and free tier orders
+        :type is_paid: bool
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -5262,6 +5271,9 @@ class OrdersApi:
             search=search,
             include_paid_for=include_paid_for,
             order_status=order_status,
+            is_trial=is_trial,
+            is_free_tier=is_free_tier,
+            is_paid=is_paid,
             offset=offset,
             limit=limit,
             testmode=testmode,
@@ -5299,6 +5311,9 @@ class OrdersApi:
         search: Optional[StrictStr] = None,
         include_paid_for: Annotated[Optional[StrictBool], Field(description="With customer_id, also list orders this customer pays for")] = None,
         order_status: Annotated[Optional[List[OrderStatus]], Field(description="Filter by order status")] = None,
+        is_trial: Annotated[Optional[StrictBool], Field(description="true: only trial orders, false: only the others")] = None,
+        is_free_tier: Annotated[Optional[StrictBool], Field(description="true: only orders of a free tier, false: only the others")] = None,
+        is_paid: Annotated[Optional[StrictBool], Field(description="true: only paid orders (neither a trial nor a free tier), false: only trial and free tier orders")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live orders explicitly. Ignored for other roles.")] = None,
@@ -5317,7 +5332,7 @@ class OrdersApi:
     ) -> ApiResponse[PaginatedResultOrderPublic]:
         """Get Orders
 
-        List orders with pagination.  Can optionally be filtered by service, customer, subscription, article category, article, article extension, search term, and order status.
+        List orders with pagination.  Can optionally be filtered by service, customer, subscription, article category, article, article extension, search term, order status, and whether an order is a trial, a free tier or paid (`is_trial`, `is_free_tier`, `is_paid`).  An order is paid when it is neither a trial nor a free tier. A coupon does not change that: an order discounted to 0 is still a paid order.
 
         :param service_ids:
         :type service_ids: List[str]
@@ -5337,6 +5352,12 @@ class OrdersApi:
         :type include_paid_for: bool
         :param order_status: Filter by order status
         :type order_status: List[OrderStatus]
+        :param is_trial: true: only trial orders, false: only the others
+        :type is_trial: bool
+        :param is_free_tier: true: only orders of a free tier, false: only the others
+        :type is_free_tier: bool
+        :param is_paid: true: only paid orders (neither a trial nor a free tier), false: only trial and free tier orders
+        :type is_paid: bool
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -5375,6 +5396,9 @@ class OrdersApi:
             search=search,
             include_paid_for=include_paid_for,
             order_status=order_status,
+            is_trial=is_trial,
+            is_free_tier=is_free_tier,
+            is_paid=is_paid,
             offset=offset,
             limit=limit,
             testmode=testmode,
@@ -5412,6 +5436,9 @@ class OrdersApi:
         search: Optional[StrictStr] = None,
         include_paid_for: Annotated[Optional[StrictBool], Field(description="With customer_id, also list orders this customer pays for")] = None,
         order_status: Annotated[Optional[List[OrderStatus]], Field(description="Filter by order status")] = None,
+        is_trial: Annotated[Optional[StrictBool], Field(description="true: only trial orders, false: only the others")] = None,
+        is_free_tier: Annotated[Optional[StrictBool], Field(description="true: only orders of a free tier, false: only the others")] = None,
+        is_paid: Annotated[Optional[StrictBool], Field(description="true: only paid orders (neither a trial nor a free tier), false: only trial and free tier orders")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live orders explicitly. Ignored for other roles.")] = None,
@@ -5430,7 +5457,7 @@ class OrdersApi:
     ) -> RESTResponseType:
         """Get Orders
 
-        List orders with pagination.  Can optionally be filtered by service, customer, subscription, article category, article, article extension, search term, and order status.
+        List orders with pagination.  Can optionally be filtered by service, customer, subscription, article category, article, article extension, search term, order status, and whether an order is a trial, a free tier or paid (`is_trial`, `is_free_tier`, `is_paid`).  An order is paid when it is neither a trial nor a free tier. A coupon does not change that: an order discounted to 0 is still a paid order.
 
         :param service_ids:
         :type service_ids: List[str]
@@ -5450,6 +5477,12 @@ class OrdersApi:
         :type include_paid_for: bool
         :param order_status: Filter by order status
         :type order_status: List[OrderStatus]
+        :param is_trial: true: only trial orders, false: only the others
+        :type is_trial: bool
+        :param is_free_tier: true: only orders of a free tier, false: only the others
+        :type is_free_tier: bool
+        :param is_paid: true: only paid orders (neither a trial nor a free tier), false: only trial and free tier orders
+        :type is_paid: bool
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -5488,6 +5521,9 @@ class OrdersApi:
             search=search,
             include_paid_for=include_paid_for,
             order_status=order_status,
+            is_trial=is_trial,
+            is_free_tier=is_free_tier,
+            is_paid=is_paid,
             offset=offset,
             limit=limit,
             testmode=testmode,
@@ -5520,6 +5556,9 @@ class OrdersApi:
         search,
         include_paid_for,
         order_status,
+        is_trial,
+        is_free_tier,
+        is_paid,
         offset,
         limit,
         testmode,
@@ -5538,7 +5577,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5583,6 +5622,18 @@ class OrdersApi:
             
             _query_params.append(('order_status', order_status))
             
+        if is_trial is not None:
+            
+            _query_params.append(('is_trial', is_trial))
+            
+        if is_free_tier is not None:
+            
+            _query_params.append(('is_free_tier', is_free_tier))
+            
+        if is_paid is not None:
+            
+            _query_params.append(('is_paid', is_paid))
+            
         if offset is not None:
             
             _query_params.append(('offset', offset))
@@ -5601,7 +5652,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5864,7 +5915,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5883,7 +5934,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5892,7 +5943,7 @@ class OrdersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5902,7 +5953,7 @@ class OrdersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -6159,7 +6210,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6178,7 +6229,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6187,7 +6238,7 @@ class OrdersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -6197,7 +6248,7 @@ class OrdersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -6454,7 +6505,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6473,7 +6524,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6736,7 +6787,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6755,7 +6806,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6764,7 +6815,7 @@ class OrdersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -6774,7 +6825,7 @@ class OrdersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -7044,7 +7095,7 @@ class OrdersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -7065,7 +7116,7 @@ class OrdersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -7074,7 +7125,7 @@ class OrdersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -7084,7 +7135,7 @@ class OrdersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

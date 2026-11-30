@@ -11,6 +11,7 @@ from tiru_pay_service_api.api.credit_balance_api import CreditBalanceApi
 from tiru_pay_service_api.api.customers_api import CustomersApi
 from tiru_pay_service_api.api.documents_api import DocumentsApi
 from tiru_pay_service_api.api.dunning_api import DunningApi
+from tiru_pay_service_api.api.events_api import EventsApi
 from tiru_pay_service_api.api.exchange_rates_api import ExchangeRatesApi
 from tiru_pay_service_api.api.files_api import FilesApi
 from tiru_pay_service_api.api.gdpr_api import GdprApi

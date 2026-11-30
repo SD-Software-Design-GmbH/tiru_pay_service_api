@@ -18,6 +18,7 @@ docs/AppliedReferralCodeStatus.md
 docs/Article.md
 docs/ArticleAvailabilityCreate.md
 docs/ArticleAvailabilityPaymentMethodPublic.md
+docs/ArticleAvailabilityPriceUpdate.md
 docs/ArticleAvailabilityPublic.md
 docs/ArticleAvailabilityRefPublic.md
 docs/ArticleBalanceTopupCreate.md
@@ -117,7 +118,10 @@ docs/CheckoutSessionCreate.md
 docs/CheckoutSessionPublic.md
 docs/ChooseMollieProfileRequest.md
 docs/CodeType.md
+docs/ConsentCounts.md
 docs/ConversionRequestStatus.md
+docs/CountryImpact.md
+docs/CountryPriceDelta.md
 docs/CountryPublic.md
 docs/CountryPublicExtended.md
 docs/CouponAvailabilityDeletePayload.md
@@ -154,6 +158,7 @@ docs/CustomerDocumentGrantPublic.md
 docs/CustomerFeatureQuantity.md
 docs/CustomerFeatures.md
 docs/CustomerFeaturesBatch.md
+docs/CustomerPaidStatusPublic.md
 docs/CustomerPublic.md
 docs/CustomerPublicLite.md
 docs/CustomerUpdate.md
@@ -182,6 +187,11 @@ docs/DunningTierFeeInput.md
 docs/DunningTierFeePublic.md
 docs/DunningTierInput.md
 docs/DunningTierPublic.md
+docs/EventPingBatchCreate.md
+docs/EventPingBatchResult.md
+docs/EventPingCreate.md
+docs/EventPingPublic.md
+docs/EventsApi.md
 docs/ExchangeRateAllCalculationResult.md
 docs/ExchangeRateCalculationResult.md
 docs/ExchangeRates.md
@@ -200,6 +210,7 @@ docs/FeatureType.md
 docs/FeatureUpdate.md
 docs/FeeAmount.md
 docs/FileCategory.md
+docs/FileDownloadUrl.md
 docs/FilePublic.md
 docs/FileVariantAspectRatio.md
 docs/FileVariantFormat.md
@@ -220,6 +231,7 @@ docs/InvoiceSequenceUpdate.md
 docs/InvoiceStatus.md
 docs/InvoiceStatusResult.md
 docs/InvoicingProviderType.md
+docs/ItemImpact.md
 docs/JWTProvisioningAuthCodeResponse.md
 docs/LimitPayg.md
 docs/LocationInner.md
@@ -286,6 +298,7 @@ docs/PaginatedResultCreditTransactionPublic.md
 docs/PaginatedResultCurrencyConversionRequestPublic.md
 docs/PaginatedResultCurrencyPublic.md
 docs/PaginatedResultCustomerDocumentGrantPublic.md
+docs/PaginatedResultCustomerPaidStatusPublic.md
 docs/PaginatedResultCustomerPublic.md
 docs/PaginatedResultDocumentAcceptancePublicExtended.md
 docs/PaginatedResultDocumentPublic.md
@@ -297,7 +310,8 @@ docs/PaginatedResultPaygPlanPriceItemPublic.md
 docs/PaginatedResultPaygPlanPricePublic.md
 docs/PaginatedResultPaygPlanPublicLite.md
 docs/PaginatedResultPriceChangeConsentPublic.md
-docs/PaginatedResultPriceChangeGroupPublicLite.md
+docs/PaginatedResultPriceChangeGroupConsentPublic.md
+docs/PaginatedResultPriceChangeGroupListItemPublic.md
 docs/PaginatedResultReferralPayoutPublic.md
 docs/PaginatedResultReferralRewardProgressPublic.md
 docs/PaginatedResultServiceRedirectWhitelistPublic.md
@@ -339,15 +353,21 @@ docs/PriceChangeConsentPublic.md
 docs/PriceChangeConsentPublicLite.md
 docs/PriceChangeConsentStatus.md
 docs/PriceChangeConsentSubmit.md
+docs/PriceChangeGroupConsentPublic.md
 docs/PriceChangeGroupCreate.md
+docs/PriceChangeGroupImpactPublic.md
+docs/PriceChangeGroupListItemPublic.md
 docs/PriceChangeGroupPublic.md
 docs/PriceChangeGroupPublicLite.md
 docs/PriceChangeGroupStatus.md
 docs/PriceChangeGroupUpdate.md
+docs/PriceChangeImpactMode.md
+docs/PriceChangeImpactTargetKind.md
 docs/PriceChangePolicy.md
 docs/PriceChangesApi.md
 docs/PricePerUnit.md
 docs/PricePerUnit1.md
+docs/PriceTable.md
 docs/PriceTier.md
 docs/PriceTierInput.md
 docs/PriceTierMode.md
@@ -371,6 +391,8 @@ docs/ReferralsApi.md
 docs/ReferrerRewardAmount.md
 docs/RefundAmount.md
 docs/ResponseChangeSubscriptionService.md
+docs/RevenueImpact.md
+docs/RevenueStatus.md
 docs/ScheduledArticleChangeInput.md
 docs/ScheduledArticleChangePublic.md
 docs/ScheduledPriceChangeInput.md
@@ -473,6 +495,7 @@ test/test_applied_referral_code_status.py
 test/test_article.py
 test/test_article_availability_create.py
 test/test_article_availability_payment_method_public.py
+test/test_article_availability_price_update.py
 test/test_article_availability_public.py
 test/test_article_availability_ref_public.py
 test/test_article_balance_topup_create.py
@@ -572,7 +595,10 @@ test/test_checkout_session_create.py
 test/test_checkout_session_public.py
 test/test_choose_mollie_profile_request.py
 test/test_code_type.py
+test/test_consent_counts.py
 test/test_conversion_request_status.py
+test/test_country_impact.py
+test/test_country_price_delta.py
 test/test_country_public.py
 test/test_country_public_extended.py
 test/test_coupon_availability_delete_payload.py
@@ -609,6 +635,7 @@ test/test_customer_document_grant_public.py
 test/test_customer_feature_quantity.py
 test/test_customer_features.py
 test/test_customer_features_batch.py
+test/test_customer_paid_status_public.py
 test/test_customer_public.py
 test/test_customer_public_lite.py
 test/test_customer_update.py
@@ -637,6 +664,11 @@ test/test_dunning_tier_fee_input.py
 test/test_dunning_tier_fee_public.py
 test/test_dunning_tier_input.py
 test/test_dunning_tier_public.py
+test/test_event_ping_batch_create.py
+test/test_event_ping_batch_result.py
+test/test_event_ping_create.py
+test/test_event_ping_public.py
+test/test_events_api.py
 test/test_exchange_rate_all_calculation_result.py
 test/test_exchange_rate_calculation_result.py
 test/test_exchange_rates.py
@@ -655,6 +687,7 @@ test/test_feature_type.py
 test/test_feature_update.py
 test/test_fee_amount.py
 test/test_file_category.py
+test/test_file_download_url.py
 test/test_file_public.py
 test/test_file_variant_aspect_ratio.py
 test/test_file_variant_format.py
@@ -675,6 +708,7 @@ test/test_invoice_sequence_update.py
 test/test_invoice_status.py
 test/test_invoice_status_result.py
 test/test_invoicing_provider_type.py
+test/test_item_impact.py
 test/test_jwt_provisioning_auth_code_response.py
 test/test_limit_payg.py
 test/test_location_inner.py
@@ -741,6 +775,7 @@ test/test_paginated_result_credit_transaction_public.py
 test/test_paginated_result_currency_conversion_request_public.py
 test/test_paginated_result_currency_public.py
 test/test_paginated_result_customer_document_grant_public.py
+test/test_paginated_result_customer_paid_status_public.py
 test/test_paginated_result_customer_public.py
 test/test_paginated_result_document_acceptance_public_extended.py
 test/test_paginated_result_document_public.py
@@ -752,7 +787,8 @@ test/test_paginated_result_payg_plan_price_item_public.py
 test/test_paginated_result_payg_plan_price_public.py
 test/test_paginated_result_payg_plan_public_lite.py
 test/test_paginated_result_price_change_consent_public.py
-test/test_paginated_result_price_change_group_public_lite.py
+test/test_paginated_result_price_change_group_consent_public.py
+test/test_paginated_result_price_change_group_list_item_public.py
 test/test_paginated_result_referral_payout_public.py
 test/test_paginated_result_referral_reward_progress_public.py
 test/test_paginated_result_service_redirect_whitelist_public.py
@@ -794,15 +830,21 @@ test/test_price_change_consent_public.py
 test/test_price_change_consent_public_lite.py
 test/test_price_change_consent_status.py
 test/test_price_change_consent_submit.py
+test/test_price_change_group_consent_public.py
 test/test_price_change_group_create.py
+test/test_price_change_group_impact_public.py
+test/test_price_change_group_list_item_public.py
 test/test_price_change_group_public.py
 test/test_price_change_group_public_lite.py
 test/test_price_change_group_status.py
 test/test_price_change_group_update.py
+test/test_price_change_impact_mode.py
+test/test_price_change_impact_target_kind.py
 test/test_price_change_policy.py
 test/test_price_changes_api.py
 test/test_price_per_unit.py
 test/test_price_per_unit1.py
+test/test_price_table.py
 test/test_price_tier.py
 test/test_price_tier_input.py
 test/test_price_tier_mode.py
@@ -826,6 +868,8 @@ test/test_referrals_api.py
 test/test_referrer_reward_amount.py
 test/test_refund_amount.py
 test/test_response_change_subscription_service.py
+test/test_revenue_impact.py
+test/test_revenue_status.py
 test/test_scheduled_article_change_input.py
 test/test_scheduled_article_change_public.py
 test/test_scheduled_price_change_input.py
@@ -920,6 +964,7 @@ tiru_pay_service_api/api/customers_api.py
 tiru_pay_service_api/api/default_api.py
 tiru_pay_service_api/api/documents_api.py
 tiru_pay_service_api/api/dunning_api.py
+tiru_pay_service_api/api/events_api.py
 tiru_pay_service_api/api/exchange_rates_api.py
 tiru_pay_service_api/api/files_api.py
 tiru_pay_service_api/api/gdpr_api.py
@@ -954,6 +999,7 @@ tiru_pay_service_api/models/applied_referral_code_status.py
 tiru_pay_service_api/models/article.py
 tiru_pay_service_api/models/article_availability_create.py
 tiru_pay_service_api/models/article_availability_payment_method_public.py
+tiru_pay_service_api/models/article_availability_price_update.py
 tiru_pay_service_api/models/article_availability_public.py
 tiru_pay_service_api/models/article_availability_ref_public.py
 tiru_pay_service_api/models/article_balance_topup_create.py
@@ -1049,7 +1095,10 @@ tiru_pay_service_api/models/checkout_session_create.py
 tiru_pay_service_api/models/checkout_session_public.py
 tiru_pay_service_api/models/choose_mollie_profile_request.py
 tiru_pay_service_api/models/code_type.py
+tiru_pay_service_api/models/consent_counts.py
 tiru_pay_service_api/models/conversion_request_status.py
+tiru_pay_service_api/models/country_impact.py
+tiru_pay_service_api/models/country_price_delta.py
 tiru_pay_service_api/models/country_public.py
 tiru_pay_service_api/models/country_public_extended.py
 tiru_pay_service_api/models/coupon_availability_delete_payload.py
@@ -1084,6 +1133,7 @@ tiru_pay_service_api/models/customer_document_grant_public.py
 tiru_pay_service_api/models/customer_feature_quantity.py
 tiru_pay_service_api/models/customer_features.py
 tiru_pay_service_api/models/customer_features_batch.py
+tiru_pay_service_api/models/customer_paid_status_public.py
 tiru_pay_service_api/models/customer_public.py
 tiru_pay_service_api/models/customer_public_lite.py
 tiru_pay_service_api/models/customer_update.py
@@ -1108,6 +1158,10 @@ tiru_pay_service_api/models/dunning_tier_fee_input.py
 tiru_pay_service_api/models/dunning_tier_fee_public.py
 tiru_pay_service_api/models/dunning_tier_input.py
 tiru_pay_service_api/models/dunning_tier_public.py
+tiru_pay_service_api/models/event_ping_batch_create.py
+tiru_pay_service_api/models/event_ping_batch_result.py
+tiru_pay_service_api/models/event_ping_create.py
+tiru_pay_service_api/models/event_ping_public.py
 tiru_pay_service_api/models/exchange_rate_all_calculation_result.py
 tiru_pay_service_api/models/exchange_rate_calculation_result.py
 tiru_pay_service_api/models/exchange_rates.py
@@ -1125,6 +1179,7 @@ tiru_pay_service_api/models/feature_type.py
 tiru_pay_service_api/models/feature_update.py
 tiru_pay_service_api/models/fee_amount.py
 tiru_pay_service_api/models/file_category.py
+tiru_pay_service_api/models/file_download_url.py
 tiru_pay_service_api/models/file_public.py
 tiru_pay_service_api/models/file_variant_aspect_ratio.py
 tiru_pay_service_api/models/file_variant_format.py
@@ -1142,6 +1197,7 @@ tiru_pay_service_api/models/invoice_sequence_update.py
 tiru_pay_service_api/models/invoice_status.py
 tiru_pay_service_api/models/invoice_status_result.py
 tiru_pay_service_api/models/invoicing_provider_type.py
+tiru_pay_service_api/models/item_impact.py
 tiru_pay_service_api/models/jwt_provisioning_auth_code_response.py
 tiru_pay_service_api/models/limit_payg.py
 tiru_pay_service_api/models/location_inner.py
@@ -1207,6 +1263,7 @@ tiru_pay_service_api/models/paginated_result_credit_transaction_public.py
 tiru_pay_service_api/models/paginated_result_currency_conversion_request_public.py
 tiru_pay_service_api/models/paginated_result_currency_public.py
 tiru_pay_service_api/models/paginated_result_customer_document_grant_public.py
+tiru_pay_service_api/models/paginated_result_customer_paid_status_public.py
 tiru_pay_service_api/models/paginated_result_customer_public.py
 tiru_pay_service_api/models/paginated_result_document_acceptance_public_extended.py
 tiru_pay_service_api/models/paginated_result_document_public.py
@@ -1218,7 +1275,8 @@ tiru_pay_service_api/models/paginated_result_payg_plan_price_item_public.py
 tiru_pay_service_api/models/paginated_result_payg_plan_price_public.py
 tiru_pay_service_api/models/paginated_result_payg_plan_public_lite.py
 tiru_pay_service_api/models/paginated_result_price_change_consent_public.py
-tiru_pay_service_api/models/paginated_result_price_change_group_public_lite.py
+tiru_pay_service_api/models/paginated_result_price_change_group_consent_public.py
+tiru_pay_service_api/models/paginated_result_price_change_group_list_item_public.py
 tiru_pay_service_api/models/paginated_result_referral_payout_public.py
 tiru_pay_service_api/models/paginated_result_referral_reward_progress_public.py
 tiru_pay_service_api/models/paginated_result_service_redirect_whitelist_public.py
@@ -1258,14 +1316,20 @@ tiru_pay_service_api/models/price_change_consent_public.py
 tiru_pay_service_api/models/price_change_consent_public_lite.py
 tiru_pay_service_api/models/price_change_consent_status.py
 tiru_pay_service_api/models/price_change_consent_submit.py
+tiru_pay_service_api/models/price_change_group_consent_public.py
 tiru_pay_service_api/models/price_change_group_create.py
+tiru_pay_service_api/models/price_change_group_impact_public.py
+tiru_pay_service_api/models/price_change_group_list_item_public.py
 tiru_pay_service_api/models/price_change_group_public.py
 tiru_pay_service_api/models/price_change_group_public_lite.py
 tiru_pay_service_api/models/price_change_group_status.py
 tiru_pay_service_api/models/price_change_group_update.py
+tiru_pay_service_api/models/price_change_impact_mode.py
+tiru_pay_service_api/models/price_change_impact_target_kind.py
 tiru_pay_service_api/models/price_change_policy.py
 tiru_pay_service_api/models/price_per_unit.py
 tiru_pay_service_api/models/price_per_unit1.py
+tiru_pay_service_api/models/price_table.py
 tiru_pay_service_api/models/price_tier.py
 tiru_pay_service_api/models/price_tier_input.py
 tiru_pay_service_api/models/price_tier_mode.py
@@ -1287,6 +1351,8 @@ tiru_pay_service_api/models/referral_tier_threshold_public.py
 tiru_pay_service_api/models/referrer_reward_amount.py
 tiru_pay_service_api/models/refund_amount.py
 tiru_pay_service_api/models/response_change_subscription_service.py
+tiru_pay_service_api/models/revenue_impact.py
+tiru_pay_service_api/models/revenue_status.py
 tiru_pay_service_api/models/scheduled_article_change_input.py
 tiru_pay_service_api/models/scheduled_article_change_public.py
 tiru_pay_service_api/models/scheduled_price_change_input.py

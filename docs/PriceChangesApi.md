@@ -11,6 +11,8 @@ Method | HTTP request | Description
 [**exercise_special_termination_right_service**](PriceChangesApi.md#exercise_special_termination_right_service) | **POST** /price-changes/customers/{customer_id}/exercise-termination | Exercise Special Termination Right
 [**get_pending_price_changes_customer_service**](PriceChangesApi.md#get_pending_price_changes_customer_service) | **GET** /price-changes/customers/{customer_id}/pending | Get Pending Price Changes For Customer
 [**get_price_change_consents_service**](PriceChangesApi.md#get_price_change_consents_service) | **GET** /price-changes/consents | Get Price Change Consents
+[**get_price_change_group_consents_service**](PriceChangesApi.md#get_price_change_group_consents_service) | **GET** /price-changes/groups/{group_id}/consents | List Price Change Group Consents
+[**get_price_change_group_impact_service**](PriceChangesApi.md#get_price_change_group_impact_service) | **GET** /price-changes/groups/{group_id}/impact | Get Price Change Group Impact
 [**get_price_change_group_service**](PriceChangesApi.md#get_price_change_group_service) | **GET** /price-changes/groups/{group_id} | Get Price Change Group
 [**get_price_change_groups_service**](PriceChangesApi.md#get_price_change_groups_service) | **GET** /price-changes/groups | Get Price Change Groups
 [**get_special_termination_right_service**](PriceChangesApi.md#get_special_termination_right_service) | **GET** /price-changes/termination-rights/{right_id} | Get Special Termination Right
@@ -561,6 +563,178 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_price_change_group_consents_service**
+> PaginatedResultPriceChangeGroupConsentPublic get_price_change_group_consents_service(group_id, status=status, country_code=country_code, search=search, offset=offset, limit=limit)
+
+List Price Change Group Consents
+
+The consents of a price change group with the customer who decides and how many of
+their subscriptions the group changes. Answered consents come first, newest answer first.
+
+`search` matches the customer's name, company name and email.
+
+### Example
+
+* OAuth Authentication (OAuth2PasswordBearer):
+
+```python
+import tiru_pay_service_api
+from tiru_pay_service_api.models.paginated_result_price_change_group_consent_public import PaginatedResultPriceChangeGroupConsentPublic
+from tiru_pay_service_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://host.docker.internal:8100/service
+# See configuration.py for a list of all supported configuration parameters.
+configuration = tiru_pay_service_api.Configuration(
+    host = "http://host.docker.internal:8100/service"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with tiru_pay_service_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = tiru_pay_service_api.PriceChangesApi(api_client)
+    group_id = 'group_id_example' # str | 
+    status = tiru_pay_service_api.PriceChangeConsentStatus() # PriceChangeConsentStatus |  (optional)
+    country_code = 'country_code_example' # str |  (optional)
+    search = 'search_example' # str |  (optional)
+    offset = 0 # int |  (optional) (default to 0)
+    limit = 50 # int |  (optional) (default to 50)
+
+    try:
+        # List Price Change Group Consents
+        api_response = api_instance.get_price_change_group_consents_service(group_id, status=status, country_code=country_code, search=search, offset=offset, limit=limit)
+        print("The response of PriceChangesApi->get_price_change_group_consents_service:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PriceChangesApi->get_price_change_group_consents_service: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **group_id** | **str**|  | 
+ **status** | [**PriceChangeConsentStatus**](.md)|  | [optional] 
+ **country_code** | **str**|  | [optional] 
+ **search** | **str**|  | [optional] 
+ **offset** | **int**|  | [optional] [default to 0]
+ **limit** | **int**|  | [optional] [default to 50]
+
+### Return type
+
+[**PaginatedResultPriceChangeGroupConsentPublic**](PaginatedResultPriceChangeGroupConsentPublic.md)
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**404** | Not found |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_price_change_group_impact_service**
+> PriceChangeGroupImpactPublic get_price_change_group_impact_service(group_id)
+
+Get Price Change Group Impact
+
+Who the price change group affects, its effect on monthly recurring revenue and how
+its consents progress, in total and per country.
+
+A draft is a preview of what publishing would reach now. Once published the counts
+come from the consents. Revenue is net, per currency without conversion, and only
+reported while the new prices are still pending.
+
+### Example
+
+* OAuth Authentication (OAuth2PasswordBearer):
+
+```python
+import tiru_pay_service_api
+from tiru_pay_service_api.models.price_change_group_impact_public import PriceChangeGroupImpactPublic
+from tiru_pay_service_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://host.docker.internal:8100/service
+# See configuration.py for a list of all supported configuration parameters.
+configuration = tiru_pay_service_api.Configuration(
+    host = "http://host.docker.internal:8100/service"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with tiru_pay_service_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = tiru_pay_service_api.PriceChangesApi(api_client)
+    group_id = 'group_id_example' # str | 
+
+    try:
+        # Get Price Change Group Impact
+        api_response = api_instance.get_price_change_group_impact_service(group_id)
+        print("The response of PriceChangesApi->get_price_change_group_impact_service:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PriceChangesApi->get_price_change_group_impact_service: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **group_id** | **str**|  | 
+
+### Return type
+
+[**PriceChangeGroupImpactPublic**](PriceChangeGroupImpactPublic.md)
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**404** | Not found |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_price_change_group_service**
 > PriceChangeGroupPublic get_price_change_group_service(group_id)
 
@@ -637,9 +811,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_price_change_groups_service**
-> PaginatedResultPriceChangeGroupPublicLite get_price_change_groups_service(service_id, active_only=active_only, offset=offset, limit=limit)
+> PaginatedResultPriceChangeGroupListItemPublic get_price_change_groups_service(service_id, active_only=active_only, statuses=statuses, search=search, offset=offset, limit=limit)
 
 Get Price Change Groups
+
+List a service's price change groups, newest first, with change and consent counts.
 
 ### Example
 
@@ -647,7 +823,8 @@ Get Price Change Groups
 
 ```python
 import tiru_pay_service_api
-from tiru_pay_service_api.models.paginated_result_price_change_group_public_lite import PaginatedResultPriceChangeGroupPublicLite
+from tiru_pay_service_api.models.paginated_result_price_change_group_list_item_public import PaginatedResultPriceChangeGroupListItemPublic
+from tiru_pay_service_api.models.price_change_group_status import PriceChangeGroupStatus
 from tiru_pay_service_api.rest import ApiException
 from pprint import pprint
 
@@ -670,12 +847,14 @@ with tiru_pay_service_api.ApiClient(configuration) as api_client:
     api_instance = tiru_pay_service_api.PriceChangesApi(api_client)
     service_id = 'service_id_example' # str | Service ID
     active_only = False # bool | Only return active groups (optional) (default to False)
+    statuses = [tiru_pay_service_api.PriceChangeGroupStatus()] # List[PriceChangeGroupStatus] | Only groups in these statuses (optional)
+    search = 'search_example' # str | Matched against the group's name (optional)
     offset = 0 # int | Pagination offset (optional) (default to 0)
     limit = 100 # int | Pagination limit (optional) (default to 100)
 
     try:
         # Get Price Change Groups
-        api_response = api_instance.get_price_change_groups_service(service_id, active_only=active_only, offset=offset, limit=limit)
+        api_response = api_instance.get_price_change_groups_service(service_id, active_only=active_only, statuses=statuses, search=search, offset=offset, limit=limit)
         print("The response of PriceChangesApi->get_price_change_groups_service:\n")
         pprint(api_response)
     except Exception as e:
@@ -691,12 +870,14 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **service_id** | **str**| Service ID | 
  **active_only** | **bool**| Only return active groups | [optional] [default to False]
+ **statuses** | [**List[PriceChangeGroupStatus]**](PriceChangeGroupStatus.md)| Only groups in these statuses | [optional] 
+ **search** | **str**| Matched against the group&#39;s name | [optional] 
  **offset** | **int**| Pagination offset | [optional] [default to 0]
  **limit** | **int**| Pagination limit | [optional] [default to 100]
 
 ### Return type
 
-[**PaginatedResultPriceChangeGroupPublicLite**](PaginatedResultPriceChangeGroupPublicLite.md)
+[**PaginatedResultPriceChangeGroupListItemPublic**](PaginatedResultPriceChangeGroupListItemPublic.md)
 
 ### Authorization
 

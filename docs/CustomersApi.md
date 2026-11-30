@@ -166,9 +166,15 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_customer_service**
-> CustomerPublic get_customer_service(customer_id)
+> CustomerPaidStatusPublic get_customer_service(customer_id)
 
 Get Customer By Id
+
+Get one customer.
+
+Services and admins also see whether the customer pays: `has_paid_subscription` while they pay for a running
+subscription outside a trial and the free tier, `has_paid_order` once they have paid for an order outside a trial
+and the free tier. Orders and subscriptions paid by someone else count for the one who pays.
 
 ### Example
 
@@ -176,7 +182,7 @@ Get Customer By Id
 
 ```python
 import tiru_pay_service_api
-from tiru_pay_service_api.models.customer_public import CustomerPublic
+from tiru_pay_service_api.models.customer_paid_status_public import CustomerPaidStatusPublic
 from tiru_pay_service_api.rest import ApiException
 from pprint import pprint
 
@@ -219,7 +225,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CustomerPublic**](CustomerPublic.md)
+[**CustomerPaidStatusPublic**](CustomerPaidStatusPublic.md)
 
 ### Authorization
 
@@ -337,11 +343,15 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_customers_service**
-> PaginatedResultCustomerPublic get_customers_service(service_id=service_id, search=search, offset=offset, limit=limit, testmode=testmode)
+> PaginatedResultCustomerPaidStatusPublic get_customers_service(service_id=service_id, search=search, offset=offset, limit=limit, testmode=testmode, has_paid_subscription=has_paid_subscription, has_paid_order=has_paid_order)
 
 Get Customers
 
 List customers for your services or one service.
+
+Each customer says whether they pay: `has_paid_subscription` while they pay for a running subscription outside a
+trial and the free tier, `has_paid_order` once they have paid for an order outside a trial and the free tier.
+Orders and subscriptions paid by someone else count for the one who pays.
 
 Args:
     session: Database session
@@ -353,6 +363,8 @@ Args:
     limit: Pagination limit
     testmode: ADMIN/SUPERADMIN only - explicit override of the default
         live-only view
+    has_paid_subscription: Only customers who do (true) or don't (false) pay for a running subscription
+    has_paid_order: Only customers who have (true) or haven't (false) paid for an order
 
 ### Example
 
@@ -360,7 +372,7 @@ Args:
 
 ```python
 import tiru_pay_service_api
-from tiru_pay_service_api.models.paginated_result_customer_public import PaginatedResultCustomerPublic
+from tiru_pay_service_api.models.paginated_result_customer_paid_status_public import PaginatedResultCustomerPaidStatusPublic
 from tiru_pay_service_api.rest import ApiException
 from pprint import pprint
 
@@ -386,10 +398,12 @@ with tiru_pay_service_api.ApiClient(configuration) as api_client:
     offset = 0 # int | Pagination offset (optional) (default to 0)
     limit = 100 # int | Pagination limit (optional) (default to 100)
     testmode = True # bool | ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live customers explicitly. Ignored for other roles. (optional)
+    has_paid_subscription = True # bool | true: only customers who pay for a running subscription that is neither in a trial nor on a free tier, false: only the others. (optional)
+    has_paid_order = True # bool | true: only customers who have paid for an order that is neither a trial nor a free tier, false: only the others. (optional)
 
     try:
         # Get Customers
-        api_response = api_instance.get_customers_service(service_id=service_id, search=search, offset=offset, limit=limit, testmode=testmode)
+        api_response = api_instance.get_customers_service(service_id=service_id, search=search, offset=offset, limit=limit, testmode=testmode, has_paid_subscription=has_paid_subscription, has_paid_order=has_paid_order)
         print("The response of CustomersApi->get_customers_service:\n")
         pprint(api_response)
     except Exception as e:
@@ -408,10 +422,12 @@ Name | Type | Description  | Notes
  **offset** | **int**| Pagination offset | [optional] [default to 0]
  **limit** | **int**| Pagination limit | [optional] [default to 100]
  **testmode** | **bool**| ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live customers explicitly. Ignored for other roles. | [optional] 
+ **has_paid_subscription** | **bool**| true: only customers who pay for a running subscription that is neither in a trial nor on a free tier, false: only the others. | [optional] 
+ **has_paid_order** | **bool**| true: only customers who have paid for an order that is neither a trial nor a free tier, false: only the others. | [optional] 
 
 ### Return type
 
-[**PaginatedResultCustomerPublic**](PaginatedResultCustomerPublic.md)
+[**PaginatedResultCustomerPaidStatusPublic**](PaginatedResultCustomerPaidStatusPublic.md)
 
 ### Authorization
 

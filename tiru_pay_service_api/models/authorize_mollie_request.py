@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,9 +28,19 @@ class AuthorizeMollieRequest(BaseModel):
     """
     Request schema for the OAuth authorization endpoint. The redirect_path is optional and defaults to /settings if not provided.
     """ # noqa: E501
-    redirect_path: Optional[StrictStr] = None
+    redirect_path: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Path in the frontend, e.g. /settings.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["redirect_path"]
+
+    @field_validator('redirect_path', mode="before")
+    def redirect_path_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if isinstance(value, str) and not re.match(r"^\/([^\/\\].*)?$", value):
+            raise ValueError(r"must validate the regular expression /^\/([^\/\\].*)?$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,

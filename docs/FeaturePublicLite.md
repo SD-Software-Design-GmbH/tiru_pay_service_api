@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **public_name** | **str** |  | 
+**internal_name** | **str** | Internal name of the feature, can be used to request the feature | 
 **type** | [**FeatureType**](FeatureType.md) |  | 
 
 ## Example

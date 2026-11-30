@@ -58,13 +58,14 @@ class ArticleCreate(BaseModel):
     trial_end_action: Optional[TrialEndAction] = None
     trial_requires_payment_details: Optional[StrictBool] = False
     trial_reminder_days: Optional[StrictInt] = 3
+    renewal_reminder_days: Optional[StrictInt] = 0
     features: Optional[List[ArticleCategoryCreateFeaturesInner]] = None
     trial_features: Optional[List[ArticleCategoryCreateFeaturesInner]] = Field(default=None, description="Trial only: feature values that replace the article's values during a Trial. Each feature must be one of the article's features, with the same kind.")
     balance_topups: Optional[List[ArticleBalanceTopupCreate]] = None
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "hidden", "is_subscription", "allow_multiple", "net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "article_category_id", "interval", "min_term_periods", "is_free_tier", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "features", "trial_features", "balance_topups", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["name", "description", "hidden", "is_subscription", "allow_multiple", "net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "article_category_id", "interval", "min_term_periods", "is_free_tier", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "renewal_reminder_days", "features", "trial_features", "balance_topups", "name_translations", "description_translations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -262,6 +263,7 @@ class ArticleCreate(BaseModel):
             "trial_end_action": obj.get("trial_end_action"),
             "trial_requires_payment_details": obj.get("trial_requires_payment_details") if obj.get("trial_requires_payment_details") is not None else False,
             "trial_reminder_days": obj.get("trial_reminder_days") if obj.get("trial_reminder_days") is not None else 3,
+            "renewal_reminder_days": obj.get("renewal_reminder_days") if obj.get("renewal_reminder_days") is not None else 0,
             "features": [ArticleCategoryCreateFeaturesInner.from_dict(_item) for _item in obj["features"]] if obj.get("features") is not None else None,
             "trial_features": [ArticleCategoryCreateFeaturesInner.from_dict(_item) for _item in obj["trial_features"]] if obj.get("trial_features") is not None else None,
             "balance_topups": [ArticleBalanceTopupCreate.from_dict(_item) for _item in obj["balance_topups"]] if obj.get("balance_topups") is not None else None,

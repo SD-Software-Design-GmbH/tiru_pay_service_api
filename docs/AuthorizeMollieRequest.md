@@ -6,7 +6,7 @@ Request schema for the OAuth authorization endpoint. The redirect_path is option
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**redirect_path** | **str** |  | [optional] 
+**redirect_path** | **str** | Path in the frontend, e.g. /settings. | [optional] 
 
 ## Example
 

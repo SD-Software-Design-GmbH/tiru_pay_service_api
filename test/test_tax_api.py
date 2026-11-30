@@ -145,6 +145,13 @@ class TestTaxApi(unittest.TestCase):
         """
         pass
 
+    def test_update_article_availability_price_service(self) -> None:
+        """Test case for update_article_availability_price_service
+
+        Update Article Availability Price
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

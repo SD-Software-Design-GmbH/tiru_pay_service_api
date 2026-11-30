@@ -268,7 +268,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -285,7 +285,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -535,7 +535,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -552,7 +552,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -812,7 +812,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -831,7 +831,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -840,7 +840,7 @@ class SubscriptionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -850,7 +850,7 @@ class SubscriptionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1107,7 +1107,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1126,7 +1126,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1135,7 +1135,7 @@ class SubscriptionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1145,7 +1145,7 @@ class SubscriptionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1402,7 +1402,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1421,7 +1421,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1430,7 +1430,7 @@ class SubscriptionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1440,7 +1440,7 @@ class SubscriptionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1684,7 +1684,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1701,7 +1701,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1977,7 +1977,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2002,7 +2002,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2249,7 +2249,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2266,7 +2266,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2513,7 +2513,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2530,7 +2530,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2570,6 +2570,9 @@ class SubscriptionsApi:
         search: Annotated[Optional[StrictStr], Field(description="Search on subscription id/title and customer name/email/phone")] = None,
         article_category_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article category ids")] = None,
         article_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article ids")] = None,
+        is_trial: Annotated[Optional[StrictBool], Field(description="true: only subscriptions in a trial, false: only the others")] = None,
+        is_free_tier: Annotated[Optional[StrictBool], Field(description="true: only subscriptions on a free tier, false: only the others")] = None,
+        is_paid: Annotated[Optional[StrictBool], Field(description="true: only paid subscriptions (neither in a trial nor on a free tier), false: only the others")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles.")] = None,
@@ -2588,7 +2591,7 @@ class SubscriptionsApi:
     ) -> PaginatedResultSubscriptionPublic:
         """List Subscriptions
 
-        List subscriptions with pagination.  Can optionally be filtered by service, customer, status and a search term.
+        List subscriptions with pagination.  Can optionally be filtered by service, customer, status, a search term, and whether a subscription is in a trial, on a free tier or paid (`is_trial`, `is_free_tier`, `is_paid`). A subscription is paid when it is neither in a trial nor on a free tier.
 
         :param service_ids:
         :type service_ids: List[str]
@@ -2602,6 +2605,12 @@ class SubscriptionsApi:
         :type article_category_ids: List[str]
         :param article_ids: Filter by article ids
         :type article_ids: List[str]
+        :param is_trial: true: only subscriptions in a trial, false: only the others
+        :type is_trial: bool
+        :param is_free_tier: true: only subscriptions on a free tier, false: only the others
+        :type is_free_tier: bool
+        :param is_paid: true: only paid subscriptions (neither in a trial nor on a free tier), false: only the others
+        :type is_paid: bool
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -2637,6 +2646,9 @@ class SubscriptionsApi:
             search=search,
             article_category_ids=article_category_ids,
             article_ids=article_ids,
+            is_trial=is_trial,
+            is_free_tier=is_free_tier,
+            is_paid=is_paid,
             offset=offset,
             limit=limit,
             testmode=testmode,
@@ -2671,6 +2683,9 @@ class SubscriptionsApi:
         search: Annotated[Optional[StrictStr], Field(description="Search on subscription id/title and customer name/email/phone")] = None,
         article_category_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article category ids")] = None,
         article_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article ids")] = None,
+        is_trial: Annotated[Optional[StrictBool], Field(description="true: only subscriptions in a trial, false: only the others")] = None,
+        is_free_tier: Annotated[Optional[StrictBool], Field(description="true: only subscriptions on a free tier, false: only the others")] = None,
+        is_paid: Annotated[Optional[StrictBool], Field(description="true: only paid subscriptions (neither in a trial nor on a free tier), false: only the others")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles.")] = None,
@@ -2689,7 +2704,7 @@ class SubscriptionsApi:
     ) -> ApiResponse[PaginatedResultSubscriptionPublic]:
         """List Subscriptions
 
-        List subscriptions with pagination.  Can optionally be filtered by service, customer, status and a search term.
+        List subscriptions with pagination.  Can optionally be filtered by service, customer, status, a search term, and whether a subscription is in a trial, on a free tier or paid (`is_trial`, `is_free_tier`, `is_paid`). A subscription is paid when it is neither in a trial nor on a free tier.
 
         :param service_ids:
         :type service_ids: List[str]
@@ -2703,6 +2718,12 @@ class SubscriptionsApi:
         :type article_category_ids: List[str]
         :param article_ids: Filter by article ids
         :type article_ids: List[str]
+        :param is_trial: true: only subscriptions in a trial, false: only the others
+        :type is_trial: bool
+        :param is_free_tier: true: only subscriptions on a free tier, false: only the others
+        :type is_free_tier: bool
+        :param is_paid: true: only paid subscriptions (neither in a trial nor on a free tier), false: only the others
+        :type is_paid: bool
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -2738,6 +2759,9 @@ class SubscriptionsApi:
             search=search,
             article_category_ids=article_category_ids,
             article_ids=article_ids,
+            is_trial=is_trial,
+            is_free_tier=is_free_tier,
+            is_paid=is_paid,
             offset=offset,
             limit=limit,
             testmode=testmode,
@@ -2772,6 +2796,9 @@ class SubscriptionsApi:
         search: Annotated[Optional[StrictStr], Field(description="Search on subscription id/title and customer name/email/phone")] = None,
         article_category_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article category ids")] = None,
         article_ids: Annotated[Optional[List[StrictStr]], Field(description="Filter by article ids")] = None,
+        is_trial: Annotated[Optional[StrictBool], Field(description="true: only subscriptions in a trial, false: only the others")] = None,
+        is_free_tier: Annotated[Optional[StrictBool], Field(description="true: only subscriptions on a free tier, false: only the others")] = None,
+        is_paid: Annotated[Optional[StrictBool], Field(description="true: only paid subscriptions (neither in a trial nor on a free tier), false: only the others")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Pagination limit")] = None,
         testmode: Annotated[Optional[StrictBool], Field(description="ADMIN/SUPERADMIN only: overrides the default live-only view to show testmode or live subscriptions explicitly. Ignored for other roles.")] = None,
@@ -2790,7 +2817,7 @@ class SubscriptionsApi:
     ) -> RESTResponseType:
         """List Subscriptions
 
-        List subscriptions with pagination.  Can optionally be filtered by service, customer, status and a search term.
+        List subscriptions with pagination.  Can optionally be filtered by service, customer, status, a search term, and whether a subscription is in a trial, on a free tier or paid (`is_trial`, `is_free_tier`, `is_paid`). A subscription is paid when it is neither in a trial nor on a free tier.
 
         :param service_ids:
         :type service_ids: List[str]
@@ -2804,6 +2831,12 @@ class SubscriptionsApi:
         :type article_category_ids: List[str]
         :param article_ids: Filter by article ids
         :type article_ids: List[str]
+        :param is_trial: true: only subscriptions in a trial, false: only the others
+        :type is_trial: bool
+        :param is_free_tier: true: only subscriptions on a free tier, false: only the others
+        :type is_free_tier: bool
+        :param is_paid: true: only paid subscriptions (neither in a trial nor on a free tier), false: only the others
+        :type is_paid: bool
         :param offset: Pagination offset
         :type offset: int
         :param limit: Pagination limit
@@ -2839,6 +2872,9 @@ class SubscriptionsApi:
             search=search,
             article_category_ids=article_category_ids,
             article_ids=article_ids,
+            is_trial=is_trial,
+            is_free_tier=is_free_tier,
+            is_paid=is_paid,
             offset=offset,
             limit=limit,
             testmode=testmode,
@@ -2868,6 +2904,9 @@ class SubscriptionsApi:
         search,
         article_category_ids,
         article_ids,
+        is_trial,
+        is_free_tier,
+        is_paid,
         offset,
         limit,
         testmode,
@@ -2888,7 +2927,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2921,6 +2960,18 @@ class SubscriptionsApi:
             
             _query_params.append(('article_ids', article_ids))
             
+        if is_trial is not None:
+            
+            _query_params.append(('is_trial', is_trial))
+            
+        if is_free_tier is not None:
+            
+            _query_params.append(('is_free_tier', is_free_tier))
+            
+        if is_paid is not None:
+            
+            _query_params.append(('is_paid', is_paid))
+            
         if offset is not None:
             
             _query_params.append(('offset', offset))
@@ -2939,7 +2990,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3202,7 +3253,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3221,7 +3272,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3230,7 +3281,7 @@ class SubscriptionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3240,7 +3291,7 @@ class SubscriptionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3481,7 +3532,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3498,7 +3549,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3761,7 +3812,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3780,7 +3831,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3789,7 +3840,7 @@ class SubscriptionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3799,7 +3850,7 @@ class SubscriptionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4056,7 +4107,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4075,7 +4126,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4084,7 +4135,7 @@ class SubscriptionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4094,7 +4145,7 @@ class SubscriptionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4351,7 +4402,7 @@ class SubscriptionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4370,7 +4421,7 @@ class SubscriptionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4379,7 +4430,7 @@ class SubscriptionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4389,7 +4440,7 @@ class SubscriptionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

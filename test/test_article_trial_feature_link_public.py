@@ -36,6 +36,11 @@ class TestArticleTrialFeatureLinkPublic(unittest.TestCase):
         if include_optional:
             return ArticleTrialFeatureLinkPublic(
                 feature_id = '',
+                feature = tiru_pay_service_api.models.feature_public_lite.FeaturePublicLite(
+                    id = '', 
+                    public_name = '', 
+                    internal_name = '', 
+                    type = 'boolean', ),
                 value_bool = True,
                 value_int = 56,
                 value = None
@@ -43,6 +48,11 @@ class TestArticleTrialFeatureLinkPublic(unittest.TestCase):
         else:
             return ArticleTrialFeatureLinkPublic(
                 feature_id = '',
+                feature = tiru_pay_service_api.models.feature_public_lite.FeaturePublicLite(
+                    id = '', 
+                    public_name = '', 
+                    internal_name = '', 
+                    type = 'boolean', ),
                 value = None,
         )
         """

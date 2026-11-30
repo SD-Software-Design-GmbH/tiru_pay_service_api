@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **trial_end_action** | [**TrialEndAction**](TrialEndAction.md) | Trial only: convert to the paid subscription, fall back to the category&#39;s Free Tier or simply expire. | [optional] 
 **trial_requires_payment_details** | **bool** | Trial only: checkout requires payment details. Always required with trial_end_action&#x3D;convert. | [optional] [default to False]
 **trial_reminder_days** | **int** | Trial only: days before the end of a Trial the customer is reminded. 0 sends no reminder. | [optional] [default to 3]
+**renewal_reminder_days** | **int** | Paid subscription only: days before a renewal the customer is reminded of it. 0 sends no reminder. | [optional] [default to 0]
 **name_translations** | **Dict[str, str]** |  | [optional] 
 **description_translations** | **Dict[str, str]** |  | [optional] 
 **id** | **str** |  | [optional] 

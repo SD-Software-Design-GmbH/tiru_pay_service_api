@@ -56,13 +56,14 @@ class ArticleUpdate(BaseModel):
     trial_end_action: Optional[TrialEndAction] = None
     trial_requires_payment_details: Optional[StrictBool] = None
     trial_reminder_days: Optional[StrictInt] = None
+    renewal_reminder_days: Optional[StrictInt] = None
     features: Optional[List[ArticleCategoryCreateFeaturesInner]] = None
     trial_features: Optional[List[ArticleCategoryCreateFeaturesInner]] = Field(default=None, description="Trial only: feature values that replace the article's values during a Trial. Replaces all Trial values when set. Each feature must be one of the article's features, with the same kind.")
     balance_topups: Optional[List[ArticleBalanceTopupCreate]] = None
     name_translations: Optional[Dict[str, StrictStr]] = None
     description_translations: Optional[Dict[str, StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "name", "description", "hidden", "article_category_id", "allow_multiple", "interval", "min_term_periods", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "features", "trial_features", "balance_topups", "name_translations", "description_translations"]
+    __properties: ClassVar[List[str]] = ["net_price", "gross_price", "net_price_tiers", "gross_price_tiers", "price_tier_mode", "name", "description", "hidden", "article_category_id", "allow_multiple", "interval", "min_term_periods", "free_tier_fallback", "free_tier_requires_payment_details", "trial_enabled", "trial_duration_value", "trial_duration_unit", "trial_end_action", "trial_requires_payment_details", "trial_reminder_days", "renewal_reminder_days", "features", "trial_features", "balance_topups", "name_translations", "description_translations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -246,6 +247,11 @@ class ArticleUpdate(BaseModel):
         if self.trial_reminder_days is None and "trial_reminder_days" in self.model_fields_set:
             _dict['trial_reminder_days'] = None
 
+        # set to None if renewal_reminder_days (nullable) is None
+        # and model_fields_set contains the field
+        if self.renewal_reminder_days is None and "renewal_reminder_days" in self.model_fields_set:
+            _dict['renewal_reminder_days'] = None
+
         # set to None if features (nullable) is None
         # and model_fields_set contains the field
         if self.features is None and "features" in self.model_fields_set:
@@ -303,6 +309,7 @@ class ArticleUpdate(BaseModel):
             "trial_end_action": obj.get("trial_end_action"),
             "trial_requires_payment_details": obj.get("trial_requires_payment_details"),
             "trial_reminder_days": obj.get("trial_reminder_days"),
+            "renewal_reminder_days": obj.get("renewal_reminder_days"),
             "features": [ArticleCategoryCreateFeaturesInner.from_dict(_item) for _item in obj["features"]] if obj.get("features") is not None else None,
             "trial_features": [ArticleCategoryCreateFeaturesInner.from_dict(_item) for _item in obj["trial_features"]] if obj.get("trial_features") is not None else None,
             "balance_topups": [ArticleBalanceTopupCreate.from_dict(_item) for _item in obj["balance_topups"]] if obj.get("balance_topups") is not None else None,

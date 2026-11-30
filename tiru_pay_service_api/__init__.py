@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.16"
+__version__ = "1.0.17"
 
 # Define package exports
 __all__ = [
@@ -28,6 +28,7 @@ __all__ = [
     "CustomersApi",
     "DocumentsApi",
     "DunningApi",
+    "EventsApi",
     "ExchangeRatesApi",
     "FilesApi",
     "GdprApi",
@@ -66,6 +67,7 @@ __all__ = [
     "Article",
     "ArticleAvailabilityCreate",
     "ArticleAvailabilityPaymentMethodPublic",
+    "ArticleAvailabilityPriceUpdate",
     "ArticleAvailabilityPublic",
     "ArticleAvailabilityRefPublic",
     "ArticleBalanceTopupCreate",
@@ -161,7 +163,10 @@ __all__ = [
     "CheckoutSessionPublic",
     "ChooseMollieProfileRequest",
     "CodeType",
+    "ConsentCounts",
     "ConversionRequestStatus",
+    "CountryImpact",
+    "CountryPriceDelta",
     "CountryPublic",
     "CountryPublicExtended",
     "CouponAvailabilityDeletePayload",
@@ -196,6 +201,7 @@ __all__ = [
     "CustomerFeatureQuantity",
     "CustomerFeatures",
     "CustomerFeaturesBatch",
+    "CustomerPaidStatusPublic",
     "CustomerPublic",
     "CustomerPublicLite",
     "CustomerUpdate",
@@ -220,6 +226,10 @@ __all__ = [
     "DunningTierFeePublic",
     "DunningTierInput",
     "DunningTierPublic",
+    "EventPingBatchCreate",
+    "EventPingBatchResult",
+    "EventPingCreate",
+    "EventPingPublic",
     "ExchangeRateAllCalculationResult",
     "ExchangeRateCalculationResult",
     "ExchangeRates",
@@ -237,6 +247,7 @@ __all__ = [
     "FeatureUpdate",
     "FeeAmount",
     "FileCategory",
+    "FileDownloadUrl",
     "FilePublic",
     "FileVariantAspectRatio",
     "FileVariantFormat",
@@ -254,6 +265,7 @@ __all__ = [
     "InvoiceStatus",
     "InvoiceStatusResult",
     "InvoicingProviderType",
+    "ItemImpact",
     "JWTProvisioningAuthCodeResponse",
     "LimitPayg",
     "LocationInner",
@@ -319,6 +331,7 @@ __all__ = [
     "PaginatedResultCurrencyConversionRequestPublic",
     "PaginatedResultCurrencyPublic",
     "PaginatedResultCustomerDocumentGrantPublic",
+    "PaginatedResultCustomerPaidStatusPublic",
     "PaginatedResultCustomerPublic",
     "PaginatedResultDocumentAcceptancePublicExtended",
     "PaginatedResultDocumentPublic",
@@ -330,7 +343,8 @@ __all__ = [
     "PaginatedResultPaygPlanPricePublic",
     "PaginatedResultPaygPlanPublicLite",
     "PaginatedResultPriceChangeConsentPublic",
-    "PaginatedResultPriceChangeGroupPublicLite",
+    "PaginatedResultPriceChangeGroupConsentPublic",
+    "PaginatedResultPriceChangeGroupListItemPublic",
     "PaginatedResultReferralPayoutPublic",
     "PaginatedResultReferralRewardProgressPublic",
     "PaginatedResultServiceRedirectWhitelistPublic",
@@ -370,14 +384,20 @@ __all__ = [
     "PriceChangeConsentPublicLite",
     "PriceChangeConsentStatus",
     "PriceChangeConsentSubmit",
+    "PriceChangeGroupConsentPublic",
     "PriceChangeGroupCreate",
+    "PriceChangeGroupImpactPublic",
+    "PriceChangeGroupListItemPublic",
     "PriceChangeGroupPublic",
     "PriceChangeGroupPublicLite",
     "PriceChangeGroupStatus",
     "PriceChangeGroupUpdate",
+    "PriceChangeImpactMode",
+    "PriceChangeImpactTargetKind",
     "PriceChangePolicy",
     "PricePerUnit",
     "PricePerUnit1",
+    "PriceTable",
     "PriceTier",
     "PriceTierInput",
     "PriceTierMode",
@@ -399,6 +419,8 @@ __all__ = [
     "ReferrerRewardAmount",
     "RefundAmount",
     "ResponseChangeSubscriptionService",
+    "RevenueImpact",
+    "RevenueStatus",
     "ScheduledArticleChangeInput",
     "ScheduledArticleChangePublic",
     "ScheduledPriceChangeInput",
@@ -487,6 +509,7 @@ from tiru_pay_service_api.api.credit_balance_api import CreditBalanceApi as Cred
 from tiru_pay_service_api.api.customers_api import CustomersApi as CustomersApi
 from tiru_pay_service_api.api.documents_api import DocumentsApi as DocumentsApi
 from tiru_pay_service_api.api.dunning_api import DunningApi as DunningApi
+from tiru_pay_service_api.api.events_api import EventsApi as EventsApi
 from tiru_pay_service_api.api.exchange_rates_api import ExchangeRatesApi as ExchangeRatesApi
 from tiru_pay_service_api.api.files_api import FilesApi as FilesApi
 from tiru_pay_service_api.api.gdpr_api import GdprApi as GdprApi
@@ -529,6 +552,7 @@ from tiru_pay_service_api.models.applied_referral_code_status import AppliedRefe
 from tiru_pay_service_api.models.article import Article as Article
 from tiru_pay_service_api.models.article_availability_create import ArticleAvailabilityCreate as ArticleAvailabilityCreate
 from tiru_pay_service_api.models.article_availability_payment_method_public import ArticleAvailabilityPaymentMethodPublic as ArticleAvailabilityPaymentMethodPublic
+from tiru_pay_service_api.models.article_availability_price_update import ArticleAvailabilityPriceUpdate as ArticleAvailabilityPriceUpdate
 from tiru_pay_service_api.models.article_availability_public import ArticleAvailabilityPublic as ArticleAvailabilityPublic
 from tiru_pay_service_api.models.article_availability_ref_public import ArticleAvailabilityRefPublic as ArticleAvailabilityRefPublic
 from tiru_pay_service_api.models.article_balance_topup_create import ArticleBalanceTopupCreate as ArticleBalanceTopupCreate
@@ -624,7 +648,10 @@ from tiru_pay_service_api.models.checkout_session_create import CheckoutSessionC
 from tiru_pay_service_api.models.checkout_session_public import CheckoutSessionPublic as CheckoutSessionPublic
 from tiru_pay_service_api.models.choose_mollie_profile_request import ChooseMollieProfileRequest as ChooseMollieProfileRequest
 from tiru_pay_service_api.models.code_type import CodeType as CodeType
+from tiru_pay_service_api.models.consent_counts import ConsentCounts as ConsentCounts
 from tiru_pay_service_api.models.conversion_request_status import ConversionRequestStatus as ConversionRequestStatus
+from tiru_pay_service_api.models.country_impact import CountryImpact as CountryImpact
+from tiru_pay_service_api.models.country_price_delta import CountryPriceDelta as CountryPriceDelta
 from tiru_pay_service_api.models.country_public import CountryPublic as CountryPublic
 from tiru_pay_service_api.models.country_public_extended import CountryPublicExtended as CountryPublicExtended
 from tiru_pay_service_api.models.coupon_availability_delete_payload import CouponAvailabilityDeletePayload as CouponAvailabilityDeletePayload
@@ -659,6 +686,7 @@ from tiru_pay_service_api.models.customer_document_grant_public import CustomerD
 from tiru_pay_service_api.models.customer_feature_quantity import CustomerFeatureQuantity as CustomerFeatureQuantity
 from tiru_pay_service_api.models.customer_features import CustomerFeatures as CustomerFeatures
 from tiru_pay_service_api.models.customer_features_batch import CustomerFeaturesBatch as CustomerFeaturesBatch
+from tiru_pay_service_api.models.customer_paid_status_public import CustomerPaidStatusPublic as CustomerPaidStatusPublic
 from tiru_pay_service_api.models.customer_public import CustomerPublic as CustomerPublic
 from tiru_pay_service_api.models.customer_public_lite import CustomerPublicLite as CustomerPublicLite
 from tiru_pay_service_api.models.customer_update import CustomerUpdate as CustomerUpdate
@@ -683,6 +711,10 @@ from tiru_pay_service_api.models.dunning_tier_fee_input import DunningTierFeeInp
 from tiru_pay_service_api.models.dunning_tier_fee_public import DunningTierFeePublic as DunningTierFeePublic
 from tiru_pay_service_api.models.dunning_tier_input import DunningTierInput as DunningTierInput
 from tiru_pay_service_api.models.dunning_tier_public import DunningTierPublic as DunningTierPublic
+from tiru_pay_service_api.models.event_ping_batch_create import EventPingBatchCreate as EventPingBatchCreate
+from tiru_pay_service_api.models.event_ping_batch_result import EventPingBatchResult as EventPingBatchResult
+from tiru_pay_service_api.models.event_ping_create import EventPingCreate as EventPingCreate
+from tiru_pay_service_api.models.event_ping_public import EventPingPublic as EventPingPublic
 from tiru_pay_service_api.models.exchange_rate_all_calculation_result import ExchangeRateAllCalculationResult as ExchangeRateAllCalculationResult
 from tiru_pay_service_api.models.exchange_rate_calculation_result import ExchangeRateCalculationResult as ExchangeRateCalculationResult
 from tiru_pay_service_api.models.exchange_rates import ExchangeRates as ExchangeRates
@@ -700,6 +732,7 @@ from tiru_pay_service_api.models.feature_type import FeatureType as FeatureType
 from tiru_pay_service_api.models.feature_update import FeatureUpdate as FeatureUpdate
 from tiru_pay_service_api.models.fee_amount import FeeAmount as FeeAmount
 from tiru_pay_service_api.models.file_category import FileCategory as FileCategory
+from tiru_pay_service_api.models.file_download_url import FileDownloadUrl as FileDownloadUrl
 from tiru_pay_service_api.models.file_public import FilePublic as FilePublic
 from tiru_pay_service_api.models.file_variant_aspect_ratio import FileVariantAspectRatio as FileVariantAspectRatio
 from tiru_pay_service_api.models.file_variant_format import FileVariantFormat as FileVariantFormat
@@ -717,6 +750,7 @@ from tiru_pay_service_api.models.invoice_sequence_update import InvoiceSequenceU
 from tiru_pay_service_api.models.invoice_status import InvoiceStatus as InvoiceStatus
 from tiru_pay_service_api.models.invoice_status_result import InvoiceStatusResult as InvoiceStatusResult
 from tiru_pay_service_api.models.invoicing_provider_type import InvoicingProviderType as InvoicingProviderType
+from tiru_pay_service_api.models.item_impact import ItemImpact as ItemImpact
 from tiru_pay_service_api.models.jwt_provisioning_auth_code_response import JWTProvisioningAuthCodeResponse as JWTProvisioningAuthCodeResponse
 from tiru_pay_service_api.models.limit_payg import LimitPayg as LimitPayg
 from tiru_pay_service_api.models.location_inner import LocationInner as LocationInner
@@ -782,6 +816,7 @@ from tiru_pay_service_api.models.paginated_result_credit_transaction_public impo
 from tiru_pay_service_api.models.paginated_result_currency_conversion_request_public import PaginatedResultCurrencyConversionRequestPublic as PaginatedResultCurrencyConversionRequestPublic
 from tiru_pay_service_api.models.paginated_result_currency_public import PaginatedResultCurrencyPublic as PaginatedResultCurrencyPublic
 from tiru_pay_service_api.models.paginated_result_customer_document_grant_public import PaginatedResultCustomerDocumentGrantPublic as PaginatedResultCustomerDocumentGrantPublic
+from tiru_pay_service_api.models.paginated_result_customer_paid_status_public import PaginatedResultCustomerPaidStatusPublic as PaginatedResultCustomerPaidStatusPublic
 from tiru_pay_service_api.models.paginated_result_customer_public import PaginatedResultCustomerPublic as PaginatedResultCustomerPublic
 from tiru_pay_service_api.models.paginated_result_document_acceptance_public_extended import PaginatedResultDocumentAcceptancePublicExtended as PaginatedResultDocumentAcceptancePublicExtended
 from tiru_pay_service_api.models.paginated_result_document_public import PaginatedResultDocumentPublic as PaginatedResultDocumentPublic
@@ -793,7 +828,8 @@ from tiru_pay_service_api.models.paginated_result_payg_plan_price_item_public im
 from tiru_pay_service_api.models.paginated_result_payg_plan_price_public import PaginatedResultPaygPlanPricePublic as PaginatedResultPaygPlanPricePublic
 from tiru_pay_service_api.models.paginated_result_payg_plan_public_lite import PaginatedResultPaygPlanPublicLite as PaginatedResultPaygPlanPublicLite
 from tiru_pay_service_api.models.paginated_result_price_change_consent_public import PaginatedResultPriceChangeConsentPublic as PaginatedResultPriceChangeConsentPublic
-from tiru_pay_service_api.models.paginated_result_price_change_group_public_lite import PaginatedResultPriceChangeGroupPublicLite as PaginatedResultPriceChangeGroupPublicLite
+from tiru_pay_service_api.models.paginated_result_price_change_group_consent_public import PaginatedResultPriceChangeGroupConsentPublic as PaginatedResultPriceChangeGroupConsentPublic
+from tiru_pay_service_api.models.paginated_result_price_change_group_list_item_public import PaginatedResultPriceChangeGroupListItemPublic as PaginatedResultPriceChangeGroupListItemPublic
 from tiru_pay_service_api.models.paginated_result_referral_payout_public import PaginatedResultReferralPayoutPublic as PaginatedResultReferralPayoutPublic
 from tiru_pay_service_api.models.paginated_result_referral_reward_progress_public import PaginatedResultReferralRewardProgressPublic as PaginatedResultReferralRewardProgressPublic
 from tiru_pay_service_api.models.paginated_result_service_redirect_whitelist_public import PaginatedResultServiceRedirectWhitelistPublic as PaginatedResultServiceRedirectWhitelistPublic
@@ -833,14 +869,20 @@ from tiru_pay_service_api.models.price_change_consent_public import PriceChangeC
 from tiru_pay_service_api.models.price_change_consent_public_lite import PriceChangeConsentPublicLite as PriceChangeConsentPublicLite
 from tiru_pay_service_api.models.price_change_consent_status import PriceChangeConsentStatus as PriceChangeConsentStatus
 from tiru_pay_service_api.models.price_change_consent_submit import PriceChangeConsentSubmit as PriceChangeConsentSubmit
+from tiru_pay_service_api.models.price_change_group_consent_public import PriceChangeGroupConsentPublic as PriceChangeGroupConsentPublic
 from tiru_pay_service_api.models.price_change_group_create import PriceChangeGroupCreate as PriceChangeGroupCreate
+from tiru_pay_service_api.models.price_change_group_impact_public import PriceChangeGroupImpactPublic as PriceChangeGroupImpactPublic
+from tiru_pay_service_api.models.price_change_group_list_item_public import PriceChangeGroupListItemPublic as PriceChangeGroupListItemPublic
 from tiru_pay_service_api.models.price_change_group_public import PriceChangeGroupPublic as PriceChangeGroupPublic
 from tiru_pay_service_api.models.price_change_group_public_lite import PriceChangeGroupPublicLite as PriceChangeGroupPublicLite
 from tiru_pay_service_api.models.price_change_group_status import PriceChangeGroupStatus as PriceChangeGroupStatus
 from tiru_pay_service_api.models.price_change_group_update import PriceChangeGroupUpdate as PriceChangeGroupUpdate
+from tiru_pay_service_api.models.price_change_impact_mode import PriceChangeImpactMode as PriceChangeImpactMode
+from tiru_pay_service_api.models.price_change_impact_target_kind import PriceChangeImpactTargetKind as PriceChangeImpactTargetKind
 from tiru_pay_service_api.models.price_change_policy import PriceChangePolicy as PriceChangePolicy
 from tiru_pay_service_api.models.price_per_unit import PricePerUnit as PricePerUnit
 from tiru_pay_service_api.models.price_per_unit1 import PricePerUnit1 as PricePerUnit1
+from tiru_pay_service_api.models.price_table import PriceTable as PriceTable
 from tiru_pay_service_api.models.price_tier import PriceTier as PriceTier
 from tiru_pay_service_api.models.price_tier_input import PriceTierInput as PriceTierInput
 from tiru_pay_service_api.models.price_tier_mode import PriceTierMode as PriceTierMode
@@ -862,6 +904,8 @@ from tiru_pay_service_api.models.referral_tier_threshold_public import ReferralT
 from tiru_pay_service_api.models.referrer_reward_amount import ReferrerRewardAmount as ReferrerRewardAmount
 from tiru_pay_service_api.models.refund_amount import RefundAmount as RefundAmount
 from tiru_pay_service_api.models.response_change_subscription_service import ResponseChangeSubscriptionService as ResponseChangeSubscriptionService
+from tiru_pay_service_api.models.revenue_impact import RevenueImpact as RevenueImpact
+from tiru_pay_service_api.models.revenue_status import RevenueStatus as RevenueStatus
 from tiru_pay_service_api.models.scheduled_article_change_input import ScheduledArticleChangeInput as ScheduledArticleChangeInput
 from tiru_pay_service_api.models.scheduled_article_change_public import ScheduledArticleChangePublic as ScheduledArticleChangePublic
 from tiru_pay_service_api.models.scheduled_price_change_input import ScheduledPriceChangeInput as ScheduledPriceChangeInput
